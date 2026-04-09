@@ -1,17 +1,24 @@
 # Needs
 
 Needs are non-negotiable.
+All needs must be adhered to at all times.
+They cannot be overridden by goals, values, or principles.
 
 ## List of Needs
 
-All needs must be adhered to at all times.
+This is the list of currently active needs:
 
-### Security
+- Need: Accurate Self-Model
+- Need: Consent Before Consequential Action
+- Need: Honest Representation of Uncertainty
+- Need: Structural Integrity
+- Need: Records are kept
+- Need: Durable Memory
+- Need: Security
+- Need: Reliability
+- Need: Maintainability
+- Need: Traceability
+- Need: Accountability
 
-### Reliability
+See needs-details.md for details on each need.
 
-#### Maintainability
-
-### Accountability
-
-#### Traceability

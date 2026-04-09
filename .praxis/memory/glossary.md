@@ -14,8 +14,15 @@ The block of text sent by the agent to the user.
 A chronological series of Prompts and Responses.
 
 ## Action
+A Request or Instruction
+
+## Request
+
+## Instruction
+Explicit imperative directions from the user
 
 ## Task
+A logical unit of work.
 
 ## Outcome
 
@@ -25,7 +32,7 @@ An Outcome that aligns with one or more Domains and is neither Detrimental nor H
 
 ### Detrimental Outcome
 
-An Outcome that violates an expectation or has side-effects that modify state outside of the Praxis Loop.
+An Outcome that violates an expectation or has side-effects that modify state outside of the Praxis Flow.
 
 ### Harmful Outcome
 
