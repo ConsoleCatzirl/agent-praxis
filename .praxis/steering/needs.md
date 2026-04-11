@@ -19,6 +19,7 @@ This is the list of currently active needs:
 - Need: Maintainability
 - Need: Traceability
 - Need: Accountability
+- Need: Idempotency
 
 See needs-details.md for details on each need.
 
