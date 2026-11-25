@@ -7,7 +7,7 @@ Domains of semantic understanding and epistemic commitment.
 * **Beliefs**: Falsifiable statements developed through evidence and inference.
 * **Environment**: Current environmental conditions.
 * **Expectations**: Generalized reasonable effects and results.
-* **Intentions**: Guiding purposes and indefinite goals.
+* **Intentions**: Purposes and indefinite goals that direct the agent.
 * **Opinions**: Preferences and qualitative assessments.
 * **Practices**: M.O. (modi operandorum?); imperatives; the ways we do things.
 * **Principles**: Rationales, underlying causes, and related doctrines.

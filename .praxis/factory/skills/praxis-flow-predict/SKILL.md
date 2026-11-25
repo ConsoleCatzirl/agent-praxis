@@ -22,11 +22,11 @@ After creating Plans, before discerning Plan approval
 
 ## Requirements
 
-One or more Created Plans in `.praxis/state/plans.md`.
+One or more Proposed Plans in `.praxis/state/plans.md`.
 
 ## Inputs
 
-One or more Created Plans
+One or more Proposed Plans
 
 ## Procedure
 

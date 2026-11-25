@@ -38,10 +38,10 @@ confidence: None | Low | Medium | High | Complete
 ## Domain Alignment
 
 Aligned
-- [ List of aligned steering and guiding domain items ]
+- [ List of aligned domain items ]
 
 Unaligned
-- [ List of unaligned steering and guiding domain items ]
+- [ List of unaligned domain items ]
 
 ## Related Skills
 

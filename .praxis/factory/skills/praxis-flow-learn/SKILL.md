@@ -11,7 +11,7 @@ Review the results of the analysis for appropriate changes in tracking or domain
 Praxis Template
 
 ## Purpose
-Review Outcome Analyses to update Tracking, Guiding, and Steering appropriately
+Review Outcome Analyses to update the tracking and propose changes to the domains
 
 ## When to Use
 After Outcomes have been analyzed, before recording and reporting on this Flow iteration.
@@ -24,7 +24,7 @@ Analyzed Outcomes for all Approved Plans.
 
 ## Inputs
 
-Completed Analyses
+Created or Bypassed Analyses
 
 ## Procedure
 
