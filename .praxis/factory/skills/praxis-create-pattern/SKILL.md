@@ -3,6 +3,9 @@ name: praxis-create-pattern
 description: Create a new pattern in `.praxis/factory/patterns/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a pattern is to be added to the Factory (`.praxis/factory/patterns/`).
 confidence: Low
 complexity: Qualitative
+implements:
+  - Create a Praxis Component
+  - Track Confidence
 ---
 
 # Skill: Praxis Create Pattern
@@ -10,7 +13,7 @@ complexity: Qualitative
 Create a new pattern (an ordered list of factory products that compose to complete a kind of Task) in the Factory (`.praxis/factory/patterns/`).
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Initial Implementation
 
 ## Purpose
 Add a pattern so that its file, its list entry, its alignment, and its confidence row agree, and so that it starts at the confidence and stage its origin supports.
@@ -37,7 +40,7 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
    - **Hypothesized at Low** when the agent originates the item from a first observation or inference.
    - **Hypothesized at Medium** when the user states it directly.
    - Never start above Hypothesized: Evidenced and Established need independent supporting observations.
-5. Create `.praxis/factory/patterns/${item-name}.md` from the template (or run the `add-item` script of the workspace (not on this branch: do the step by hand), which does this step and steps 7 and 8 after checking sections, stage, confidence, and alignment; see its docstring for the JSON). Set both timestamps with `date -Iseconds` (ISO-8601 with seconds and timezone), the Status to the stage and the Confidence to the level from step 4. Fill every section, in the template's order and with the template's headings:
+5. Create `.praxis/factory/patterns/${item-name}.md` from the template (or run `python3 -I .praxis/factory/scripts/add-item/add-item.py ITEM.json`, which does this step and steps 7 and 8 after checking sections, stage, confidence, and alignment; see its docstring for the JSON). Set both timestamps with `date -Iseconds` (ISO-8601 with seconds and timezone), the Status to the stage and the Confidence to the level from step 4. Fill every section, in the template's order and with the template's headings:
    - **Description**: a detailed description of what the pattern does.
    - **Origin**: what led to creating the pattern (the Task, Plan, or runs where the sequence occurred).
    - **Context**: where the pattern occurs and should be used.
@@ -50,9 +53,9 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
 6. Check every item named under Domain Alignment: it must exist in `.praxis/domains/` or `.praxis/factory/`. Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
 7. Add the pattern to `.praxis/factory/patterns.md`, keeping the list in alphabetical order, linking to `.praxis/factory/patterns/${item-name}.md`, and replacing the template placeholder line if it is still there.
 8. Add a row to `.praxis/tracking/confidence/patterns.csv` with the columns `confidence,lifecycle,details,name`, using the starting confidence and lifecycle stage from step 4 and the file name of the item.
-9. Run the `checks` script of the workspace (not on this branch: do the step by hand): it must exit 0, with no check above its baseline for the new pattern (complexitycheck reports a Procedure step that names no product).
+9. Run `python3 -I .praxis/factory/scripts/checks/checks.py`: it must exit 0, with no check above its baseline for the new pattern (complexitycheck reports a Procedure step that names no product).
 10. Look for other documents that already state or contradict this pattern: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` (`flow.md`, `CLAUDE.md`, `README.md`, `glossary.md`, `lifecycles/`, `templates/`, `domains/`, `factory/`, `tracking/`; leave `state/` and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new pattern and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
-11. Commit the item, the list, the confidence table, and any pointer edits as one logical change with `git`, naming the pattern in the commit message.
+11. Commit the item, the list, the confidence table, and any pointer edits as one logical change with `git -C .praxis`, naming the pattern in the commit message.
 
 ## Output
 A new pattern file in `.praxis/factory/patterns/`, its entry in `.praxis/factory/patterns.md`, its row in `.praxis/tracking/confidence/patterns.csv`, and a commit.
@@ -112,3 +115,13 @@ A step of the Procedure would be written as prose, or `complexitycheck.py` repor
 
 Solution:
 Do not write the prose into the Pattern. A mechanical step becomes a script (`praxis-create-script`); a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then name that product in the step.
+
+2026-11-24: used once (Write a Project Document From Read Sources). Steps 7 and 8 were done by hand, since the register option of add-item does not accept a Pattern; step 5 offers a JSON route of the same script that was not tried. Stays Low: one use.
+
+## Notes
+
+2026-11-24 (third run, Plan Write the 0-evidence mechanism skills for template/semantic): used for its intent to write three Patterns, text only, Hypothesized at Low, on a clone of a template branch in that branch's older Pattern template; the steps naming workspace scripts were done by hand. Stays Low.
+
+2026-11-24 (fourth run, same Plan): used in this workspace; its step 5 names `add-item.py`, whose `--register` does not take a Pattern, so the list entry and row were written by hand (the script's JSON form was not tried). Stays Low.
+
+2026-11-24 (fifth run, same Plan): used for 14 Patterns via `add-item.py --root` against a template branch; its row for the branch's table had the wrong columns and was rewritten, which a read of the branch's header before writing would have avoided. Stays Low.

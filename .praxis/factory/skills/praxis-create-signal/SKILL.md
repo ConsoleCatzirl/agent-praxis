@@ -1,16 +1,18 @@
 ---
-name: praxis-write-signal
+name: praxis-create-signal
 description: Add a Signal to `.praxis/tracking/signals/`, or revise one, from the signal template, and list it in `.praxis/tracking/signals.md`. Use when a reflection, introspection or Learn finds a part of the Flow that no Signal measures, or a Signal that measures it badly.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add or Refine a Signal
 ---
 
-# Skill: Praxis Write Signal
+# Skill: Praxis Create Signal
 
 Write the file of a Signal (a calibration or self-evaluation metric for the Flow) and its list entry, so that its metric is stated in a way a script can compute.
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Pattern: Add or Refine a Signal, whose first step was prose done by the agent (the pattern's own note called it a candidate skill). Written on 2026-11-22 so that every step of a Pattern names a factory product (Rule: Every Pattern Step MUST Name a Factory Product).
 
 ## Purpose
 Keep each Signal one file with the template's sections, a metric that can be computed, and one entry in the list, so that `flow-signals.py` and `praxis-flow-learn` can read and fill it.
@@ -83,3 +85,7 @@ No line a script could print gives the value.
 
 Solution:
 Name the skill that makes the judgement in the Metric, and say so in Notes; do not pretend a script computes it.
+
+## Notes
+
+Used first in the project this tree was lifted from; no use yet in this one.

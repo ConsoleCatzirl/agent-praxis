@@ -23,7 +23,7 @@ A reflection, introspection or Learn finds a part of the Flow that no Signal mea
 
 Write or revise the Signal so that its metric can be computed by a script, list it, extend the script that computes it, compute it over the recorded runs, and check.
 
-1. Skill: `praxis-write-signal` (a new or revised Signal)
+1. Skill: `praxis-create-signal` (a new or revised Signal)
 
 ## Conditions for Revision
 
