@@ -9,7 +9,7 @@ This document defines the assertion-based lifecycle stages.
 - Questioned
 - Abandoned
 
-### Stage Flow
+## Stage Flow
 
 State-machine grammar for this lifecycle:
 
@@ -21,7 +21,7 @@ Questioned -> [ Asserted | Proposed | Abandoned ]
 Abandoned -> Cleared
 ```
 
-### Stage 1: Proposed
+## Stage 1: Proposed
 
 An item has been identified, but it's importance or validity is in question.
 The item is informative, but not required.
@@ -29,15 +29,15 @@ The item is informative, but not required.
 **Confidence:** [ Low | Medium ]
 
 **Entry Paths:**
-* Low: New
-* Medium: [ New | Proposed ]
+* Low: [ New | Questioned ]
+* Medium: [ New | Proposed | Questioned ]
 
 **Exit Paths:**
 * Proposed: [ Low | Medium ]
 * Asserted: High
 * Abandoned: None
 
-### Stage 2: Asserted
+## Stage 2: Asserted
 
 The item is asserted and enforced.
 Violations trigger immediate notification and remediation.
@@ -46,7 +46,7 @@ Exceptions required documented rationale.
 **Confidence:** [ High | Complete ]
 
 **Entry Paths:**
-High: [ Asserted | Proposed ]
+High: [ New | Asserted | Proposed | Questioned ]
 Complete: Asserted
 
 **Exit Paths:**
@@ -54,7 +54,7 @@ Asserted: [ High | Complete ]
 Questioned: [ Medium ]
 Abandoned: [ None ]
 
-### Stage 3: Questioned
+## Stage 3: Questioned
 
 The item is under review for correctness, importance, and fitness.
 The item is informative, but not enforced.
@@ -70,7 +70,7 @@ Asserted: High
 Proposed: [ Low | Medium ]
 Abandoned: None
 
-### Stage 4: Abandoned
+## Stage 4: Abandoned
 
 The item is deemed incorrect, unimportant, or unfit, with stated rationale.
 The item or it's rationale remains useful for arbitrary synthesis.

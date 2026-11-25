@@ -30,7 +30,7 @@ This lifecycle is created from the template at `.praxis/templates/confidence-lif
 and cover the items in `.praxis/factory/`.
 
 * [Factory Lifecycle](factory-lifecycle.md)
-* [Install Lifecycle](install-lifecycle.md)
+* [Install Lifecycle](install-lifecycle.md): whether a factory product is installed, tracked apart from its stage
 
 ## State Lifecycles
 
@@ -45,6 +45,8 @@ and cover the items in `.praxis/state/`.
 
 ## Tracking Lifecycles
 
-This lifecycle covers the items in `.praxis/tracking/introspections/`.
+These lifecycles are created from the template at `.praxis/templates/state-lifecycle-template.md`,
+and cover items in `.praxis/tracking/` that persist across runs.
 
-* [Introspection Lifecycle](introspection-lifecycle.md)
+* [Introspection Lifecycle](introspection-lifecycle.md): an introspection's record, Recorded until its forecasts are scored
+

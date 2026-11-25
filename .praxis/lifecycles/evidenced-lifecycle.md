@@ -12,7 +12,7 @@ Every item progresses through stages based on the evidence supporting and/or con
 - Challenged
 - Debunked
 
-### Stage Flow
+## Stage Flow
 
 State-machine grammar for this lifecycle:
 
@@ -25,9 +25,9 @@ Challenged -> [ Evidenced | Established | Debunked ]
 Debunked -> Cleared
 ```
 
-### Stage 1: Hypothesized
+## Stage 1: Hypothesized
 
-An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need heavy revision.
+An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need a major revision.
 
 **Confidence:** [ Low | Medium ]
 
@@ -40,7 +40,7 @@ Hypothesized: [ Low | Medium ]
 Evidenced: [ Medium ]
 Debunked: [ None ]
 
-### Stage 2: Evidenced
+## Stage 2: Evidenced
 
 The item is supported by multiple independent observations. It is plausible but not yet consistently confirmed. The item may need refinement, or may be under review after refinement.
 
@@ -55,7 +55,7 @@ Evidenced: [ Medium | High ]
 Established: [ Medium | High ]
 Challenged: [ Low | Medium ]
 
-### Stage 3: Established
+## Stage 3: Established
 
 The item has been confirmed repeatedly with no significant contradictions. It is treated as reliable for anticipation and decision-making.
 
@@ -70,7 +70,7 @@ Complete: Established
 Established: [ Medium | High | Complete ]
 Challenged: [ Medium | High ]
 
-### Stage 4: Challenged
+## Stage 4: Challenged
 
 Contradicting evidence has appeared. The item is under review — it may be revised, or the contradiction may be explained away.
 
@@ -85,7 +85,7 @@ Evidenced: [ Medium | High ]
 Established: [ Medium ]
 Debunked: [ None ]
 
-### Stage 5: Debunked
+## Stage 5: Debunked
 
 The item has been discarded as no longer supported (abandoned) based on new evidence or user request.
 
@@ -95,5 +95,4 @@ The item has been discarded as no longer supported (abandoned) based on new evid
 None: [ Hypothesized | Challenged ]
 
 **Exit Paths:**
-Challenged: [ Low ]
 Cleared: [ None ]

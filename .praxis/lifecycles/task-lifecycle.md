@@ -34,7 +34,7 @@ Rejected:
 
 ## Stage 1: Approved
 
-The task is recorded and awaiting execution. Dependencies must be satisfied before moving to In Progress.
+The task is recorded and awaiting execution. Its Plan's dependencies must be Completed before it is performed.
 
 **Entry Paths:**
 - `praxis-flow-plan`

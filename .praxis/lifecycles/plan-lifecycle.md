@@ -70,11 +70,11 @@ Cleared:
 
 ## Stage 5: Bypassed
 
-A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
+A Plan for all Trivial complexity Tasks, bypassing Predict and Discern
 
 **Entry Paths:**
-- `praxis-flow-decompose`
+- `praxis-flow-plan`
 
 **Exit Paths:**
-Completed:
-- `praxis-flow-act`
+Cleared:
+- `praxis-flow-clear-state`

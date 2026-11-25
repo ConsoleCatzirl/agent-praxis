@@ -37,4 +37,4 @@ Every forecast has a final score. The item stays as the record of how well that 
 
 **Exit Paths:**
 Cleared:
-- `praxis-refine-introspection` (when the owner asks; git keeps the item)
+- `praxis-refine-introspection` (on the owner's word; git keeps the item)
