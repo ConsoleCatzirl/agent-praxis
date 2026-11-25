@@ -1,93 +1,93 @@
 ---
-
-
+name: praxis-promote-evidenced
+description: Move an evidence-based item (belief, environment, expectation, pattern) between lifecycle stages (Hypothesized, Evidenced, Established, Challenged, Debunked, Cleared) when its evidence meets the conditions. Use when an item's status or confidence should change.
+confidence: Low
+complexity: Qualitative
 ---
 
+# Skill: Praxis Promote Evidenced
 
+Promote, challenge, or debunk an evidence-based item.
 
-## Stage 1: Hypothesized
-**Entry Paths:**
+## Origin
+Praxis Template
 
-Low:
-- First occurrence of an observation or inference that suggests a pattern or truth.
+## Purpose
+Move an item only on independent evidence, and record that evidence.
 
-Medium:
-- Direct user request or statement.
-- Low-confidence item is confirmed once.
+## When to Use
+When an Analysis, introspection, self-reflection, or the user shows evidence that a belief, environmental condition, expectation, or pattern should change stage.
 
-**Exit Paths:**
+## How it Works
+The skill reads the item and its Evidence Notes, finds the move the evidence supports in the table below, and checks it against `.praxis/lifecycles/evidenced-lifecycle.md` and `.praxis/lifecycles/confidence-lifecycle.md`. Evidence is independent when it comes from a differing situation: several uses inside one Flow run are one piece of evidence. Domain items change through `praxis-refine-<domain>`; patterns through `praxis-refine-pattern`.
 
-Evidenced:
-- Sufficient evidence has been observed for a medium-confidence item, without any contradictory evidence observed.
+| Move | Confidence | Evidence required |
+|------|-----------|-------------------|
+| New to Hypothesized | Low | The first observation or inference that suggests a pattern or truth |
+| New to Hypothesized | Medium | A direct user request or statement; a Low item confirmed once |
+| Hypothesized to Evidenced | Medium | Independent supporting evidence, and none contradicting; or a Challenged item (Medium) judged correct, with or without changes |
+| Evidenced to Established | Medium | Consistent confirmation without contradiction |
+| Evidenced to Established | High | A Challenged High item judged correct without alteration |
+| Established to Established | High or Complete | Resilience across a variety of contexts; exceptional consistency; a Complete item contradicted once returns to High |
+| Evidenced or Established to Challenged | Low or Medium | Counter-evidence appears; the context or conditions change significantly; introspection flags an inconsistency; a direct user request |
+| Challenged to Evidenced | Medium or High | The item is altered to resolve the contradiction and supporting evidence follows |
+| Challenged to Established | Medium or High | The contradiction is resolved with the item upheld |
+| Hypothesized or Challenged to Debunked | None | The item is deemed unfounded; a direct user request |
+| Debunked to Cleared | None | The item is removed from `.praxis/` and the change committed to git |
 
-Debunked:
-- Item deemed unsupported.
+## Requirements
+An existing item in a domain or in `.praxis/factory/patterns/` that follows the evidence-based lifecycle, and evidence for the move.
 
-## Stage 2: Evidenced
-**Entry Paths:**
+## Inputs
+The item, the proposed move, and the evidence (state files, commits, or user statements).
 
-Medium:
-- Observation of independent supporting evidence for a Hypothesized item.
-- Challenged item (Medium confidence) is deemed correct with or without changes.
+## Procedure
+1. Read the item, its Evidence Notes, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md` if they are not already in context.
+2. Count the independent pieces of evidence for and against, and match them to a row of the table. If no row matches, stop: the item does not move.
+3. Check the move: the stage move is an edge of the Stage Flow in `.praxis/lifecycles/evidenced-lifecycle.md`, the confidence move is a path in `.praxis/lifecycles/confidence-lifecycle.md`, and the new stage allows the new confidence. If any check fails, stop.
+4. A domain item moving to Debunked or Cleared is judged case by case, like any domain change (`CLAUDE.md`, "Domain and Tracking Changes"); a move up through Evidenced and Established is a tracking change and needs none. An item from a direct user statement is not demoted on the agent's authority.
+5. Add the evidence to the item's Evidence Notes, then write the new Status, Confidence and `modified` time into the item and its row in `.praxis/tracking/confidence/${table}.csv` (beliefs, expectations, patterns).
+6. Commit as one logical change.
 
-**Exit Paths:**
+## Output
+An item at its new stage and confidence, with the evidence in its Evidence Notes, an updated tracking row, and a commit.
 
-Established:
-- Item consistently confirmed without contradiction.
+## Success Criteria
+- The move is a legal path and matches a row of the table.
+- Evidence is independent, and its sources are named.
+- The tracking row agrees with the item.
 
-Challenged:
-- Contradicting evidence appears.
+## Domain Alignment
 
-## Stage 3: Established
-**Entry Paths:**
+None recorded yet; the domain lists are still being populated.
 
-Medium:
-- Evidenced item is shown to be consistently correct.
+## Related Skills
 
-High:
-- Challenged item (High confidence) is deemed correct without alteration.
-- Established item (Complete confidence) is contradicted once.
+- praxis-refine-belief
+- praxis-refine-expectation
+- praxis-refine-environment
+- praxis-refine-pattern
+- praxis-promote-assertion
+- praxis-flow-learn
 
-Complete:
-- Established item (High confidence) is shown to be resilient across a variety contexts.
-- Established item (High confidence) is shown to be exceptionally consistent.
+## Troubleshooting
 
-**Exit Paths:**
+### Issue: Evidence from one run counted several times
 
-Challenged:
-- Contradicting evidence appears for a high-confidence established item.
-- Context and/or conditions change significantly.
+Identifying:
+The supporting uses are all in the same Flow run.
 
-## Stage 4: Challenged
-**Entry Paths:**
+Solution:
+Count them once.
 
-Low:
-- Counter-evidence is observed for Evidenced item.
+### Issue: Contradicting evidence for an Established item
 
-Medium:
-- Supporting evidence is observed for low-confidence challenged item after alteration.
-- Counter-evidence is observed for medium-confidence Established item.
-- `introspect` flags inconsistency.
-- Direct user request or statement.
+Identifying:
+An Outcome contradicts an item at High or Complete.
 
-High:
-- Counter-evidence is observed for high-confidence established item.
+Solution:
+Move it to Challenged, not to Debunked; Debunked needs the item to have been unfounded.
 
-**Exit Paths:**
+## Notes
 
-Evidenced:
-- Item altered to resolve contradiction.
-
-Established:
-- Contradiction resolved with item upheld.
-
-Debunked:
-- item deemed unfounded.
-
-## Stage 5: Debunked
-**Entry Paths:**
-- Item deemed unfounded.
-- Direct user request or statement.
-
-**Exit Paths:**
-- The item is removed from `.praxis/domains/` and the change is committed to git.
+None yet.
