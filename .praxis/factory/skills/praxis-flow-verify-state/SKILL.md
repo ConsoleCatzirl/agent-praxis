@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-verify-state
 description: Verify current praxis state
+complexity: Structural
 ---
 
 # Skill: Praxis Verify State

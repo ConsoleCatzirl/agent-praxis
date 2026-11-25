@@ -2,6 +2,7 @@
 name: praxis-install-skill
 description: Install a skill by moving it from `.praxis/factory/skills/` to `.claude/skills/${skill}` and recording it in `.praxis/factory/installs.yaml`, or uninstall it by moving it back.
 confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Install Skill

@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-report
 description: Conversationally summarize Plans, Predictions, Analysis, and Learnings for this action
+complexity: Qualitative
 ---
 
 # Skill: Praxis Report

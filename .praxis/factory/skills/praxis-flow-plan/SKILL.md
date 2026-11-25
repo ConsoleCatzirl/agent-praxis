@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-plan
 description: Create a Plan for a list of Tasks
+complexity: Qualitative
 ---
 
 # Skill: Praxis Plan

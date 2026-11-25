@@ -1,6 +1,7 @@
 ---
 name: praxis-refine-skill
 description: Process for iteratively improving skills
+complexity: Qualitative
 ---
 
 # Skill: Praxis Refine Skill

@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-entry
 description: Prompt entry-point for determing current Flow stage
+complexity: Qualitative
 ---
 
 # Skill: Praxis Start or Resume

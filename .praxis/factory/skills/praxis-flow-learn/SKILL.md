@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-learn
 description: Learn from our outcome analysis
+complexity: Qualitative
 ---
 
 # Skill: Praxis Learn

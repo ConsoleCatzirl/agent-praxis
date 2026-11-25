@@ -2,6 +2,7 @@
 name: praxis-create-introspection
 description: Write an introspection's item in `.praxis/tracking/introspections/`, with its scope marker, runs read, blind spots, and falsifiable forecasts for later introspections to score.
 confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Create Introspection

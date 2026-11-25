@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-analyze
 description: Analyze the outcome of performing a plan
+complexity: Qualitative
 ---
 
 # Skill: Praxis Analyze

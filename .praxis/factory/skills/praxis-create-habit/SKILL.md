@@ -2,6 +2,7 @@
 name: praxis-create-habit
 description: Create a new habit in `.praxis/factory/habits/`, an ordered list of scripts, hooks, tools or other habits at Structural or below, with its list entry and tracking row.
 confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Create Habit

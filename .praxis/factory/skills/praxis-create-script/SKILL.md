@@ -1,6 +1,7 @@
 ---
 name: praxis-create-script
 description: Create new scripts in `.praxis/factory/scripts/`
+complexity: Qualitative
 ---
 
 # Skill: Create Script

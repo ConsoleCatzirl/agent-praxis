@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-act
 description: Perform an approved Plan and record the Outcome
+complexity: Qualitative
 ---
 
 # Skill: Praxis Act

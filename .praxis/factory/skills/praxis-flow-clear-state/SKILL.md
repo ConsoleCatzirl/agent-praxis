@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-clear-state
 description: Clear previous praxis state
+complexity: Qualitative
 ---
 
 # Skill: Praxis Clear

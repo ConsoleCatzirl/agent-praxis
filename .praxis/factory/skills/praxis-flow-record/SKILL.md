@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-record
 description: Record what we learned from our analysis
+complexity: Qualitative
 ---
 
 # Skill: Praxis Record

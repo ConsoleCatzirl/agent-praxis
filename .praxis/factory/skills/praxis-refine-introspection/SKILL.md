@@ -2,6 +2,7 @@
 name: praxis-refine-introspection
 description: Score the forecasts of earlier introspections, move an item to Scored when every forecast is final, and correct or clear items.
 confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Refine Introspection

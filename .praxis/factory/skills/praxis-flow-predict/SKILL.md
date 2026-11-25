@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-predict
 description: Predict anticipated outcomes for the current Plan
+complexity: Qualitative
 ---
 
 # Skill: Praxis Predict

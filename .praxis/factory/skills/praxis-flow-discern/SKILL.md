@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-discern
 description: Determine whether or not act on a plan
+complexity: Qualitative
 ---
 
 # Skill: Praxis Discern

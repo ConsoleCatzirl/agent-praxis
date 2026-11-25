@@ -2,6 +2,7 @@
 name: praxis-refine-habit
 description: Change an existing habit with the smallest edit that fits the reason, rerun it, and update its README and tracking row.
 confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Refine Habit

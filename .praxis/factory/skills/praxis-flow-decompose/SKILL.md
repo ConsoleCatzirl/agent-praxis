@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-decompose
 description: Decompose user prompt into tasks
+complexity: Qualitative
 ---
 
 # Skill: Praxis Decompose
