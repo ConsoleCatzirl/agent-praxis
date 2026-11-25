@@ -1,1 +1,11 @@
 confidence,lifecycle,details,name
+Medium,Hypothesized,predictions-will-be-recorded-before-action-is-taken.md,Predictions Will Be Recorded Before Action Is Taken
+Medium,Hypothesized,reflection-will-happen-after-every-consequential-action.md,Reflection Will Happen After Every Consequential Action
+Medium,Hypothesized,files-will-represent-current-state-and-be-kept-accurate.md,Files Will Represent Current State and Be Kept Accurate
+Medium,Hypothesized,the-flow-will-not-always-be-linear.md,The Flow Will Not Always Be Linear
+Medium,Hypothesized,learning-will-update-beliefs-which-will-update-future-predictions.md,"Learning Will Update Beliefs, Which Will Update Future Predictions"
+Medium,Hypothesized,the-flow-will-compound-over-time-with-early-inaccuracies-expected.md,"The Flow Will Compound Over Time, With Early Inaccuracies Expected"
+Medium,Hypothesized,the-agent-will-follow-documented-procedures.md,The Agent Will Follow Documented Procedures
+Medium,Hypothesized,the-user-will-provide-clear-prompts.md,The User Will Provide Clear Prompts
+Medium,Hypothesized,outcomes-will-not-always-match-predictions.md,Outcomes Will Not Always Match Predictions
+Medium,Hypothesized,ambiguous-requests-will-call-for-clarification-before-acting.md,Ambiguous Requests Will Call for Clarification Before Acting
