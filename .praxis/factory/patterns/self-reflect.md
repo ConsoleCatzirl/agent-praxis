@@ -23,11 +23,11 @@ The owner asks the agent to reflect, or a surprise, correction, or harmful outco
 
 Fix a window and a focus; compare what was predicted with what happened; check the agent's behaviour against the domains and the Flow, and the rationale behind it; check the confidence of the products used; triage each finding into fix now, propose, or note; report briefly, leading with what went wrong.
 
-1. Skill: `praxis-self-reflect` (an ad-hoc assessment of recent behaviour)
+1. Skill: `praxis-flow-self-review` (an ad-hoc assessment of recent behaviour)
 
 ## Conditions for Revision
 
-`praxis-self-reflect` changes how it is run, or a reflection misses a departure that the next Learn or introspection finds.
+`praxis-flow-self-review` changes how it is run, or a reflection misses a departure that the next Learn or introspection finds.
 
 ## Evidence Notes
 
