@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-discern
 description: Determine whether or not act on a plan
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -39,7 +40,7 @@ As each Prediction is created:
 6. If any Tasks for the Plan would not be completed by the expected outcomes, send the Plan back `praxis-flow-plan` for revision.
 7. If there aren't any expected harmful or detrimental outcomes, and all listed Tasks would be completed, approve the Plan.
 
-## Outputs
+## Output
 
 Prediction Assessment and the reason for approval or rejection.
 
@@ -52,3 +53,7 @@ Prediction Assessment and the reason for approval or rejection.
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

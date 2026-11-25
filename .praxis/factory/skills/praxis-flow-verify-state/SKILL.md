@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-verify-state
 description: Verify current praxis state
+confidence: Low
 complexity: Structural
 ---
 
@@ -19,6 +20,9 @@ Verify understanding of the current iteration state.
 
 ## When to Use
 Iteration state needs to be confirmed.
+
+## How it Works
+The skill reads the status of every state item, checks each against the stages its lifecycle allows at the end of a run, and checks that `.praxis/` has nothing uncommitted. It changes nothing.
 
 ## Requirements
 None
@@ -53,3 +57,7 @@ No live iteration-specific state
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

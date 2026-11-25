@@ -129,3 +129,7 @@ The history is long enough that reading every commit is impractical.
 
 Solution:
 Narrow by path or period, state what was left out, and offer a second pass.
+
+## Notes
+
+None yet.

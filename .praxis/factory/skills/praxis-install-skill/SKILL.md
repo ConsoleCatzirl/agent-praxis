@@ -64,3 +64,7 @@ A copy was made instead of a move.
 
 Solution:
 Remove the copy that the install lifecycle says should not hold it, and fix `installs.yaml`.
+
+## Notes
+
+None yet.

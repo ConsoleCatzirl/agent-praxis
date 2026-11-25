@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-act
 description: Perform an approved Plan and record the Outcome
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -55,3 +56,7 @@ An Outcome is documented for each Plan, and all Tasks are Completed
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

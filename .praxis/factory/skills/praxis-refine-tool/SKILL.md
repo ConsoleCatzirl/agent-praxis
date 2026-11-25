@@ -81,3 +81,7 @@ The purpose no longer fits in one sentence, or most of the tool is being rewritt
 
 Solution:
 Create a new tool with `praxis-create-tool`, and retire the old one through the factory lifecycle with the user's consent.
+
+## Notes
+
+None yet.

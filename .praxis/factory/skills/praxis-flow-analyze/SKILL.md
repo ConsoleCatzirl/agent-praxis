@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-analyze
 description: Analyze the outcome of performing a plan
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -53,3 +54,7 @@ Analysis is successfully written to state.
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

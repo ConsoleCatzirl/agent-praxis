@@ -1,6 +1,7 @@
 ---
 name: praxis-refine-skill
 description: Process for iteratively improving skills
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -58,3 +59,7 @@ Either a new skill, tool, or script  under `.praxis/factory/`, or a new Pattern 
 - praxis-flow-record
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

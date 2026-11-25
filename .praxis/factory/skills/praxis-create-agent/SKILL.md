@@ -82,3 +82,7 @@ Testing the agent would change files, settings, or services outside `.praxis/fac
 
 Solution:
 Test against a copy or a temporary directory in the scratchpad, and record what was and was not exercised in the README.
+
+## Notes
+
+None yet.

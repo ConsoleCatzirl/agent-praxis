@@ -81,3 +81,7 @@ Its procedure repeats steps of a `praxis-flow-*` skill.
 
 Solution:
 Call that skill from this one, or propose the change to it through `praxis-refine-skill`.
+
+## Notes
+
+None yet.

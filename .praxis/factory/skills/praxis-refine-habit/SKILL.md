@@ -64,3 +64,7 @@ The change adds a step whose input depends on judging the previous output.
 
 Solution:
 Stop, and write a skill that names the habit instead.
+
+## Notes
+
+None yet.

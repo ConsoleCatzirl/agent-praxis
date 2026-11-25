@@ -129,3 +129,7 @@ A changed step would be written as prose, or a step names no product.
 
 Solution:
 Do not write the prose into the Pattern. A mechanical step becomes a script (`praxis-create-script`); a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then name that product in the step.
+
+## Notes
+
+None yet.

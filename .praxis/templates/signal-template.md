@@ -4,7 +4,7 @@ description: template for `.praxis/tracking/signals/`.
 
 # Signal: [ Signal Name ]
 
-## Description 
+## Description
 
 [ Description of Signal ]
 

@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-decompose
 description: Decompose user prompt into tasks
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -25,7 +26,7 @@ When a user submits a prompt, before any action is taken.
 
 Coherent user prompt
 
-## Input
+## Inputs
 
 Coherent user prompt
 
@@ -53,3 +54,6 @@ All Tasks inferred from the user prompt are written to state.
 
 ## Troubleshooting
 
+## Notes
+
+None yet.

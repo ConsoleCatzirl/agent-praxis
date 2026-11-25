@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-predict
 description: Predict anticipated outcomes for the current Plan
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -50,3 +51,7 @@ All Plans have Predictions
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

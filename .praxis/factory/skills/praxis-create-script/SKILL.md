@@ -1,6 +1,7 @@
 ---
 name: praxis-create-script
 description: Create new scripts in `.praxis/factory/scripts/`
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -19,6 +20,9 @@ Create new scripts in the factory
 
 ## When to Use
 When creating a new script in the factory.
+
+## How it Works
+The skill names the script's complexity level and chooses the least powerful implementation that does the work at that level, following `.praxis/factory/README.md`, "Factory Products and Complexity Levels".
 
 ## Requirements
 A need for a new script.
@@ -46,3 +50,7 @@ No live iteration-specific state
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

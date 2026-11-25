@@ -81,3 +81,7 @@ The purpose no longer fits in one sentence, or most of the script is being rewri
 
 Solution:
 Create a new script with `praxis-create-script`, and retire the old one through the factory lifecycle with the user's consent.
+
+## Notes
+
+None yet.

@@ -116,3 +116,7 @@ A `grep -rn` of the name finds references in other items, Plans, or skills whose
 
 Solution:
 Update the references in the same commit when they are mechanical; otherwise create a Task for each, and say so in the Outcome.
+
+## Notes
+
+None yet.

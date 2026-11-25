@@ -23,7 +23,7 @@ Retired -> [ Unstable | Cleared ]
 
 **Confidence:** [ Low | Medium ]
 
-**Entry Path:**
+**Entry Paths:**
 Low: [ New | Stable | Retired ]
 Medium: [ New | Retired ]
 

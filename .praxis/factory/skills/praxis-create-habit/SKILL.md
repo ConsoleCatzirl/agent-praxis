@@ -66,3 +66,7 @@ A step's input depends on reading or judging the previous step's output.
 
 Solution:
 Split it: the deterministic runs become habits, and a skill holds the decision and names the habits.
+
+## Notes
+
+None yet.

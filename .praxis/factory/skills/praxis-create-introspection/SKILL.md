@@ -62,3 +62,7 @@ Every threshold is already met by the recent values.
 
 Solution:
 Reset the thresholds, and record in Notes that the history guaranteed the first set.
+
+## Notes
+
+None yet.

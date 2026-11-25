@@ -99,3 +99,7 @@ The content has nothing to put under a heading.
 
 Solution:
 Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a rule or belongs in another domain (see `.praxis/domains/README.md`).
+
+## Notes
+
+None yet.

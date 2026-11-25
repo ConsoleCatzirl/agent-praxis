@@ -1,6 +1,7 @@
 ---
 name: praxis-flow-plan
 description: Create a Plan for a list of Tasks
+confidence: Low
 complexity: Qualitative
 ---
 
@@ -71,3 +72,6 @@ Plans have been written to state
 
 ## Troubleshooting
 
+## Notes
+
+None yet.
