@@ -8,7 +8,7 @@ complexity: Qualitative
 # Skill: praxis-restructure-a-live-document
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template
 
 ## Purpose
 Hold the judgement steps of a live-document restructure in a tracked skill, so the Pattern is a list of factory products.

@@ -10,7 +10,7 @@ complexity: Qualitative
 Find the parts of factory products that a less powerful product could do, and keep the list of them.
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template
 
 ## Purpose
 Right-size the factory (Practice: Right-Size a Task to the Least Powerful Machine That Does It): a step the agent performs by hand that a script could perform is slower, costs more, and can go wrong in ways a tested script does not. The list of candidates is where the Tasks to extract them come from.

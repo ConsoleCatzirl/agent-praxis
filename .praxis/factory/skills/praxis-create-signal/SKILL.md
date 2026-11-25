@@ -12,7 +12,7 @@ implements:
 Write the file of a Signal (a calibration or self-evaluation metric for the Flow) and its list entry, so that its metric is stated in a way a script can compute.
 
 ## Origin
-Pattern: Add or Refine a Signal, whose first step was prose done by the agent (the pattern's own note called it a candidate skill). Written on 2026-11-22 so that every step of a Pattern names a factory product (Rule: Every Pattern Step MUST Name a Factory Product).
+Praxis Template
 
 ## Purpose
 Keep each Signal one file with the template's sections, a metric that can be computed, and one entry in the list, so that `flow-signals.py` and `praxis-flow-learn` can read and fill it.

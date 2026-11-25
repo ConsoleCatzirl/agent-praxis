@@ -8,7 +8,7 @@ complexity: Qualitative
 # Skill: Praxis Write a Project Document
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template
 
 ## Purpose
 Produce a document whose statements a reader can trust because each was read from a file, a git object, or a command's output during the run, not recalled.

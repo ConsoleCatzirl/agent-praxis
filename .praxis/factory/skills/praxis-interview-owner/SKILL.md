@@ -10,7 +10,7 @@ complexity: Qualitative
 Put a document's open questions to the owner as choice prompts, a few at a time, and write each answer into the document before asking the next batch.
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template
 
 ## Purpose
 Get the owner's answers to many open questions without losing any between prompts and without leading the owner, so that the document holds what the owner said and what is still open.

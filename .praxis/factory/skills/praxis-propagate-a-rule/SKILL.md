@@ -8,7 +8,7 @@ complexity: Qualitative
 # Skill: praxis-propagate-a-rule
 
 ## Origin
-Taken from the workspace's skill of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template
 
 ## Purpose
 Keep a rule that lives in the Flow's own documents consistent everywhere it is stated, so no document goes on saying the old rule.
