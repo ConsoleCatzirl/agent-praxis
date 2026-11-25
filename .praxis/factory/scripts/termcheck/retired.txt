@@ -1,0 +1,23 @@
+# Retired terms: one per line, a Python regular expression, a tab, and what replaced it. Lines starting with # are comments.
+# Sources: the restructure of the layout (incubator -> factory, steering and guiding -> domains, details files -> one file per item)
+# and the renames of the Flow skills (praxis-<stage> -> praxis-flow-<stage>).
+\bincubator\b	the factory (`.praxis/factory/`)
+\b[Ii]ncubat(e|ed|es|ing|ion)\b	create in the factory (`praxis-create-*`; Unstable at Low)
+\bSteering\b|\bsteering(?= (domain|entr|item|list|and|or)\b|/)	the domains (rules, principles, values, intentions)
+\bGuiding\b|\bguiding(?= (domain|entr|item|list|and|or)\b|/)	the domains (beliefs, opinions, practices)
+steering/needs|\b[Nn]eeds domain\b	intentions and values
+\b[Ss]tandards?\b(?= (domain|entr|list))	rules
+\bdetails? files?\b|-details\.md\b	one file per item
+\b(domain|guiding|steering) entr(y|ies)\b	domain item(s)
+(?<![\w-])praxis-start-or-resume\b	praxis-flow-entry
+(?<![\w-])praxis-prediction\b	praxis-flow-predict
+(?<![\w/-])praxis-(decompose|plan|predict|discern|act|analyze|learn|record|report|introspect)\b(?!-)	praxis-flow-<stage>
+(?<![\w-])praxis-clear\b(?!-)	praxis-flow-clear-state
+(?<![\w-])praxis-(incubation|add-domain-entry|add-pattern|delegation|propagate-rule)\b	a retired skill (restructure 868c94b)
+\b(bundle|delegation|writecheck|uses|add-entry)\.py\b	a retired script (restructure 868c94b)
+\bconversation mode\b|\bskip conditions?\b	the Bypass
+\bpraxis-clear-state\b	praxis-flow-clear-state
+\bpraxis-verify-state\b	praxis-flow-verify-state
+Every Pattern Step MUST Name a Factory Product	Every Habit Step MUST Name a Factory Product Other Than a Skill or Agent, and Every Pattern MUST Be Implemented by at Least One Skill
+\bCreate a Factory Product\b	Create a Praxis Component
+(?<!Repair )\bRefine a Factory Product\b	Refine a Praxis Component

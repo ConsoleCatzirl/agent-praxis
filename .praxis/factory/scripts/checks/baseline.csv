@@ -1,0 +1,12 @@
+check,count
+hygiene,89
+tmplcheck,153
+complexitycheck,48
+refcheck,28
+install,5
+termcheck,34
+statuscheck,5
+lifecyclecheck,16
+layoutcheck,81
+aligncheck,37
+tests,1

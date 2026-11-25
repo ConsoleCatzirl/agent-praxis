@@ -1,1 +1,15 @@
 script,confidence,lifecycle,run-count
+aligncheck,Low,Unstable,0
+checks,Low,Unstable,0
+complexitycheck,Low,Unstable,0
+history,Low,Unstable,0
+hygiene,Low,Unstable,0
+install,Low,Unstable,0
+layoutcheck,Low,Unstable,0
+lifecyclecheck,Low,Unstable,0
+links,Low,Unstable,0
+refcheck,Low,Unstable,0
+statuscheck,Low,Unstable,0
+termcheck,Low,Unstable,0
+tests,Low,Unstable,0
+tmplcheck,Low,Unstable,0
