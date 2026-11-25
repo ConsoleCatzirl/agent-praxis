@@ -15,7 +15,7 @@ Every file, item, and reference under `.praxis/` MUST conform to its template an
 
 The soundness of the records that the flow reads and writes.
 
-Skills and lifecycles act on records that are malformed or inconsistent, and the agent's picture of itself degrades. It is the rule the other structural Rules of this branch rest on.
+Skills and lifecycles act on records that are malformed or inconsistent, and the agent's picture of itself degrades. It is the rule the other structural Rules rest on.
 
 `praxis-flow-learn` reviews Analyses for consistency before changes are recorded, and a structural check of the tree (links and references that resolve, statuses that are lifecycle stages) is the way to see a violation.
 

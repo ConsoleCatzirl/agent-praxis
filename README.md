@@ -4,7 +4,7 @@ A process for planning an agent's actions, reflecting on them, and improving its
 
 Praxis rests on three ideas: learning comes from action, from reflection on what happened, and from honest knowledge of oneself. An agent that follows it writes down what it expects before it acts, compares that with what happened, and lets the difference change what it believes and does next time.
 
-This is the `template/semantic` branch: the working plumbing (the flow, skills, lifecycles, templates, and state) with only the domain items that plumbing needs. Copy it into a project to start from there.
+This template holds the working plumbing (the flow, skills, lifecycles, templates, and state) with only the domain items that plumbing needs. Copy it into a project to start from there.
 
 ## Contents
 
@@ -28,7 +28,7 @@ The Flow is not strictly linear: a rejected or revised Plan sends it back to pla
 ## Getting Started
 
 1. Read `AGENTS.md` (or `CLAUDE.md`), which tells the agent to begin every prompt with `praxis-flow-entry`, and `.praxis/flow.md`.
-2. Make the skills visible to your agent. The skills live in `.praxis/factory/skills/<name>/SKILL.md`; a skill is installed by moving it to `.claude/skills/<name>/` and recording the move in `.praxis/factory/installs.yaml` (see `.praxis/lifecycles/install-lifecycle.md`). No skill is installed on this branch.
+2. Make the skills visible to your agent. The skills live in `.praxis/factory/skills/<name>/SKILL.md`; a skill is installed by moving it to `.claude/skills/<name>/` and recording the move in `.praxis/factory/installs.yaml` (see `.praxis/lifecycles/install-lifecycle.md`). No skill is installed in the template.
 3. Add your project's own domain items to `.praxis/domains/` with the `praxis-create-<domain>` skills, and read `.praxis/domains/README.md` first. Asserted items are enforced; the others inform predictions.
 4. Give the agent a prompt. It decomposes the prompt, plans, predicts, acts, reflects, and reports, keeping the current run's records in `.praxis/state/` and the lasting record of confidence and signals in `.praxis/tracking/`.
 
@@ -44,7 +44,7 @@ Each stage commits what it changed under `.praxis/`, so `git log` is the history
 - **Domain item**: a belief, environment, expectation, intention, opinion, practice, principle, rule, or value that guides the agent.
 - **Factory product**: an agent, habit, hook, pattern, script, skill, or tool the agent can use or make.
 
-`.praxis/state/README.md` describes the state types, `.praxis/domains/README.md` the domain items, and `.praxis/factory/README.md` the factory products. `.praxis/glossary.md` is reserved for the other terms and is empty on this branch.
+`.praxis/state/README.md` describes the state types, `.praxis/domains/README.md` the domain items, and `.praxis/factory/README.md` the factory products. `.praxis/glossary.md` is reserved for the other terms and is empty in the template.
 
 ## Directory Structure
 

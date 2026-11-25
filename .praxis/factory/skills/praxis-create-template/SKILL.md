@@ -36,7 +36,7 @@ The item kind's name (the heading word, as in `# Introspection: ...`), its direc
    4. Fields and headings in the order the items need them, with a placeholder that says what to write, not an example.
 3. Name the template where its items are described: the README of the items' directory and the skill that creates the items.
 4. Write a test item from the template by hand, in the scratchpad, filled in, and check it against the template on a copy placed where the items live (sections, headings and placeholders); then delete the copy. If nothing on the project checks that location, that is the first Task of step 5.
-5. For a new item type, write a Task for each check or script on the project that must learn it, rather than editing them here: a check of items against templates (the kind and the locations it checks), a check of file locations (the allowed paths), and a check of lists and statuses (a list that must name exactly the items that exist, and each item's Status). For a state item, the script that handles state items too. A branch with no scripts has nothing to do in this step.
+5. For a new item type, write a Task for each check or script on the project that must learn it, rather than editing them here: a check of items against templates (the kind and the locations it checks), a check of file locations (the allowed paths), and a check of lists and statuses (a list that must name exactly the items that exist, and each item's Status). For a state item, the script that handles state items too. A project with no scripts has nothing to do in this step.
 6. Stage the template and the README changes, check that the template and the README read correctly, and commit with `git -C .praxis` only when it passes.
 
 ## Output
