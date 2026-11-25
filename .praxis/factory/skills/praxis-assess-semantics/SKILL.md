@@ -25,8 +25,8 @@ Scripts find where terms are defined and used, which retired terms are still in 
 The structural assessment has run in the same Plan, or its findings are known.
 
 ## Inputs
-- The same scope as `praxis-assess-structure`: `.praxis/` and the agent layer and documents of every project repository.
-- The definition sites: `.praxis/glossary.md`, `.praxis/flow.md`, `.praxis/README.md`, the READMEs of `domains/`, `factory/`, `state/`, `tracking/`, `lifecycles/`, `templates/`, and the `CLAUDE.md` of the workspace and of each project repository, and each lifecycle's Stages.
+- The same scope as `praxis-assess-structure`: `.praxis/` and the agent layer and documents of the project.
+- The definition sites: `.praxis/glossary.md`, `.praxis/flow.md`, `.praxis/README.md`, the READMEs of `domains/`, `factory/`, `state/`, `tracking/`, `lifecycles/`, `templates/`, and the project's `CLAUDE.md`, and each lifecycle's Stages.
 
 ## Procedure
 1. **Retired terms** (Regex). Search for each retired term (the names and words that renames replaced) and list each use with its file and line; report quotations of the owner and history files apart.
