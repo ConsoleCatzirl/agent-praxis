@@ -2,26 +2,19 @@
 description: template for items in `.praxis/tracking/introspections/`.
 ---
 
-# Introspection: [ Plan Name ]
+# Introspection: [ ISO-8601 with seconds and timezone ]
 
-Introspection created: [ ISO-8601 with seconds and timezone ]
-Introspection modified: [ ISO-8601 with seconds and timezone ]
+**Scope:** [ commit sha of `.praxis` the inspection begins reading from ] .. [ current commit sha of `.praxis` when the introspection began ]
 
-Status: [ Lifecycle Stage ]
+**Blind Spots:** [ the number, by kind, and the number of the owner's prompts compared ]
 
-Marker: [ the `.praxis` HEAD when the item was written ]
+## Findings
 
-Runs: [ the number of runs read, and their `Clear state` commits ]
+[ detailed description of any findings from this introspection ]
 
-Blind Spots: [ the number, by kind, and the number of the owner's prompts compared ]
+## Suggestions
 
-## Forecasts
-
-- [ F1: <mean|sum|min|max> <metric> <op> <number> over <N> runs -- <the finding it tests> ]
-
-## Scores
-
-- [ written when scored: each forecast's score and value, and the introspection that scored it ]
+[ detailed description of any suggestions from this introspection ]
 
 ## Notes
 

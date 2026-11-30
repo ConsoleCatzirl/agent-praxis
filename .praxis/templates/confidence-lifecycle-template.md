@@ -1,8 +1,8 @@
 ---
-description: template for some of the files in `.praxis/lifecycles/`.
+description: template for files matching `.praxis/lifecycles/{assertion,evidenced}-lifecycle.md`.
 ---
 
-# [ Lifecycle ] Lifecycle
+# Confidence Lifecycle
 
 ## Stages
 
@@ -10,15 +10,19 @@ description: template for some of the files in `.praxis/lifecycles/`.
 
 ## Stage Flow
 
-[ State-Machine Grammar ]
+[ State-Machine Grammar, fenced as a code block. Each line has a stage or set of stages, followed by `->`, and then another stage or set of stages. Each line only has one `->`. ]
 
 ## Stage N: [ Stage ]
 
-[ Description ]
+[ Brief description of what it means to be in this stage ]
 
-**Entry Paths:**
-[ Confidence Level ]\: [ Source Stages ]
+**Entry Levels:**
 
-**Exit Paths:**
-[ Target Stage ]\: [ Target Confidence Levels ]
+[ Previous Level ]\:
+- [ trigger actions, e.g. create/refine/promote skills ]
+
+**Exit Levels:**
+
+[ Target Level ]\:
+- [ trigger actions, e.g. promotion skills ]
 

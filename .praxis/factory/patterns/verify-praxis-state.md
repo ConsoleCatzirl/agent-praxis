@@ -32,8 +32,8 @@ Verify state domain items before continuing this praxis-flow iteration.
 
 ## Conditions for Revision
 
-* Frequent verification failures at the same step.
-* Changes to state lifecycles.
+- Frequent verification failures at the same step.
+- Changes to state lifecycles.
 
 ## Evidence Notes
 

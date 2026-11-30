@@ -4,8 +4,7 @@ An introspection's item in `.praxis/tracking/introspections/` holds its scope ma
 
 ## Stages
 
-- Recorded
-- Scored
+- `Recorded`
 
 ## Stage Flow
 
@@ -13,28 +12,45 @@ State-machine grammar for this lifecycle:
 
 ```
 New -> Recorded
-Recorded -> Scored
-Scored -> Cleared
+Recorded -> Cleared
 ```
+
+## Stage Promotion
+
+Stage promotion happens within repeated runs of the `praxis-flow-introspection` skill.
 
 ## Stage 1: Recorded
 
 The item is written and some forecast is not yet final. A later introspection may write partial scores (Too early) and the item stays Recorded.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-create-introspection`
 
-**Exit Paths:**
-Scored:
-- `praxis-refine-introspection` (every forecast is Hit, Miss, or Unscorable)
+### Exit Skills
+
+Target stages and the skills that transition out of this stage:
+
+`Scored`:
+- `praxis-review-introspection`
 
 ## Stage 2: Scored
 
 Every forecast has a final score. The item stays as the record of how well that introspection saw ahead.
 
-**Entry Paths:**
-- `praxis-refine-introspection`
+### Entry Skills
 
-**Exit Paths:**
-Cleared:
-- `praxis-refine-introspection` (on the owner's word; git keeps the item)
+Source stages and the skills that transition into this stage:
+
+`[ Recorded | Scored ]`:
+- `praxis-review-introspection`
+
+### Exit Skills
+
+Target stages and the skills that transition out of this stage:
+
+`[ Scored | Cleared ]`:
+- `praxis-review-introspection`

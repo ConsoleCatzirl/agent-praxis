@@ -1,7 +1,7 @@
 # Agent Behavior
 
 ## Praxis Flow
-All agent behavior must follow the Praxis Flow found at `.praxis/flow.md`.
+All agent behavior must follow the Praxis Flow found at `.praxis/README.md`.
 See `README.md` for more information.
 
 Begin every user prompt by invoking `praxis-flow-entry`; it determines which phase and skill to continue with. Every prompt is decomposed into Tasks; when all of them are trivial, the Plan, Prediction, and Outcome are Bypassed (near-empty) instead of the stages being skipped. The flow ends with `praxis-flow-report`, which returns control to the user.

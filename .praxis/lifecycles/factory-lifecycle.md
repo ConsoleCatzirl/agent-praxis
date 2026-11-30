@@ -4,9 +4,9 @@ Medium confidence belongs to both Unstable and Stable, with hysteresis: the stag
 
 ## Stages
 
-- Unstable
-- Stable
-- Retired
+- `Unstable`
+- `Stable`
+- `Retired`
 
 ## Stage Flow
 
@@ -19,48 +19,89 @@ Stable -> [ Unstable | Retired ]
 Retired -> [ Unstable | Cleared ]
 ```
 
-## Stage 1: Unstable
+## Stage 1: `Unstable`
 
-**Confidence:** [ Low | Medium ]
+### Confidence Levels
 
-**Entry Paths:**
-Low: [ New | Stable | Retired ]
-Medium: [ New | Retired ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Unstable: [ Low | Medium ]
-Stable: High
-Retired: [ None | Low | Medium ]
-Cleared: None
+- `Low`
+- `Medium`
 
-## Stage 2: Stable
+### Entry Paths
 
-**Confidence:** [ Medium | High | Complete ]
+Grammar describing the allowed transitions into each confidence level for this stage.
 
-**Entry Paths:**
-Medium: Stable
-High: [ Unstable | Stable ]
-Complete: Stable
+```
+[ New | Stable | Retired ] -> Low
+[ New | Retired ] -> Medium
+```
 
-**Exit Paths:**
-Stable: [ Medium | High | Complete ]
-Retired: [ Medium | High | Complete ]
-Unstable: [ Low ]
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Low | Medium ] -> [ Unstable | Retired ]
+High -> Stable
+None -> [ Retired | Cleared ]
+```
+
+## Stage 2: `Stable`
+
+### Confidence Levels
+
+Allowed confidence levels for this Stage:
+
+- `Medium`
+- `High`
+- `Complete`
+
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+Stable -> Medium
+[ Unstable | Stable ] -> High
+Stable -> Complete
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Medium | High | Complete ] -> [ Stable | Retired ]
+Low -> Unstable
+```
 
 ## Stage 3: Retired
 
+No longer in active use, but useful as a reference.
+
 A fall of confidence from Low to None is a retirement: the product moves from Unstable to Retired at None in the same move, and an installed product is uninstalled with it.
 
-**Confidence:** [ Any ]
+### Confidence Levels
 
-**Entry Paths:**
-None: Unstable
-Low: Unstable
-Medium: [ Unstable | Stable ]
-High: Stable
-Complete: Stable
+Allowed confidence levels for this Stage:
+ 
+- `Any`
 
-**Exit Paths:**
-Unstable: [ None | Low | Medium ]
-Cleared: [ Any ]
+### Entry Paths
 
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+Unstable -> [ None | Low | Medium ]
+Stable -> [ Medium | High | Complete ]
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ None | Low | Medium ] -> Unstable
+Any -> Cleared
+```
