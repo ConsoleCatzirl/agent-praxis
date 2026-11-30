@@ -18,4 +18,4 @@ description: template for items in `.praxis/tracking/introspections/`.
 
 ## Notes
 
-[ what the scores say about this introspection; anything else ]
+[ anything else about this introspection ]

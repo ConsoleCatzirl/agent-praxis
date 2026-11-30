@@ -57,4 +57,4 @@ and cover items in `.praxis/tracking/` that persist across runs.
 
 - `[Signal Lifecycle]`(signal-lifecycle.md): a metric, Tracked until it is cleared
 - `[Forecast Lifecycle]`(forecast-lifecycle.md): an expectation about Signals, Identified until its first score and then Tracked
-- `[Introspection Lifecycle]`(introspection-lifecycle.md): an introspection's record, Recorded until its forecasts are scored
+- `[Introspection Lifecycle]`(introspection-lifecycle.md): an introspection's record, Recorded until it is cleared
