@@ -39,7 +39,7 @@ The authors recommend giving the directory dedicated git history.
 
 ## How the Flow Runs
 
-Every user prompt goes through the Flow, which is described in [`.praxis/README.md`](./.praxis/README.md) and [`.praxis/lifecycles/flow-lifecycle.md`](./lifecycles/flow-lifecycle.md). Each step is a skill named `praxis-flow-<step>`; `praxis-flow-entry` reads the current state and says which step comes next. The basic process is:
+Every user prompt goes through the Flow, which is described in [`.praxis/README.md`](./.praxis/README.md) and [`.praxis/lifecycles/flow-lifecycle.md`](./.praxis/lifecycles/flow-lifecycle.md). Each step is a skill named `praxis-flow-<step>`; `praxis-flow-entry` reads the current state and says which step comes next. The basic process is:
 
 1. **Anticipate**: determine the work to be done, how to do it, and any other side-effects that may occur.
 2. **Act**: perform the work to be done.

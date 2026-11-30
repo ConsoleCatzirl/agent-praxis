@@ -18,7 +18,7 @@ There are multiple Phases, each with its own skill flow:
 4. `Clear`
 
 The Phases are not strictly linear.
-The lifecycle of a Praxis Flow iteration follows `.praxis/lifecycles/flow-lifecycle`.
+The lifecycle of a Praxis Flow iteration follows `.praxis/lifecycles/flow-lifecycle.md`.
 Use `praxis-flow-entry` for entry or re-entry.
 
 ### Plan

@@ -13,7 +13,7 @@ Tracked -> Cleared
 
 ## Stage Promotion
 
-Stage promotion happens within repeated runs of the `praxis-flow-introspection` skill.
+Stage promotion happens within repeated runs of the `praxis-flow-introspect` skill.
 
 ## Stage 1: Tracked
 
