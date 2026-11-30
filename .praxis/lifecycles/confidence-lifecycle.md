@@ -4,24 +4,26 @@ Base rules for changing confidence levels of a subject.
 
 ## Levels
 
-- None
-- Low
-- Medium
-- High
-- Complete
+- `None`
+- `Low`
+- `Medium`
+- `High`
+- `Complete`
 
 ## Level Flow
 
 State-machine grammar for this lifecycle:
 
 ```
+New -> [ Low | Medium ]
 Low -> [ None | Medium ]
 Medium -> [ None | Low | High ]
 High -> [ Low | Medium | Complete ]
 Complete -> [ Medium | High ]
+None -> [ Low ]
 ```
 
-## Level 0: None
+## Level 1: `None`
 
 Do not trust. Do not use. Considered harmful.
 
@@ -31,14 +33,16 @@ Strong correlation with detrimental outcomes.
 Heavily contradicted by other domain items.
 
 **Entry Paths:**
-- Direct user statement
-- Consistent harmful or detrimental outcomes
+
+`[ Low | Medium ]`:
+- Harmful Outcomes from two independent Plans
 
 **Exit Paths:**
-Low:
-- Revise subject based on new evidence
 
-## Level 1: Low
+`Low`:
+- Reframe item or redesign product
+
+## Level 2: `Low`
 
 Low confidence in benefit or usefulness.
 
@@ -48,42 +52,56 @@ May have numerous contradictiory domain items.
 May have limited evidence.
 
 **Entry Paths:**
+
+`New`:
 - Subject newly created by the agent.
-- Subject has resulted in detrimental or harmful outcomes
+
+`[ Medium | High ]`
+- Subject has resulted in harmful outcomes
+- Subject has resulted in detrimental outcomes 3 revisions in a row.
 
 **Exit Paths:**
-None:
-- Repeated detrimental or harmful outcomes
-- user request
-Medium:
+
+`None`:
+- Harmful outcomes
+- Repeated detrimental outcomes
+
+`Medium`:
 - beneficial unanticipated outcomes
 - repeated use without detrimental or harmful outcomes
 - user request
 
-## Level 2: Medium
+## Level 3: `Medium`
 
 New or refined items with minimal information.
-Medium confidence in accurate or helpful outcomes.
+`Medium` confidence in accurate or helpful outcomes.
 May correlate with accurate outcomes, occassional detrimental outcomes.
 Potential ambiguity or contradiction with other domain items.
 No correlated harmful outcomes.
 
 **Entry Paths:**
+
+`New`:
 - Subject newly created by the user.
-- Subject used repeatedly without harmful outcomes
+
+`Low`:
+- Subject used repeatedly without harmful or detrimental outcomes
+
+`[ High | Complete ]`:
+- Subject has caused detrimental outcomes
 
 **Exit Paths:**
-None:
-- Repeated harmful outcomes
-- user request or direct statement
-Low:
-- Repeated detrimental outcomes
-- user request or direct statement
-High:
-- repeated use without any detrimental or harmful outcomes
-- user request or direct statement
 
-## Level 3: High
+`None`:
+- Repeated harmful outcomes
+
+`Low`:
+- Repeated detrimental outcomes
+
+`High`:
+- Repeated use without any detrimental or harmful outcomes
+
+## Level 4: `High`
 
 Suitable for use without extra verification.
 
@@ -96,16 +114,19 @@ Low ambiguity with other domain items.
 - User request or direct statement
 
 **Exit Paths:**
-Low:
+
+`Low`:
 - Any harmful outcomes
 - user request or direct statement
-Medium:
+
+`Medium`:
 - Any detrimental outcomes
 - user request or direct statement
-Complete:
+
+`Complete`:
 - Numerous uses without any unanticipated outcomes
 
-## Level 4: Complete
+## Level 5: `Complete`
 
 Complete Confidence. Exhaustively verified with no known failure modes. Behavior is fully predictable. Reserved for items with extensive, consistent track records. Fewer confidence updates required.
 
@@ -116,12 +137,15 @@ Highly reinforced and reinforcing.
 Minimal contradictory domain items.
 
 **Entry Paths:**
+
 - numerous uses without any unanticipated outcomes
 
 **Exit Paths:**
-Medium:
+
+`Medium`:
 - Any harmful outcomes
 - user request or direct statement
-High:
+
+`High`:
 - Any unanticipated outcomes
 

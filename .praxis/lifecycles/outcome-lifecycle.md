@@ -5,8 +5,8 @@ An Outcome is the list of effects and results from performing a Plan.
 
 ## Stages
 
-- Actualized
-- Analyzed
+- `Actualized`
+- `Analyzed`
 
 ## Stage Flow
 
@@ -20,31 +20,52 @@ Actualized -> Analyzed
 
 The Outcome has been Actualized and documented in `.praxis/state/outcomes.md`
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-act`
 
-**Exit Paths:**
-Analyzed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Analyzed`:
 - `praxis-flow-analyze`
 
 ## Stage 2: Analyzed
 
 The outcome has been analyzed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Actualized`:
 - `praxis-flow-analyze`
 
-**Exit Paths:**
-Cleared:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 3: Bypassed
 
 A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-decompose`
 
-**Exit Paths:**
-Cleared:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`

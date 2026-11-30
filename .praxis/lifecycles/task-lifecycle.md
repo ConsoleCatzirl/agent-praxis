@@ -4,17 +4,17 @@ Tasks are created during the Decompose phase with the purpose and criteria for t
 
 ## Stages
 
-- Identified
-- Approved
-- Rejected
-- Completed
+- `Identified`
+- `Approved`
+- `Rejected`
+- `Completed`
 
 ## Stage Flow
 
 ```
 New -> Identified
 Identified -> [ Approved | Rejected ]
-Approved -> [ Completed | Rejected ]
+Approved -> Completed
 [ Completed | Rejected ] -> Cleared
 ```
 
@@ -22,13 +22,21 @@ Approved -> [ Completed | Rejected ]
 
 The Tasks for the Plan Actions are documented.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-decompose`
 
-**Exit Paths:**
-Approved:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Approved`:
 - `praxis-flow-plan`
-Rejected:
+
+`Rejected`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
 
@@ -36,34 +44,53 @@ Rejected:
 
 The task is recorded and awaiting execution. Dependencies must be satisfied before moving to In Progress.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Identified`:
 - `praxis-flow-plan`
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Completed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Completed`:
 - `praxis-flow-act`
-Rejected:
-- `praxis-flow-discern`
 
 ## Stage 2: Completed
 
 All sub-tasks are finished. Document outcomes and any artifacts produced.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Approved`:
 - `praxis-flow-act`
 
-**Exit Paths:**
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 3: Rejected
 
 Tasks will not be performed.
 
-**Entry Paths:**
-- `praxis-flow-plan`
-- `praxis-flow-predict`
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Identified`:
 - `praxis-flow-discern`
 
-**Exit Paths:**
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`

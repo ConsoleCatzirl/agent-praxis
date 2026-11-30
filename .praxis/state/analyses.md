@@ -4,4 +4,4 @@
 
 A full list of analyses in arbitrary order, with links to files with additional information.
 
-* [Plan](./analyses/plan-name.md)
+- [Plan](./analyses/plan-name.md)
