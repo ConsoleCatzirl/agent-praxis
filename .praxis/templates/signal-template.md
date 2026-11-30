@@ -19,15 +19,11 @@ Confidence: [ Confidence Level ]
 
 ## Metric
 
-[ The Signal Metric and its current value ]
+[ The Signal Metric: how it is computed, and the name of each per-run value it holds. Forecasts about this Signal, kept in `.praxis/tracking/forecasts/`, cite these names; a Signal may have none. ]
 
-## Forecasts
+## Values
 
-- [ F1: <mean|sum|min|max> <metric> <op> <number> over <N> runs -- <the finding it tests> ]
-
-## Scores
-
-- [ written when scored: each forecast's score and value, and the introspection that scored it ]
+[ One line per run, newest first, written by `praxis-flow-learn`: the date, the run's `Clear state` commit, and each per-run value by name ]
 
 ## Notes
 
