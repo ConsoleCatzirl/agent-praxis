@@ -81,7 +81,7 @@ When the same idea appears in several files, one of them owns it and the others 
 
 `domains/`: what the agent commits to. Nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values), each with its list, directory and README. Rules, principles, values, intentions, opinions and practices follow `lifecycles/assertion-lifecycle.md`; beliefs, environment and expectations follow `lifecycles/evidenced-lifecycle.md`. `domains/README.md` gives each domain's naming scheme.
 
-`factory/`: what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; `factory/README.md` says how to size a product to its complexity. Products follow `lifecycles/factory-lifecycle.md`; the `source` and `install` columns of each product's confidence table say where the product lives and where it is installed, if it is.
+`factory/`: what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; `factory/README.md` says how to size a product to its complexity. Products follow `lifecycles/factory-lifecycle.md`; the `source` and `install` columns of each product's confidence table say where the product lives and where it is installed, if it is; an installed product's path in `factory/` is a symlink to its install path.
 
 `lifecycles/`: the stages of every item, and the phases of the Flow itself (`lifecycles/flow-lifecycle.md`). `lifecycles/README.md` lists them by what they govern: domain items, factory products, state items, and tracking items.
 

@@ -40,12 +40,12 @@ The purpose of the agent, a short name (lowercase, hyphenated, prefixed `praxis-
 8. Grant the fewest tools the responsibility needs. Prefer read-only tools; an agent that writes needs a stated reason.
 9. Write the agent definition as `.praxis/factory/agents/${agent}/${agent}.md` with Claude Code agent frontmatter (`name`, `description`, `tools`, `model`) and a prompt that states the inputs it receives, the output format it returns, and what it must not do.
 10. Write `.praxis/factory/agents/${agent}/README.md` from `.praxis/templates/factory-product-template.md`: purpose, origin, model and effort, tools and why, input and output contract, and conditions for revision.
-11. Register the agent: add the agent to `.praxis/factory/agents.md` in alphabetical order, linking to its README, and a row to `.praxis/tracking/confidence/agents.csv` (`agent,model,effort,complexity,confidence,lifecycle,run-count,source,install`) at `Unstable`, `Low` and run count `0`, with `source` set to `.praxis/factory/agents/`. Then fill in the model and effort in the row.
-12. Install it as `praxis-promote-factory` describes, and set `install` to `.claude/agents/` in its row: agents are installed from Low, a standing exception of the owner's.
-13. Commit the agent's README, the list, and the table row as one logical change with `git`, and the installed file in `.claude/agents/<name>.md`.
+11. Register the agent: add the agent to `.praxis/factory/agents.md` in alphabetical order, linking to its README, and a row to `.praxis/tracking/confidence/agents.csv` (`agent,model,effort,complexity,confidence,lifecycle,run-count,source,install`) at `Unstable`, `Low` and run count `0`, with `source` set to `.praxis/factory/agents/${agent}` and `install` empty for now. Then fill in the model and effort in the row.
+12. Install it as `praxis-promote-factory` describes: the agent file moves to `.claude/agents/${agent}.md`, its path in the factory becomes a symlink to it, and `install` is set to `.claude/agents/${agent}.md` in its row: agents are installed from Low, a standing exception of the owner's.
+13. Commit the agent's README, the list, the table row, the installed file in `.claude/agents/${agent}.md` and the symlink to it as one logical change with `git`.
 
 ## Output
-A new agent installed at `.claude/agents/${agent}.md` and recorded in the `install` column of its row, with its README (from `.praxis/templates/factory-product-template.md`) in `.praxis/factory/agents/${agent}/`, a list entry, a tracking row at Unstable and Low with its install location, and commits in both repositories.
+A new agent installed at `.claude/agents/${agent}.md`, with its factory path a symlink to it, and recorded in the `install` column of its row, with its README (from `.praxis/templates/factory-product-template.md`) in `.praxis/factory/agents/${agent}/`, a list entry, a tracking row at Unstable and Low with its install location, and commits in both repositories.
 
 ## Success Criteria
 - The agent does what its README says, shown by the recorded test or trial.
