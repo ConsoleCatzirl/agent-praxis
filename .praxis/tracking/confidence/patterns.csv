@@ -1,6 +1,6 @@
-confidence,lifecycle,complexity,details,name
-Medium,Hypothesized,Structural,clear-praxis-state.md,Clear Praxis State
-Low,Hypothesized,Qualitative,create-a-praxis-component.md,Create a Praxis Component
-Low,Hypothesized,Qualitative,introspect.md,Introspect
-Low,Hypothesized,Qualitative,refine-a-praxis-component.md,Refine a Praxis Component
-Medium,Hypothesized,Structural,verify-praxis-state.md,Verify Praxis State
+confidence,lifecycle,complexity,details,name,source,install
+Medium,Hypothesized,Structural,clear-praxis-state.md,Clear Praxis State,.praxis/factory/patterns/clear-praxis-state.md,
+Low,Hypothesized,Qualitative,create-a-praxis-component.md,Create a Praxis Component,.praxis/factory/patterns/create-a-praxis-component.md,
+Low,Hypothesized,Qualitative,introspect.md,Introspect,.praxis/factory/patterns/introspect.md,
+Low,Hypothesized,Qualitative,refine-a-praxis-component.md,Refine a Praxis Component,.praxis/factory/patterns/refine-a-praxis-component.md,
+Medium,Hypothesized,Structural,verify-praxis-state.md,Verify Praxis State,.praxis/factory/patterns/verify-praxis-state.md,
