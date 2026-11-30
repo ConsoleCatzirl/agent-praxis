@@ -29,14 +29,17 @@ Columns: `confidence`, `lifecycle`, `complexity`, `details`, `name`
 ### Factory Products
 
 [Scripts](./confidence/scripts.csv)
-Columns: `script`, `confidence`, `lifecycle`, `run-count`
+Columns: `script`, `complexity`, `confidence`, `lifecycle`, `run-count`, `source`, `install`
 `script`: the factory script being tracked
+`complexity`: highest complexity level of this script
 `confidence`: the confidence level for this script
 `lifecycle`: the lifecycle state for this script
 `run-count`: run count since last modification
+`source`: where this script lives (see Source and Install below)
+`install`: where this script is installed (see Source and Install below)
 
 [Skills](./confidence/skills.csv)
-Columns: `skill`, `model`, `effort`, `complexity`, `confidence`, `lifecycle`, `run-count`
+Columns: `skill`, `model`, `effort`, `complexity`, `confidence`, `lifecycle`, `run-count`, `source`, `install`
 `skill`: the factory skill being tracked
 `model`: the model for this confidence level and run count
 `effort`: the effort level for this confidence level and run count
@@ -44,15 +47,20 @@ Columns: `skill`, `model`, `effort`, `complexity`, `confidence`, `lifecycle`, `r
 `confidence`: the confidence level for this skill
 `lifecycle`: lifecycle state for this skill.
 `run-count`: run count for this skill at this confidence level
+`source`: where this skill lives (see Source and Install below)
+`install`: where this skill is installed (see Source and Install below)
 
 [Agents](./confidence/agents.csv)
-Columns: `agent`, `model`, `effort`, `confidence`, `lifecycle`, `run-count`
+Columns: `agent`, `model`, `effort`, `complexity`, `confidence`, `lifecycle`, `run-count`, `source`, `install`
 `agent`: the factory agent being tracked
 `model`: the model for this confidence level and run count
 `effort`: the effort level for this confidence level and run count
+`complexity`: highest complexity level of this agent
 `confidence`: the confidence level for this agent
 `lifecycle`: lifecycle state for this agent.
 `run-count`: run count for this agent at this confidence level
+`source`: where this agent lives (see Source and Install below)
+`install`: where this agent is installed (see Source and Install below)
 
 [Habits](./confidence/habits.csv)
 Columns: `habit`, `confidence`, `lifecycle`, `run-count`
@@ -69,11 +77,17 @@ Columns: `hook`, `confidence`, `lifecycle`, `run-count`
 `run-count`: run count for this hook at this confidence level
 
 [Tools](./confidence/tools.csv)
-Columns: `tool`, `confidence`, `lifecycle`, `run-count`
+Columns: `tool`, `confidence`, `lifecycle`, `run-count`, `source`, `install`
 `tool`: the factory skill being tracked
 `confidence`: the confidence level for this tool
 `lifecycle`: lifecycle state for this tool.
 `run-count`: run count for this tool at this confidence level
+`source`: where this tool lives (see Source and Install below)
+`install`: where this tool is installed (see Source and Install below)
+
+### Source and Install
+
+The `source` and `install` columns say where each product lives and where it is installed. `source` is the path of the factory directory that holds the product (for a skill, `.praxis/factory/skills/`), or the keyword `built-in` for a product that the agent tool provides itself. `install` is the path of the directory the product is installed in (`.claude/skills/` for a skill, `.claude/agents/` for an agent), and is empty while the product is uninstalled. When a product is installed and when it is uninstalled is given by `praxis-promote-factory`: High confidence installs a skill (Medium for a `praxis-flow-*` skill), an agent is installed from Low, and a product is uninstalled only at None or when Retired.
 
 ### Praxis Stage Delegation
 

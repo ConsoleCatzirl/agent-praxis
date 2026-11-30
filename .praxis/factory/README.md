@@ -14,7 +14,7 @@ Create scripts, skills, hooks, tools, agents, and patterns to connect them; trac
 
 ## List of Factory Products
 
-A list of each product can be found in `.praxis/factory/${type}.md`, and what is installed in `.praxis/factory/installs.yaml`.
+A list of each product can be found in `.praxis/factory/${type}.md`, and where each product lives and is installed in the `source` and `install` columns of its confidence table (`.praxis/tracking/confidence.md`).
 
 ## Factory Product Lifecycles
 

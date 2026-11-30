@@ -28,7 +28,7 @@ If two Asserted items contradict, do not choose between them: resolve the contra
 - If an Asserted domain item is violated, or set aside, record it in the Analysis.
 
 ### Skills and the Factory
-- Praxis skills live in `.praxis/factory/skills/<name>/SKILL.md`; the directory name, the `name` in the frontmatter, and the name used in other files are the same. A skill is installed by moving it to `.claude/skills/<name>/`, with nothing left in `.praxis/factory/skills/` and the move recorded in `.praxis/factory/installs.yaml`, when its confidence reaches the level the install lifecycle gives (`.praxis/lifecycles/install-lifecycle.md`).
+- Praxis skills live in `.praxis/factory/skills/<name>/SKILL.md`; the directory name, the `name` in the frontmatter, and the name used in other files are the same. A skill is installed by moving it to `.claude/skills/<name>/`, with nothing left in `.praxis/factory/skills/` and the move recorded in the `install` column of its row in `.praxis/tracking/confidence/skills.csv`, when its confidence reaches the level `praxis-promote-factory` gives.
 - New factory products (agents, habits, hooks, patterns, scripts, skills, tools) are created with `praxis-create-<type>` and start Unstable at Low confidence. Do not promote them without user approval, per `.praxis/lifecycles/factory-lifecycle.md` and `praxis-promote-factory`.
 
 ### Commits

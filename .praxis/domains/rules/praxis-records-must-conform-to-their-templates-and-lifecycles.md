@@ -36,7 +36,7 @@ A template or lifecycle changes in a way that makes the standard impossible to a
 Reinforcing:
 - Rule: Every Habit Step MUST Name a Factory Product Other Than a Skill or Agent
 - Rule: Every Pattern MUST Be Carried Out by at Least One Skill
-- Rule: An Installed Skill MUST Be Recorded in installs.yaml
+- Rule: An Installed Skill MUST Be Recorded in Its Install Column
 
 Ambiguous:
 - none known
