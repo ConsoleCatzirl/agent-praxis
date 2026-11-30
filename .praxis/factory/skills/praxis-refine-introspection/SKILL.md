@@ -1,6 +1,6 @@
 ---
 name: praxis-refine-introspection
-description: Score the forecasts of earlier introspections, move an item to Scored when every forecast is final, and correct or clear items.
+description: Correct an introspection's item, or clear it. Scoring forecasts is `praxis-refine-forecast`.
 confidence: Low
 complexity: Qualitative
 ---
@@ -11,33 +11,32 @@ complexity: Qualitative
 Praxis Template
 
 ## Purpose
-Close the loop on introspection: say which forecasts held, so that introspection is judged by what followed it.
+Keep each introspection's item true to what that introspection read and found, and clear it only when the owner asks.
 
 ## When to Use
-When an introspection runs and earlier items are Recorded, or an item must be corrected or cleared.
+When an item in `.praxis/tracking/introspections/` must be corrected or cleared.
 
 ## How it Works
-The skill reads each Recorded item's forecasts against the metrics of the runs since its marker, writes each score, and moves an item to Scored when none is still too early.
+The skill edits only the field that is wrong, and says what and why in Notes; to clear an item it removes the item and its list line.
 
 ## Requirements
 At least one item in `.praxis/tracking/introspections/`.
 
 ## Inputs
-The name of the scoring introspection (its Plan), or the item to correct and the reason.
+The item to correct or clear, and the reason.
 
 ## Procedure
-1. Read every Recorded item in `.praxis/tracking/introspections/` and the metrics of the runs since its marker.
-2. Score each forecast Hit, Miss, Unscorable or Too early, with the value found, in a Scores section of the item naming the scoring Plan. An item with a Too early forecast stays Recorded; when every forecast is Hit, Miss or Unscorable, set its Status to Scored.
-3. For each Miss, write in Notes what the forecast assumed and what happened instead, and whether the finding behind it was wrong or its fix did not work; say so when a Hit was on a target the history already guaranteed. Update the item's modified timestamp from `date -Iseconds`.
-4. To correct an item, edit only the field that is wrong, say what and why in Notes, and never change a forecast after it has been scored. To clear a Scored item, only when the owner asks, remove it with `git rm` and its line from the list; git keeps it.
-5. Commit the items and `.praxis/tracking/introspections.md` as one logical change, and give the scores to the introspection's Outcome.
+1. Read the item and `.praxis/tracking/introspections.md`.
+2. To correct an item, edit only the field that is wrong, say what and why in Notes, and update the modified timestamp from `date -Iseconds`.
+3. To clear an item, only when the owner asks, remove it with `git rm` and its line from the list; git keeps it. First check that no forecast in `.praxis/tracking/forecasts/` names it in `Made by`; where one does, change that line to the Plan that made the forecast.
+4. Commit the item and `.praxis/tracking/introspections.md` as one logical change.
 
 ## Output
-Scores written into the items, items moved to Scored when final, and the scores for the introspection's Outcome.
+A corrected item, or an item cleared with its list line.
 
 ## Success Criteria
-- Every scored forecast has its value and the scoring Plan named.
-- An item is Scored only when no forecast is Too early.
+- Only the field that was wrong changed, and Notes says why.
+- No forecast names an item that no longer exists.
 
 ## Domain Alignment
 
@@ -50,17 +49,18 @@ Unaligned
 ## Related Skills
 
 - praxis-create-introspection
+- praxis-refine-forecast
 - praxis-flow-introspect
 
 ## Troubleshooting
 
-### Issue: A forecast cannot be scored
+### Issue: A forecast names the item to clear
 
 Identifying:
-The metric it names is not recorded in the runs.
+A forecast's `Made by` line names the introspection.
 
 Solution:
-Score it Unscorable and say which metric is missing.
+Change it to the Plan that made the forecast, then clear the item.
 
 ## Notes
 

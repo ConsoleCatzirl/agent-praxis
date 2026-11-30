@@ -33,7 +33,7 @@ The Signal's name, what it describes, how it is measured, and what it is for; fo
 2. Look for the name in `.praxis/tracking/signals.md`. If it is listed, this is a revision: read its file and change only what the reason touches.
 3. Write `.praxis/tracking/signals/${subject}-${measure}.md` (lowercase, hyphenated, like `outcomes-accurate.md`) from the template, with the template's headings in its order:
    - **Description**: what the Signal measures.
-   - **Metric**: how it is computed, stated so that a script can compute it (for a mechanical metric, say what is counted and where the number is printed or written). A metric that needs judgement says so and names the skill that makes it.
+   - **Metric**: how it is computed, stated so that a script can compute it (for a mechanical metric, say what is counted and where the number is printed or written), and the name of each per-run value it holds, which forecasts about the Signal cite. A metric that needs judgement says so and names the skill that makes it.
    - **Purpose**: what it tracks and why, naming the domain items it serves (Rule, Value, Intention).
    - **Values**: `None yet: no run has been recorded in this project.` for a new Signal; `praxis-flow-learn` adds readings, newest first. Leave the readings of a revised Signal alone and say in Notes that its metric changed (a changed metric is comparable only from the change).
    - **Notes**: limits and cautions; `None.` when there are none.
@@ -62,6 +62,7 @@ Unaligned
 ## Related Skills
 
 - praxis-refine-script
+- praxis-create-forecast
 - praxis-flow-learn
 - praxis-flow-introspect
 - praxis-flow-self-review

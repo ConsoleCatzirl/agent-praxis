@@ -11,7 +11,7 @@ Complexity: Qualitative
 
 ## Description
 
-Analyze the whole history of runs for patterns the single-run review cannot see, record forecasts, and score the forecasts of earlier introspections.
+Analyze the whole history of runs for patterns the single-run review cannot see, write forecasts about the signals, and score the forecasts of earlier introspections against them.
 
 ## Origin
 
@@ -24,8 +24,10 @@ The owner asks for introspection, or after several recorded runs.
 ## Procedure
 
 1. Skill: `praxis-flow-introspect` (the analysis across runs)
-2. Skill: `praxis-create-introspection` (record the forecasts)
-3. Skill: `praxis-refine-introspection` (score earlier forecasts)
+2. Skill: `praxis-refine-forecast` (score earlier forecasts against their signals, and review the signals)
+3. Skill: `praxis-create-forecast` (write the new forecasts, and those that adjust earlier ones)
+4. Skill: `praxis-create-introspection` (record the introspection's item)
+5. Skill: `praxis-refine-introspection` (correct or clear an item)
 
 ## Conditions for Revision
 
