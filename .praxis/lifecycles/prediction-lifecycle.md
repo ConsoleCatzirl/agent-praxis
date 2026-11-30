@@ -84,7 +84,7 @@ Target stages and the skills that transition out of this stage:
 
 ## Stage 4: Actualized
 
-Actualized outcomes are documented in memory/predictions.md
+Actualized outcomes are documented in `.praxis/state/outcomes/`
 
 ### Entry Skills
 
