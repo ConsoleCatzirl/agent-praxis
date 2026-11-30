@@ -1,5 +1,5 @@
 ---
-description: template for files matching `.praxis/lifecycles/{assertion,evidenced}-lifecycle.md`.
+description: template for `.praxis/lifecycles/confidence-lifecycle.md`.
 ---
 
 # Confidence Lifecycle

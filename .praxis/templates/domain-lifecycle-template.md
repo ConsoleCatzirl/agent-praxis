@@ -1,5 +1,5 @@
 ---
-description: template for files matching `.praxis/lifecycles/{assertion,evidenced}-lifecycle.md`.
+description: template for the lifecycles of domain items and factory products: `.praxis/lifecycles/{assertion,evidenced,factory}-lifecycle.md`.
 ---
 
 # [ Assertion | Evidenced ] Lifecycle

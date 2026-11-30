@@ -1,6 +1,6 @@
 ---
 name: praxis-create-lifecycle
-description: Write a new lifecycle in `.praxis/lifecycles/` from the state or confidence lifecycle template, list it, check it, and name the scripts and documents that must learn it. Use when a new kind of item needs stages of its own.
+description: Write a new lifecycle in `.praxis/lifecycles/` from the state or domain lifecycle template, list it, check it, and name the scripts and documents that must learn it. Use when a new kind of item needs stages of its own.
 confidence: Low
 complexity: Qualitative
 implements:
@@ -28,8 +28,8 @@ The kind of item, where its items live, and the skills that create and change th
 The lifecycle's name, the items it covers, and their stages.
 
 ## Procedure
-1. Read `.praxis/lifecycles/README.md`, the templates `.praxis/templates/state-lifecycle-template.md` and `.praxis/templates/confidence-lifecycle-template.md`, and one lifecycle of each kind (`.praxis/lifecycles/analysis-lifecycle.md`, `.praxis/lifecycles/factory-lifecycle.md`). Check that no lifecycle in `.praxis/lifecycles/` already covers the items; if one does, stop and change it instead.
-2. Choose the template: the state template for items moved by skills alone (state, tracking records such as introspections), the confidence template for items whose stage follows confidence levels (domain items, factory products).
+1. Read `.praxis/lifecycles/README.md`, the templates `.praxis/templates/state-lifecycle-template.md` and `.praxis/templates/domain-lifecycle-template.md`, and one lifecycle of each kind (`.praxis/lifecycles/analysis-lifecycle.md`, `.praxis/lifecycles/factory-lifecycle.md`). Check that no lifecycle in `.praxis/lifecycles/` already covers the items; if one does, stop and change it instead.
+2. Choose the template: the state template for items moved by skills alone (state, tracking records such as introspections), the domain template for items whose stage follows confidence levels (domain items, factory products).
 3. Choose the stages, each with a one-sentence meaning that no other stage shares. Write the Stage Flow (`New -> ...`; `New` and `Cleared` are implicit) so that every stage is reachable from New and can reach Cleared, and no edge exists that no skill or rule takes.
 4. Write `.praxis/lifecycles/${name}-lifecycle.md` from the template: a paragraph saying what the items are and where they live; `## Stages`; `## Stage Flow`; and a `## Stage N: Name` section per stage, numbered from 1, with its description and its Entry Paths and Exit Paths. In a state lifecycle, each path names the skill that takes it in backticks (an existing skill directory in `.praxis/factory/skills/`), with its condition in parentheses; in a confidence lifecycle, each path is labelled with the confidence levels it allows, and the stage's `**Confidence:**` line lists them. Write who decided a rule and when, as the other lifecycles do.
 5. Add the lifecycle to `.praxis/lifecycles/README.md` under the section for its kind (Domain, Factory, State, Tracking), with a one-line description; add a section if none fits.
