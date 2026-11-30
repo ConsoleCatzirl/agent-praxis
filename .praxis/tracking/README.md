@@ -8,9 +8,15 @@ An overview of confidence tables can be found in `.praxis/tracking/confidence.md
 
 ## Signals
 
-Data points for tracking the performance and quality of The Praxis Flow itself, with its forecasts and their scores.
+Data points for tracking the performance and quality of The Praxis Flow itself.
 
 An overview of signal metrics can be found in `.praxis/tracking/signals.md`.
+
+## Forecasts
+
+Expectations about signals, each scored against the runs that follow it. A forecast relates to at least one signal; a signal may have none.
+
+A list of forecasts can be found in `.praxis/tracking/forecasts.md`.
 
 ## Introspections
 

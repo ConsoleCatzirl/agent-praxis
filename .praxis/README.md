@@ -89,7 +89,7 @@ When the same idea appears in several files, one of them owns it and the others 
 
 `templates/`: one template per kind of file, including the templates for new lifecycles (`templates/state-lifecycle-template.md` for state items, `templates/domain-lifecycle-template.md` for domain items and factory products, `templates/confidence-lifecycle-template.md` for the confidence lifecycle).
 
-`tracking/`: what persists across runs. `tracking/confidence/` holds one table per kind of item (confidence, stage and use counts), `tracking/signals/` the measures of the Flow's quality, with their forecasts and the scores of those forecasts, and `tracking/introspections/` the record of each introspection.
+`tracking/`: what persists across runs. `tracking/confidence/` holds one table per kind of item (confidence, stage and use counts), `tracking/signals/` the measures of the Flow's quality, `tracking/forecasts/` the expectations about those signals with their scores, and `tracking/introspections/` the record of each introspection.
 
 ### What a Run Touches
 
