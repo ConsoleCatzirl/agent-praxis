@@ -1,6 +1,6 @@
 # Task Lifecycle
 
-Tasks are created during the Decompose phase with the purpose and criteria for the Plans created during the Plan phase of the Praxis Flow.
+Tasks are created by `praxis-flow-decompose` in the Plan phase of the Praxis Flow, with the purpose and criteria for the Plans created by `praxis-flow-plan` in the same phase.
 
 ## Stages
 

@@ -15,7 +15,7 @@ There are multiple Phases, each with its own skill flow:
 1. `Plan`
 2. `Act`
 3. `Reflect`
-4. `Clear`
+4. `End`
 
 The Phases are not strictly linear.
 The lifecycle of a Praxis Flow iteration follows `.praxis/lifecycles/flow-lifecycle.md`.
@@ -31,11 +31,11 @@ Perform the procedures of Approved Plans.
 
 ### Reflect
 
-Analyze the Predictions and Outcomes for each Plan, suggest changes to Domain Items and Factory Products, and summarize what happened and any learnings.
+Analyze the Predictions and Outcomes for each Plan, suggest changes to Domain Items and Factory Products, and record what was learned.
 
-### Clear
+### End
 
-Remove state related to Plans and Tasks that have been completed, analyzed, and recorded.
+Report what happened to the user, then remove state related to Plans and Tasks that have been completed, analyzed, and recorded.
 
 ## Special Flow-Related Tasks
 
@@ -98,6 +98,6 @@ When the same idea appears in several files, one of them owns it and the others 
 | Plan | `domains/`, `factory/` | `state/tasks/`, `state/plans/`, `state/predictions/` |
 | Act | the Plan's skills in `factory/skills/` | `state/outcomes/`, and the project itself |
 | Reflect | `state/`, `tracking/` | `state/analyses/`, `tracking/`, and `domains/` or `factory/` when a change is made |
-| Clear | `state/` | clears `state/` |
+| End | `state/` | clears `state/` |
 
 Every phase commits what it changed under `.praxis/` when it ends.

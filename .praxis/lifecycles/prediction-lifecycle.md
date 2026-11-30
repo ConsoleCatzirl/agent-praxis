@@ -1,7 +1,7 @@
 # Prediction Lifecycle
 
 This document defines the lifecycle stages for plans tracked in `.praxis/state/predictions.md`.
-Predictions are anticipations of task outcomes made during the Anticipate phase.
+Predictions are anticipations of task outcomes made during the Plan phase.
 
 ## Stages
 
@@ -26,7 +26,7 @@ Approved -> Actualized
 
 ## Stage 1: Created
 
-Anticipated outcomes are documented in memory/predictions.md
+Anticipated outcomes are documented in `.praxis/state/predictions/`
 
 ### Entry Skills
 

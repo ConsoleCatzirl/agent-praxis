@@ -9,7 +9,7 @@ The list of Praxis Phases:
 - `Plan`
 - `Act`
 - `Reflect`
-- `Clear`
+- `End`
 
 ## Phase Promotion
 
@@ -60,7 +60,7 @@ Grammar defining the skills that modify Praxis State for the Flow, and the skill
 
 ## Phase 3: Reflect
 
-Analyze the Predictions and Outcomes for each Plan, suggest changes to Domain Items and Factory Products, and summarize what happened and any learnings.
+Analyze the Predictions and Outcomes for each Plan, suggest changes to Domain Items and Factory Products, and record what was learned.
 
 ### Phase State
 
@@ -76,13 +76,12 @@ Grammar defining the skills that modify Praxis State for the Flow, and the skill
 ```
 `praxis-flow-analyze` -> `praxis-flow-learn`
 `praxis-flow-learn` -> `praxis-flow-record`
-`praxis-flow-record` -> `praxis-flow-report`
-`praxis-flow-report` -> Clear
+`praxis-flow-record` -> End
 ```
 
-## Phase 4: Clear
+## Phase 4: End
 
-Remove state related to Plans and Tasks that have been completed, analyzed, and recorded.
+Report what happened to the user, then remove state related to Plans and Tasks that have been completed, analyzed, and recorded. `Done` ends the grammar and is not a Phase: the iteration is over and control is with the user.
 
 ### Phase State
 
@@ -100,5 +99,6 @@ State modified in the Phase.
 Grammar defining the skills that modify Praxis State for the Flow, and the skills and/or Phases they are followed by:
 
 ```
-`praxis-flow-clear-state` -> End
+`praxis-flow-report` -> `praxis-flow-clear-state`
+`praxis-flow-clear-state` -> Done
 ```

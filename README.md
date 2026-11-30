@@ -41,10 +41,10 @@ The authors recommend giving the directory dedicated git history.
 
 Every user prompt goes through the Flow, which is described in [`.praxis/README.md`](./.praxis/README.md) and [`.praxis/lifecycles/flow-lifecycle.md`](./.praxis/lifecycles/flow-lifecycle.md). Each step is a skill named `praxis-flow-<step>`; `praxis-flow-entry` reads the current state and says which step comes next. The basic process is:
 
-1. **Anticipate**: determine the work to be done, how to do it, and any other side-effects that may occur.
+1. **Plan**: determine the work to be done, how to do it, and the outcomes and side-effects anticipated.
 2. **Act**: perform the work to be done.
-3. **Reflect**: compare actualized results with anticipated results, adjust domain items and factory products as needed, and report back to the user.
-4. **Clear**: remove state after iteration completion.
+3. **Reflect**: compare actualized results with anticipated results, and adjust domain items and factory products as needed.
+4. **End**: report back to the user, then remove state after iteration completion.
 
 Additionally, **Self-Review** can check internal consistency, and **Introspection** can look for self improvements.
 

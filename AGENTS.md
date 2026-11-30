@@ -6,7 +6,7 @@ See `README.md` for more information.
 
 Begin every user prompt by invoking `praxis-flow-entry`; it determines which phase and skill to continue with. Every prompt is decomposed into Tasks; when all of them are trivial, the Plan, Prediction, and Outcome are Bypassed (near-empty) instead of the stages being skipped. The flow ends with `praxis-flow-report`, which returns control to the user.
 
-Phases: Plan (`praxis-flow-decompose`, `praxis-flow-plan`) -> Anticipate (`praxis-flow-predict`, `praxis-flow-discern`) -> Act (`praxis-flow-act`) -> Reflect (`praxis-flow-analyze`, `praxis-flow-learn`, `praxis-flow-record`) -> Return (`praxis-flow-report`, which ends by clearing the state with `praxis-flow-clear-state`).
+Phases: Plan (`praxis-flow-decompose`, `praxis-flow-plan`, `praxis-flow-predict`, `praxis-flow-discern`) -> Act (`praxis-flow-act`) -> Reflect (`praxis-flow-analyze`, `praxis-flow-learn`, `praxis-flow-record`) -> End (`praxis-flow-report`, then `praxis-flow-clear-state`, which clears the state).
 
 ### Domains
 Domain items live in `.praxis/domains/` (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values); see `.praxis/domains/README.md`.
