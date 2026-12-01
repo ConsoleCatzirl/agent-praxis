@@ -37,15 +37,15 @@ As Outcomes are created in `.praxis/state/outcomes/`:
   3. Create a new Analysis in `.praxis/state/analyses/` from the template [.praxis/templates/analysis-template.md](../../../templates/analysis-template.md).
   4. Mark the relevant Predictions Analyzed.
   5. Mark the Outcome Analyzed.
-  4. Summarize any surprises.
+  6. Tell the user, in plain conversation, the Outcome and its Analysis, one summary for each Analysis as it is created and not once for all of them: what the Plan did, what happened against what was anticipated, the Surprises, anything Unfulfilled, and the Result.
 
 ## Output
 
-A Created Analysis.
+A Created Analysis, and a conversational summary of its Outcome and Analysis for the user.
 
 ## Success Criteria
 
-Analysis is successfully written to state.
+Analysis is successfully written to state, and the user has been told its Outcome and Result.
 
 ## Domain Alignment
 
