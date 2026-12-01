@@ -24,6 +24,8 @@ The name of an item says what kind of commitment it holds, by its grammatical fo
 
 Items that express one idea at a different commitment share a stem, so that the link between them shows in their names: the value "Accurate Anticipation", the intention "Predicting Outcomes Accurately", the principle "Anticipation Before Action" and the practice "State Falsifiable Anticipated Outcomes".
 
+The names and number of domain categories are highly subjective, and changing them can have significant impact on how an agent responds to the Flow. The directory structure of [.praxis/domains/](./) essentially encodes the framing of epistemic commitments for the project.
+
 ## Lists of Domain Items
 
 For each domain, a list of domain items can be found at `.praxis/domains/${domain}.md`,

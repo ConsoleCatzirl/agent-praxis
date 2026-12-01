@@ -8,92 +8,39 @@ This template holds the working plumbing (the flow, skills, lifecycles, template
 
 ## Contents
 
-- [Key Terms](#key-terms)
-- [Nested READMEs](#nested-readmes)
 - [Getting Started](#getting-started)
-- [How the Flow Runs](#how-the-flow-runs)
-- [Directory Structure](#directory-structure)
-
-## Key Terms
-
-- **Task**: something the user asked for.
-- **Plan**: an ordered list of steps that completes one or more Tasks.
-- **Prediction**: the expected results of a Plan, written before the Plan is performed.
-- **Outcome**: what happened when the Plan was performed.
-- **Analysis**: the comparison of an Outcome with its Prediction.
-- **Domain Item**: an entry in one of the categories under [.praxis/domains/](.praxis/domains/).
-- **Factory Product**: automation created in one of the categories under [.praxis/factory/](.praxis/factory/).
-
-`.praxis/state/README.md` describes the state types, [.praxis/domains/README.md](.praxis/domains/README.md) the domain items, and [.praxis/factory/README.md](.praxis/factory/README.md) the factory products. Other terms belong in [`.praxis/glossary.md`](.praxis/glossary.md), which defines the terms the Flow uses.
-
-## Nested READMEs
-
-Subdirectories have their own README.md files describing the contents of the subdirectory in more detail.
+- [What a Run Looks Like](#what-a-run-looks-like)
+- [What Is in `.praxis/`](#what-is-in-praxis)
 
 ## Getting Started
 
-1. Add a copy of `.praxis` to the root of your project.
-2. Use your favorite tool to ask your favorite model to incorporate `.praxis` into your project.
+1. Copy the `.praxis/` directory into the root of your project.
+2. Copy `AGENTS.md` into the root of your project, and link `CLAUDE.md` to it if you use Claude Code. If your project already has an instructions file, merge the Praxis Flow section of `AGENTS.md` into it.
+3. Use your favorite tool to ask your favorite model to incorporate `.praxis/` into your project: to read [.praxis/README.md](.praxis/README.md), and to say what in your project it changes.
 
-The authors recommend giving the directory dedicated git history.
+The authors recommend giving `.praxis/` its own git history, since each stage of a run commits what it changed there.
 
-## How the Flow Runs
+## What a Run Looks Like
 
-Every user prompt goes through the Flow, which is described in [`.praxis/README.md`](./.praxis/README.md) and [`.praxis/lifecycles/flow-lifecycle.md`](./.praxis/lifecycles/flow-lifecycle.md). Each step is a skill named `praxis-flow-<step>`; `praxis-flow-entry` reads the current state and says which step comes next. The basic process is:
+Every prompt you give the agent goes through the Flow. The agent turns the prompt into **Tasks** (what to do), writes **Plans** (how), predicts what each Plan will do (a **Prediction**), performs the Plan (an **Outcome**), and compares the two (an **Analysis**). What it learns changes its **domain items**, the commitments it holds, and its **factory products**, the automation it uses. The basic process is:
 
 1. **Plan**: determine the work to be done, how to do it, and the outcomes and side-effects anticipated.
 2. **Act**: perform the work to be done.
 3. **Reflect**: compare actualized results with anticipated results, and adjust domain items and factory products as needed.
-4. **End**: report back to the user, then remove state after iteration completion.
+4. **End**: report back to you, then remove state after the iteration is complete.
 
 Additionally, **Self-Review** can check internal consistency, and **Introspection** can look for self-improvements.
 
-## Directory Structure
+The Flow is described in more detail in [.praxis/README.md](.praxis/README.md) and [.praxis/lifecycles/flow-lifecycle.md](.praxis/lifecycles/flow-lifecycle.md), and every term it uses is defined in [.praxis/glossary.md](.praxis/glossary.md).
 
-Everything related to the Praxis Flow can be found in `.praxis/`:
+## What Is in `.praxis/`
 
-```tree
-.praxis/
-├── domains/
-│   ├── beliefs/
-│   ├── environment/
-│   ├── expectations/
-│   ├── intentions/
-│   ├── opinions/
-│   ├── practices/
-│   ├── principles/
-│   ├── rules/
-│   └── values/
-├── factory/
-│   ├── agents/
-│   ├── habits/
-│   ├── hooks/
-│   ├── patterns/
-│   ├── scripts/
-│   ├── skills/
-│   └── tools/
-├── lifecycles/
-├── state/
-│   ├── analyses/
-│   ├── outcomes/
-│   ├── plans/
-│   ├── predictions/
-│   └── tasks/
-├── templates/
-├── tracking/
-│   ├── confidence/
-│   ├── introspections/
-│   └── signals/
-└── glossary.md
-```
+Each directory has its own `README.md`, which describes its contents in more detail.
 
-- `.praxis/`: Base directory for everything related to Praxis Flow
-- [.praxis/glossary.md](.praxis/glossary.md): Definitions for key Praxis Flow terms
-- [.praxis/domains/](.praxis/domains/): Each subdirectory is a category of domain items.
-- [.praxis/factory/](.praxis/factory/): The Automation Factory: automating repeated tasks
-- [.praxis/lifecycles/](.praxis/lifecycles/): State-machine grammars describing allowed transitions for each component
-- `.praxis/state/`: State tracking for each run through the Praxis Flow
-- [.praxis/templates/](.praxis/templates/): Templates for all aspects of the Praxis Flow
-- [.praxis/tracking/](.praxis/tracking/): Tracking the confidence / quality of domain items, factory products, and the flow itself.
-
-**Note**: The names and number of domain categories is highly subjective, and changing them can have significant impact on how an agent responds to the flow. The directory structure of the [.praxis/domains/](.praxis/domains/) subdirectory essentially encodes the framing for epistemic commitments for the project.
+- [.praxis/domains/](.praxis/domains/): what the agent commits to, in nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values). Asserted items are enforced.
+- [.praxis/factory/](.praxis/factory/): what the agent uses to act: agents, habits, hooks, patterns, scripts, skills, and tools, with the skills that carry out each step of the Flow.
+- [.praxis/lifecycles/](.praxis/lifecycles/): the stages of every item, and the moves between them.
+- `.praxis/state/`: the current run: Tasks, Plans, Predictions, Outcomes, and Analyses.
+- [.praxis/templates/](.praxis/templates/): the shape of every file.
+- [.praxis/tracking/](.praxis/tracking/): confidence tables, signals, forecasts, and introspections, which persist across runs.
+- [.praxis/glossary.md](.praxis/glossary.md): definitions of the terms.
