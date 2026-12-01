@@ -26,7 +26,7 @@ The structural assessment has run in the same Plan, or its findings are known.
 
 ## Inputs
 - The same scope as `praxis-assess-structure`: `.praxis/` and the agent layer and documents of the project.
-- The definition sites: [.praxis/glossary.md](../../../glossary.md), [.praxis/README.md](../../../README.md) (the Flow overview), [.praxis/lifecycles/flow-lifecycle.md](../../../lifecycles/flow-lifecycle.md), the READMEs of [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), `state/`, [.praxis/tracking/](../../../tracking/), [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), and the project's `CLAUDE.md`, and each lifecycle's Stages.
+- The definition sites: [.praxis/glossary.md](../../../glossary.md), [.praxis/README.md](../../../README.md) (the Flow overview), [.praxis/lifecycles/flow-lifecycle.md](../../../lifecycles/flow-lifecycle.md), the READMEs of [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/state/](../../../state/), [.praxis/tracking/](../../../tracking/), [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), and the project's `CLAUDE.md`, and each lifecycle's Stages.
 
 ## Procedure
 1. **Retired terms** (Regex). Search for each retired term (the names and words that renames replaced) and list each use with its file and line; report quotations of the owner and history files apart.
