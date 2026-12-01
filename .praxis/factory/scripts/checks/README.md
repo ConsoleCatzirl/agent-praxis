@@ -31,6 +31,10 @@ Part of the template's script set.
 
 `python3 -I .praxis/factory/scripts/checks/test_checks.py` (6 tests with fake checks: all clean, above baseline with the check's output, at baseline, a check that crashes, `--only` and an unknown name, `--update-baseline`).
 
+## Baseline
+
+`baseline.csv` records the counts this tree starts with: `refcheck` 32 (the skills named by the agent instructions are not installed until `install.py` moves them into the skills directory of `.claude`, which does not exist yet) and `layoutcheck` 1 (it expects `.praxis/` to be ignored by an outer repository, as in a nested `.praxis` repository; where `.praxis/` is a directory of the project's own repository the finding stays). Lower them when the cause is gone; `checks.py --update-baseline` rewrites the file.
+
 ## Conditions for Revision
 
 A check is added to or removed from the factory, a check's last line changes form, or the baseline hides a finding that should have been fixed.
@@ -38,9 +42,7 @@ A check is added to or removed from the factory, a check's last line changes for
 ## Domain Alignment
 
 Reinforcing:
-- Practice: Commit Each Logical Change When It Is Complete and Checked
-- Practice: Verify Generated Output Before Committing
-- Practice: Filter Command Output to What Is Needed
+- none known
 
 Ambiguous:
 - none known

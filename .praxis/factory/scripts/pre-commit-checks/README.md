@@ -41,9 +41,7 @@ A commit it passed breaks a check or a test (it missed something), or it refuses
 ## Domain Alignment
 
 Reinforcing:
-- Practice: Verify Generated Output Before Committing
-- Practice: Commit Each Logical Change When It Is Complete and Checked
-- Opinion: Automating a Task Beats Performing It
+- none known
 
 Ambiguous:
 - none known

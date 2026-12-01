@@ -114,6 +114,14 @@ def build(data, tkind, created, modified, heads, now):
     return "\n".join(out)
 
 
+def bullet_of(lp, text):
+    """The bullet a list uses: its own, else that of a list beside it (an empty list takes the form of the others), else `*`."""
+    for t in [text] + [p.read_text() for p in sorted(lp.parent.glob("*.md")) if p != lp]:
+        m = re.search(r"(?m)^([*-]) \[", t)
+        if m: return m.group(1)
+    return "*"
+
+
 def add(root, data, dry_run=False):
     root = Path(root)
     f, lst, table, cols, tkind, created, modified, heads = plan(root, data)
@@ -122,7 +130,7 @@ def add(root, data, dry_run=False):
     lp = root / lst; ltext = lp.read_text()
     base = "factory/patterns" if data["kind"] == "pattern" else KINDS[data["kind"]][0]
     rel = base.split("/")[-1]  # a list file links relative to itself: domains/rules.md links rules/x.md
-    bullet = (re.search(r"(?m)^([*-]) \[", ltext) or [None, "*"])[1]  # a list keeps its own bullet (the template's lists use "-")
+    bullet = bullet_of(lp, ltext)
     entries = re.findall(r"(?m)^[*-] \[(.+?)\]\(%s/([^)]+)\)$" % re.escape(rel), ltext)
     entries = [(n, fn) for n, fn in entries if fn != "short-name.md"] + [(data["name"], f.name)]
     entries.sort(key=lambda e: e[0].lower())
@@ -152,7 +160,7 @@ def register(root, ptype, name, dry_run=False):
     d, lst, desc_file, table = PRODUCTS[ptype]
     f = root / d / name / desc_file
     if not f.is_file(): raise Refuse(f"{f.relative_to(root)} does not exist; write the product first")
-    bullet = (re.search(r"(?m)^([*-]) \[", (root / lst).read_text()) or [None, "*"])[1]  # a list keeps its own bullet
+    bullet = bullet_of(root / lst, (root / lst).read_text())
     entry = f"{bullet} [{name}]({d.split('/')[-1]}/{name}/{desc_file})"  # relative to the list file in factory/
     if ptype == "skill":
         fm = re.match(r"---\n(.*?)\n---\n", f.read_text(), re.S)

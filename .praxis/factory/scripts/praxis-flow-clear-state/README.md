@@ -38,8 +38,6 @@ The script is superseded, its output is wrong or misleading, the commit messages
 
 Reinforcing:
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
-- Practice: Commit Each Logical Change When It Is Complete and Checked
 
 Ambiguous:
 - none known

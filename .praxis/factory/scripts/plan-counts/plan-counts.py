@@ -53,7 +53,7 @@ HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
 def git(root, *a):
-    return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, errors="replace").stdout
 
 
 #: {resolved path of a `.praxis` root: its History}: the files of `.praxis` may be at the root of the repository or under

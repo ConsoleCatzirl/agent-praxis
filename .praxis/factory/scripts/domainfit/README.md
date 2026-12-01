@@ -37,8 +37,7 @@ The script is superseded, its output is wrong or misleading, or the layout it re
 ## Domain Alignment
 
 Reinforcing:
-- Practice: Use Plain Language and Defined Terms
-- Principle: Synthesis of Contradictions
+- none known
 
 Ambiguous:
 - none known

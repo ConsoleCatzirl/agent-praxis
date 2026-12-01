@@ -42,7 +42,6 @@ The script is superseded, its output is wrong or misleading, or the layout it re
 
 Reinforcing:
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Cross-Check Paired Documents After Substantial or Accumulated Changes
 
 Ambiguous:
 - none known

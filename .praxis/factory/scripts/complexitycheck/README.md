@@ -45,7 +45,6 @@ The script is superseded, its output is wrong or misleading, or the layout it re
 ## Domain Alignment
 
 Reinforcing:
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
 
 Ambiguous:

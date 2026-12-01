@@ -53,9 +53,7 @@ A lifecycle changes its grammar or its stages' Confidence lines, a tracking tabl
 ## Domain Alignment
 
 Reinforcing:
-- Rule: Confidence Levels MUST Move Only on Evidence
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 
 Ambiguous:
 - none known

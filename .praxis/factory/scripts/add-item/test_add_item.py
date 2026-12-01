@@ -39,7 +39,7 @@ class T(unittest.TestCase):
         d = copy.deepcopy(BELIEF); d["sections"]["Basis"] = " "; self.refuses(d, "empty")
         d = copy.deepcopy(BELIEF); del d["sections"]["Bounds"]; self.refuses(d, "sections must be")
         d = copy.deepcopy(BELIEF); d["alignment"]["Reinforcing"] = ["Value: Nonexistent"]; self.refuses(d, "no existing item")
-        d = copy.deepcopy(BELIEF); d["name"] = "Contradictions Are Informative"; self.refuses(d, "exists")
+        add_item.add(self.root, BELIEF); self.refuses(copy.deepcopy(BELIEF), "exists")  # a second item of the same name
 
     def test_pattern_and_rule(self):
         p = {"kind": "pattern", "name": "Do It", "status": "Hypothesized", "confidence": "Low",
@@ -74,19 +74,19 @@ class T(unittest.TestCase):
         self.skill("praxis-zebra")
         add_item.register(self.root, "skill", "praxis-zebra")
         lst = (self.root / "factory/skills.md").read_text()
-        self.assertIn("* [praxis-zebra](skills/praxis-zebra/SKILL.md): Do a zebra thing.", lst)  # relative to factory/skills.md, so a viewer resolves it
-        names = [l[3:].split("]")[0] for l in lst.splitlines() if l.startswith("* [")]
+        self.assertIn("- [praxis-zebra](skills/praxis-zebra/SKILL.md): Do a zebra thing.", lst)  # relative to factory/skills.md, so a viewer resolves it
+        names = [l[3:].split("]")[0] for l in lst.splitlines() if l.startswith("- [")]
         self.assertEqual(names, sorted(names, key=str.lower))
         self.assertIn("praxis-zebra,,,Mechanical,Low,Unstable,.praxis/factory/skills/praxis-zebra,,0,0,1", (self.root / "tracking/confidence/skills.csv").read_text())
         d = self.root / "factory/scripts/zebra"; d.mkdir(); (d / "README.md").write_text("# Script: zebra\n")
         add_item.register(self.root, "script", "zebra")
-        self.assertIn("* [zebra](scripts/zebra/README.md)", (self.root / "factory/scripts.md").read_text())
-        self.assertIn("zebra,Low,Unstable,.praxis/factory/scripts/zebra,,0,0,1", (self.root / "tracking/confidence/scripts.csv").read_text())
+        self.assertIn("- [zebra](scripts/zebra/README.md)", (self.root / "factory/scripts.md").read_text())
+        self.assertIn("zebra,,Low,Unstable,.praxis/factory/scripts/zebra,,0,0,1", (self.root / "tracking/confidence/scripts.csv").read_text())
         d = self.root / "factory/agents/striper"; d.mkdir(parents=True); (d / "README.md").write_text("# Agent: striper\n")
         add_item.register(self.root, "agent", "striper")
         lst = (self.root / "factory/agents.md").read_text()
-        self.assertIn("* [striper](agents/striper/README.md)", lst); self.assertNotIn("short-name", lst)
-        self.assertIn("striper,,,Low,Unstable,.praxis/factory/agents/striper,,0,0,1", (self.root / "tracking/confidence/agents.csv").read_text())
+        self.assertIn("- [striper](agents/striper/README.md)", lst); self.assertNotIn("short-name", lst)
+        self.assertIn("striper,,,,Low,Unstable,.praxis/factory/agents/striper,,0,0,1", (self.root / "tracking/confidence/agents.csv").read_text())
 
     def test_register_refusals_and_dry_run(self):
         with self.assertRaises(add_item.Refuse): add_item.register(self.root, "script", "no-such-script")

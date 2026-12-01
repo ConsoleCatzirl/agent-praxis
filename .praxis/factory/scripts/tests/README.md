@@ -37,8 +37,7 @@ The test files change their naming, or the run grows slow enough that `checks.py
 ## Domain Alignment
 
 Reinforcing:
-- Practice: Verify Generated Output Before Committing
-- Practice: Commit Each Logical Change When It Is Complete and Checked
+- none known
 
 Ambiguous:
 - none known

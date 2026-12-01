@@ -12,8 +12,11 @@ class T(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); self.ws = Path(self.t.name); self.root = self.ws / ".praxis"
         shutil.copytree(PRAXIS, self.root, symlinks=True, ignore=lambda d, names: [n for n in names if n in (".git", "__pycache__") or (Path(d) == PRAXIS and n == "state") or n == "test_factory.py"])  # the test names its own products
-        shutil.copytree(PRAXIS.parent / ".claude/skills", self.ws / ".claude/skills", ignore=lambda d, names: [n for n in names if n == "__pycache__"])
+        if (PRAXIS.parent / ".claude/skills").is_dir():  # installed skills have left factory/skills/
+            shutil.copytree(PRAXIS.parent / ".claude/skills", self.ws / ".claude/skills", ignore=lambda d, names: [n for n in names if n == "__pycache__"])
+        (self.ws / ".claude/skills").mkdir(parents=True, exist_ok=True)
         (self.root / "state").mkdir(); (self.root / "state/README.md").write_text("# State\n")
+        self.base0 = self.checks()  # the findings the tree has before a product is made
 
     def tearDown(self): self.t.cleanup()
 
@@ -41,7 +44,7 @@ class T(unittest.TestCase):
             d = self.root / f"factory/{ptype}s/zebra-x"; self.assertTrue(d.is_dir(), ptype)
             r = self.row(ptype, "zebra-x"); self.assertEqual((r["confidence"], r["lifecycle"], r["source"], r["install"], r["version"]), ("Low", "Unstable", f".praxis/factory/{ptype}s/zebra-x", "", "1.0.0"), ptype)
             self.assertIn(f"]({ptype}s/zebra-x/" + ("SKILL.md" if ptype == "skill" else "README.md") + ")", (self.root / f"factory/{ptype}s.md").read_text())
-            self.assertEqual(self.checks(), {"hygiene": "Findings: 0", "tmplcheck": "Findings: 0"}, (ptype, self.checks()))
+            self.assertEqual(self.checks(), self.base0, (ptype, self.checks()))
             self.assertEqual(self.run_f("create", ptype, "zebra-x", "--purpose", "x", "--complexity", cx)[0], 1)  # a second create refuses
         self.assertTrue((self.root / "factory/skills/zebra-x/references/README.md").is_file()); self.assertTrue((self.root / "factory/agents/zebra-x/zebra-x.md").is_file())
         self.assertIn("Skill: Zebra X", (self.root / "factory/skills/zebra-x/SKILL.md").read_text())
@@ -65,7 +68,7 @@ class T(unittest.TestCase):
         self.assertTrue(sk.read_text().rstrip().endswith("Plan Q: Accurate.") or "Plan Q: Accurate." in sk.read_text().split("## Notes")[-1])
         pat = "promote-a-factory-product"; self.assertEqual(self.run_f("evidence", "pattern", pat, "Plan R: Helpful.")[0], 0)
         self.assertIn("Plan R: Helpful.", (self.root / f"factory/patterns/{pat}.md").read_text().split("## Evidence Notes")[-1])
-        self.assertEqual(self.checks()["hygiene"], "Findings: 0")
+        self.assertEqual(self.checks()["hygiene"], self.base0["hygiene"])
 
     def test_rename_moves_files_entry_row_and_references(self):
         self.run_f("create", "script", "zebra-x", "--purpose", "Count stripes.", "--complexity", "Regex")
@@ -76,12 +79,13 @@ class T(unittest.TestCase):
         self.assertIsNone(self.row("script", "zebra-x")); self.assertEqual(self.row("script", "okapi-y")["source"], ".praxis/factory/scripts/okapi-y")
         self.assertIn("[okapi-y](scripts/okapi-y/README.md)", (self.root / "factory/scripts.md").read_text())
         t = ref.read_text(); self.assertIn("Uses `okapi-y` and not zebra-xy.", t)
-        self.assertEqual(self.checks()["hygiene"], "Findings: 0")
+        self.assertEqual(self.checks()["hygiene"], self.base0["hygiene"])
         self.assertEqual(self.run_f("rename", "script", "okapi-y", "hygiene")[0], 1)  # the new name exists
         self.run_f("create", "skill", "zebra-s", "--purpose", "x", "--complexity", "Qualitative")
         self.assertEqual(self.run_f("rename", "skill", "zebra-s", "okapi-s")[0], 0)
-        self.assertIn("name: okapi-s", (self.root / "factory/skills/okapi-s/SKILL.md").read_text()); self.assertEqual(self.checks(), {"hygiene": "Findings: 0", "tmplcheck": "Findings: 0"})
-        code, out = self.run_f("rename", "skill", "praxis-flow-act", "praxis-flow-x"); self.assertEqual(code, 1); self.assertIn("installed", out)
+        self.assertIn("name: okapi-s", (self.root / "factory/skills/okapi-s/SKILL.md").read_text()); self.assertEqual(self.checks(), self.base0)
+        self.run_f("create", "skill", "zebra-i", "--purpose", "x", "--complexity", "Qualitative"); self.assertEqual(self.run_f("install", "skill", "zebra-i")[0], 0)
+        code, out = self.run_f("rename", "skill", "zebra-i", "okapi-i"); self.assertEqual(code, 1); self.assertIn("installed", out)
 
     def test_remove_refuses_while_named_then_deletes_files_entry_and_row(self):
         self.run_f("create", "script", "zebra-x", "--purpose", "Count stripes.", "--complexity", "Regex")
@@ -92,9 +96,10 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_f("--dry-run", "remove", "script", "zebra-x")[0], 0); self.assertTrue((self.root / "factory/scripts/zebra-x").is_dir())
         code, out = self.run_f("remove", "script", "zebra-x"); self.assertEqual(code, 0, out)
         self.assertFalse((self.root / "factory/scripts/zebra-x").exists()); self.assertIsNone(self.row("script", "zebra-x"))
-        self.assertNotIn("zebra-x", (self.root / "factory/scripts.md").read_text()); self.assertEqual(self.checks()["hygiene"], "Findings: 0")
+        self.assertNotIn("zebra-x", (self.root / "factory/scripts.md").read_text()); self.assertEqual(self.checks()["hygiene"], self.base0["hygiene"])
         self.assertEqual(self.run_f("remove", "script", "zebra-x")[0], 1)  # already gone
-        code, out = self.run_f("remove", "skill", "praxis-flow-act"); self.assertEqual(code, 1); self.assertIn("installed", out)
+        self.run_f("create", "skill", "zebra-i", "--purpose", "x", "--complexity", "Qualitative"); self.assertEqual(self.run_f("install", "skill", "zebra-i")[0], 0)
+        code, out = self.run_f("remove", "skill", "zebra-i"); self.assertEqual(code, 1); self.assertIn("installed", out)
         self.run_f("create", "script", "zebra-y", "--purpose", "x", "--complexity", "Regex"); ref.write_text(ref.read_text() + "\nRuns `zebra-y`.\n")
         self.assertEqual(self.run_f("remove", "script", "zebra-y", "--force")[0], 0); self.assertFalse((self.root / "factory/scripts/zebra-y").exists())
 
@@ -116,7 +121,7 @@ class T(unittest.TestCase):
         self.assertEqual(cfg["permissions"], {"allow": ["Bash(ls)"]}); self.assertEqual(len(cfg["hooks"]["PreToolUse"]), 2)
         self.assertEqual(cfg["hooks"]["PreToolUse"][1], {"matcher": "Bash", "hooks": [{"type": "command", "command": hook["command"]}]})
         self.assertEqual(cfg["mcpServers"], {"zebra-x": {"command": "npx", "args": ["x-server"]}})
-        self.assertEqual(self.checks()["hygiene"], "Findings: 0")
+        self.assertEqual(self.checks()["hygiene"], self.base0["hygiene"])
         for ptype in ("hook", "tool"): self.assertEqual(self.run_f("unregister", ptype, "zebra-x")[0], 0); self.assertEqual(self.row(ptype, "zebra-x")["install"], "")
         self.assertEqual(json.loads(sf.read_text()), {"permissions": {"allow": ["Bash(ls)"]}, "hooks": {"PreToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "other.sh"}]}]}})  # only its own entries went
         with self.assertRaises(SystemExit): self.run_f("register", "skill", "praxis-flow-act")  # only a hook or a tool is registered
@@ -129,7 +134,7 @@ class T(unittest.TestCase):
         self.assertEqual(self.row("agent", "zebra-a")["install"], ".claude/agents/zebra-a.md")
         code, out = self.run_f("install", "skill", "zebra-s"); self.assertEqual(code, 0, out)
         self.assertEqual(self.row("skill", "zebra-s")["install"], ".claude/skills/zebra-s"); self.assertIn("](../../.claude/skills/zebra-s/SKILL.md)", (self.root / "factory/skills.md").read_text())
-        self.assertEqual(self.checks(), {"hygiene": "Findings: 0", "tmplcheck": "Findings: 0"})
+        self.assertEqual(self.checks(), self.base0)
         self.assertEqual(self.run_f("remove", "skill", "zebra-s")[0], 1)  # installed: refused
         self.assertEqual(self.run_f("uninstall", "skill", "zebra-s")[0], 0); self.assertEqual(self.row("skill", "zebra-s")["install"], ""); self.assertIn("](skills/zebra-s/SKILL.md)", (self.root / "factory/skills.md").read_text())
         self.assertEqual(self.run_f("uninstall", "agent", "zebra-a")[0], 0); self.assertFalse((self.ws / ".claude/agents/zebra-a.md").exists())

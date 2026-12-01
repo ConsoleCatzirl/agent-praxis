@@ -43,9 +43,7 @@ A count disagrees with a reading of the history (Learn's verification of automat
 ## Domain Alignment
 
 Reinforcing:
-- Opinion: Automating a Task Beats Performing It
-- Rule: Confidence Levels MUST Move Only on Evidence
-- Value: Reliable Self-Knowledge
+- none known
 
 Ambiguous:
 - none known

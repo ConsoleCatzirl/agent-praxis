@@ -27,8 +27,7 @@ class T(unittest.TestCase):
     def test_clean_copy(self): self.assertEqual(self.findings(), [])
 
     def test_unresolved_alignment(self):
-        p = next((self.root / "domains/beliefs").glob("*.md")) if next((self.root / "domains/beliefs").glob("*.md"), None) else None
-        p = [x for x in (self.root / "domains/beliefs").glob("*.md") if x.name != "README.md"][0]
+        p = next(x for d in ("beliefs", "practices", "principles", "values", "expectations", "intentions") for x in sorted((self.root / "domains" / d).glob("*.md")) if x.name != "README.md" and "Contradictory:\n- none known" in x.read_text())
         p.write_text(p.read_text().replace("Contradictory:\n- none known", "Contradictory:\n- Rule: Nonexistent Rule"))
         self.assertTrue(any("Nonexistent Rule" in x for x in self.findings()))
 
@@ -39,13 +38,17 @@ class T(unittest.TestCase):
         self.assertTrue(any("does not list extra.md" in x for x in f)); self.assertTrue(any("Bogus" in x for x in f))
 
     def test_introspections_list(self):
-        d = self.root / "tracking/introspections"; src = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"][0]
+        d = self.root / "tracking/introspections"; items = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"]
+        if not items: self.skipTest("this tree has no introspection item to copy")
+        src = items[0]
         (d / "2026-01-01-extra.md").write_text(src.read_text())
         f = self.findings()
         self.assertTrue(any("tracking/introspections.md: does not list 2026-01-01-extra.md" in x for x in f), f)
 
     def test_forecasts(self):
-        d = self.root / "tracking/forecasts"; src = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"][0]; text = src.read_text()
+        d = self.root / "tracking/forecasts"; items = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"]
+        if not items: self.skipTest("this tree has no forecast item to copy")
+        src = items[0]; text = src.read_text()
         (d / "2026-01-01-extra.md").write_text(text)
         f = self.findings(); self.assertTrue(any("tracking/forecasts.md: does not list 2026-01-01-extra.md" in x for x in f), f)
         (d / "2026-01-01-extra.md").unlink()
@@ -60,10 +63,11 @@ class T(unittest.TestCase):
         self.assertTrue(any(f"{src.name}: Signal nonexistent does not exist" in x for x in self.findings()))
 
     def test_tracking_and_skill_name(self):
-        c = self.root / "tracking/confidence/beliefs.csv"; lines = c.read_text().splitlines(); c.write_text("\n".join(lines[:-1]) + "\n")
+        c = next(x for x in (self.root / "tracking/confidence" / n for n in ("beliefs.csv", "expectations.csv", "patterns.csv")) if len(x.read_text().splitlines()) > 1)
+        lines = c.read_text().splitlines(); c.write_text("\n".join(lines[:-1]) + "\n")
         s = self.skill("praxis-flow-act"); s.write_text(s.read_text().replace("name: praxis-flow-act", "name: praxis-act", 1))
         f = self.findings()
-        self.assertTrue(any("beliefs.csv: no row" in x for x in f)); self.assertTrue(any("name is 'praxis-act'" in x for x in f))
+        self.assertTrue(any(f"{c.name}: no row" in x for x in f)); self.assertTrue(any("name is 'praxis-act'" in x for x in f))
 
     def test_skill_complexity(self):
         s = self.skill("praxis-flow-clear-state"); text = s.read_text()

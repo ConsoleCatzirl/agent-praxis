@@ -45,9 +45,6 @@ Part of the template's script set.
 ## Domain Alignment
 
 Reinforcing:
-- Practice: State Falsifiable Anticipated Outcomes
-- Intention: Predicting Outcomes Accurately
-- Belief: Self-Knowledge Is Reliable Only When Checked Against Outcomes
 - Value: Accountability
 
 Ambiguous:

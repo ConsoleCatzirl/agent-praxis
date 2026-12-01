@@ -42,7 +42,6 @@ A product type is added or its files, list or table change shape; the scaffold n
 
 Reinforcing:
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 
 Ambiguous:
 - none known

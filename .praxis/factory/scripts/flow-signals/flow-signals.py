@@ -40,7 +40,7 @@ CHECKS = ["hygiene", "tmplcheck", "statuscheck", "lifecyclecheck", "layoutcheck"
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, errors="replace").stdout
 
 
 def hist(root):
@@ -157,7 +157,7 @@ def spread(root, commit):
 
 def tracks_praxis(project):
     """True when the project repository tracks files under `.praxis/`: then it is the Praxis repository itself, so it is not an outer repository and its commits are the Flow's own."""
-    r = subprocess.run(["git", "-C", str(project), "ls-files", "--", ".praxis"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(project), "ls-files", "--", ".praxis"], capture_output=True, text=True, errors="replace")
     return r.returncode == 0 and bool(r.stdout.strip())
 
 
@@ -210,7 +210,7 @@ def checks(root):
         p = root / "factory/scripts" / c / f"{c}.py"
         if not p.is_file():
             continue
-        r = subprocess.run([sys.executable, "-I", str(p), "--root", str(root)], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-I", str(p), "--root", str(root)], capture_output=True, text=True, errors="replace")
         m = re.search(r"Findings: (\d+)", r.stdout)
         n = int(m.group(1)) if m else 0; total += n
         print(f"  {c}: {n}")

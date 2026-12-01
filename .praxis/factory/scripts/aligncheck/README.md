@@ -39,8 +39,6 @@ The script is superseded, its output is wrong or misleading, or the layout it re
 ## Domain Alignment
 
 Reinforcing:
-- Value: Reliable Self-Knowledge
-- Principle: Synthesis of Contradictions
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
 
 Ambiguous:

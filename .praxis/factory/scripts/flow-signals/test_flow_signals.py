@@ -84,7 +84,7 @@ class T(unittest.TestCase):
             self.assertEqual(fs.outer_commits(root, "2000-01-01", end), 2)  # mixed and project; not the .claude-only one
 
     def test_outer_repositories_by_layout(self):
-        # On praxis-meta the project repository tracks `.praxis/` and is the Praxis repository itself:
+        # When the project repository tracks `.praxis/`, it is the Praxis repository itself:
         # it is not an outer repository, and a project repository is read on all its local branches.
         import importlib.util
         spec = importlib.util.spec_from_file_location("fs", SCRIPT); fs = importlib.util.module_from_spec(spec); spec.loader.exec_module(fs)

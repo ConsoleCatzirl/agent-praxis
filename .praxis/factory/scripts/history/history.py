@@ -34,7 +34,7 @@ class History:
 
     @staticmethod
     def _run(cwd, *args):
-        return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True).stdout
+        return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, errors="replace").stdout
 
     def git(self, *args):
         return self._run(self.top, *args)
