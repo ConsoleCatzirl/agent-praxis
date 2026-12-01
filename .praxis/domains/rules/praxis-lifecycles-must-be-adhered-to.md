@@ -9,7 +9,7 @@ Confidence: High
 
 ## Description
 
-Every change of a Praxis item's status MUST follow its lifecycle in `.praxis/lifecycles/`: from a stage to a stage that the lifecycle's Stage Flow gives, by the skills and through the paths that the lifecycle names for that edge, and with no stage skipped; the scripts that move a status refuse a move the lifecycle does not give, and a person or an agent that edits a status by hand MUST make the same move the script would.
+Every change of a Praxis item's status MUST follow its lifecycle in [.praxis/lifecycles/](../../lifecycles/): from a stage to a stage that the lifecycle's Stage Flow gives, by the skills and through the paths that the lifecycle names for that edge, and with no stage skipped; the scripts that move a status refuse a move the lifecycle does not give, and a person or an agent that edits a status by hand MUST make the same move the script would.
 
 It states the conduct that Rule: Praxis Records MUST Conform to Their Templates and Lifecycles states of the records.
 
