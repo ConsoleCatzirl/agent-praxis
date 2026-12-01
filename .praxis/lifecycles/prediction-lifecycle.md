@@ -1,7 +1,7 @@
 # Prediction Lifecycle
 
 This document defines the lifecycle stages for plans tracked in `.praxis/state/predictions.md`.
-Predictions are anticipations of task outcomes made during the Anticipate phase.
+Predictions are anticipations of task outcomes made during the Plan phase.
 
 ## Stages
 
@@ -26,15 +26,23 @@ Approved -> Actualized
 
 ## Stage 1: Created
 
-Anticipated outcomes are documented in memory/predictions.md
+Anticipated outcomes are documented in `.praxis/state/predictions/`
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-predict`
 
-**Exit Paths:**
-Approved:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Approved`:
 - `praxis-flow-discern`
-Rejected:
+
+`Rejected`:
 - `praxis-flow-discern`
 
 ## Stage 2: Rejected
@@ -42,53 +50,91 @@ Rejected:
 Anticipated Outcomes are detrimental or harmful. No Actualized Outcomes.
 The Plan must not be performed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Created`:
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Analyzed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Analyzed`:
 - `praxis-flow-analyze`
 
 ## Stage 3: Approved
 
 This Prediction's Plan is approved and ready to be performed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Created`:
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Actualized:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Actualized`:
 - `praxis-flow-act`
 
 ## Stage 4: Actualized
 
-Actualized outcomes are documented in memory/predictions.md
+Actualized outcomes are documented in `.praxis/state/outcomes/`
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Approved`:
 - `praxis-flow-act`
 
-**Exit Paths:**
-Analyzed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Analyzed`:
 - `praxis-flow-analyze`
 
 ## Stage 5: Analyzed
 
 Anticipated and Actualized outcomes (or rejection reason) have been compared and learnings have been documented.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Rejected`:
 - `praxis-flow-analyze`
 
-**Exit Paths:**
-Cleared:
+`Actualized`:
+- `praxis-flow-analyze`
+
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 6: Bypassed
 
 A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-decompose`
 
-**Exit Paths:**
-Cleared:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`

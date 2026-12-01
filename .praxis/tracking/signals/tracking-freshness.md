@@ -1,5 +1,10 @@
 # Signal: Tracking Freshness
 
+Signal created: 2026-11-24T17:15:00-08:00
+Signal modified: 2026-11-30T16:46:48-08:00
+
+Confidence: Low
+
 ## Description
 
 Whether a run updates the confidence tables it should: a run that uses factory products and changes no row of `tracking/confidence/*.csv` skipped Learn's tracking step.
@@ -11,6 +16,10 @@ Per run, between the previous `Clear state` commit and the run's own: the rows o
 ## Purpose
 
 Confidence moves only on recorded use; if use is not recorded, no level can ever move.
+
+## Values
+
+None yet: no run has been recorded in this project.
 
 ## Notes
 

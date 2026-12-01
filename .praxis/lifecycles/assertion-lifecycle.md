@@ -9,7 +9,7 @@ This document defines the assertion-based lifecycle stages.
 - Questioned
 - Abandoned
 
-### Stage Flow
+## Stage Flow
 
 State-machine grammar for this lifecycle:
 
@@ -21,65 +21,128 @@ Questioned -> [ Asserted | Proposed | Abandoned ]
 Abandoned -> Cleared
 ```
 
-### Stage 1: Proposed
+## Stage Promotion
+
+Stage promotion happens through the skill `praxis-promote-${item-or-product}` for that domain item or factory product.
+
+## Stage 1: Proposed
 
 An item has been identified, but it's importance or validity is in question.
 The item is informative, but not required.
 
-**Confidence:** [ Low | Medium ]
+### Confidence Levels
 
-**Entry Paths:**
-* Low: New
-* Medium: [ New | Proposed ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-* Proposed: [ Low | Medium ]
-* Asserted: High
-* Abandoned: None
+- `Low`
+- `Medium`
 
-### Stage 2: Asserted
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ New | Questioned ] -> Low
+[ New | Proposed | Questioned ] -> Medium
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Low | Medium ] -> Proposed
+High -> Asserted
+None -> Abandoned
+```
+
+## Stage 2: Asserted
 
 The item is asserted and enforced.
 Violations trigger immediate notification and remediation.
 Exceptions required documented rationale.
 
-**Confidence:** [ High | Complete ]
+### Confidence Levels
 
-**Entry Paths:**
-High: [ Asserted | Proposed ]
-Complete: Asserted
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Asserted: [ High | Complete ]
-Questioned: [ Medium ]
-Abandoned: [ None ]
+- `High`
+- `Complete`
 
-### Stage 3: Questioned
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ New | Asserted | Proposed | Questioned ] -> High
+Asserted -> Complete
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ High | Complete ] -> Asserted
+Medium -> Questioned
+None -> Abandoned
+```
+
+## Stage 3: Questioned
 
 The item is under review for correctness, importance, and fitness.
 The item is informative, but not enforced.
 
-**Confidence:** [ Low | Medium ]
+### Confidence Levels
 
-**Entry Paths:**
-Low: [ Asserted | Questioned ]
-Medium: [ Asserted | Questioned ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Asserted: High
-Proposed: [ Low | Medium ]
-Abandoned: None
+- `Low`
+- `Medium`
 
-### Stage 4: Abandoned
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Asserted | Questioned ] -> Low
+[ Asserted | Questioned ] -> Medium
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+High -> Asserted
+[ Low | Medium ] -> Proposed
+None -> Abandoned
+```
+
+## Stage 4: Abandoned
 
 The item is deemed incorrect, unimportant, or unfit, with stated rationale.
 The item or it's rationale remains useful for arbitrary synthesis.
 
-**Confidence:** None
+### Confidence Levels
 
-**Entry Paths:**
-None: [ Proposed | Asserted | Questioned ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Cleared: None
+- `None`
+
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Proposed | Asserted | Questioned ] -> None
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+None -> Cleared
+```
 

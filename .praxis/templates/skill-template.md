@@ -1,9 +1,10 @@
 ---
-description: template for skills in `.praxis/skills/`.
+description: template for skills in `.praxis/factory/skills/`.
 ---
 name: skill-name
 description: One sentence description of what this skill does (required for discloseContext discovery).
 confidence: None | Low | Medium | High | Complete
+complexity: Trivial | Regex | Mechanical | Structural | Qualitative
 ---
 
 # Skill: [name]
@@ -38,10 +39,10 @@ confidence: None | Low | Medium | High | Complete
 ## Domain Alignment
 
 Aligned
-- [ List of aligned steering and guiding domain items ]
+- [ List of aligned domain items ]
 
 Unaligned
-- [ List of unaligned steering and guiding domain items ]
+- [ List of unaligned domain items ]
 
 ## Related Skills
 

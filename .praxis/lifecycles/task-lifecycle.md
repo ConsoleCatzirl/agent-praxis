@@ -1,6 +1,6 @@
 # Task Lifecycle
 
-Tasks are created during the Decompose phase with the purpose and criteria for the Plans created during the Plan phase of the Praxis Flow.
+Tasks are created by `praxis-flow-decompose` in the Plan phase of the Praxis Flow, with the purpose and criteria for the Plans created by `praxis-flow-plan` in the same phase.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Tasks are created during the Decompose phase with the purpose and criteria for t
 ```
 New -> Identified
 Identified -> [ Approved | Rejected ]
-Approved -> [ Completed | Rejected ]
+Approved -> Completed
 [ Completed | Rejected ] -> Cleared
 ```
 
@@ -22,48 +22,79 @@ Approved -> [ Completed | Rejected ]
 
 The Tasks for the Plan Actions are documented.
 
-**Entry Paths:**
-- `praxis-create-task`
+### Entry Skills
 
-**Exit Paths:**
-Approved:
+Source stages and the skills that transition into this stage:
+
+`New`:
+- `praxis-flow-decompose`
+
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Approved`:
 - `praxis-flow-plan`
-Rejected:
+- `praxis-flow-discern`
+
+`Rejected`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
+- `praxis-flow-discern`
 
 ## Stage 1: Approved
 
-The task is recorded and awaiting execution. Dependencies must be satisfied before moving to In Progress.
+The task is recorded and awaiting execution. Its Plan's dependencies must be Completed before it is performed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Identified`:
 - `praxis-flow-plan`
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Completed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Completed`:
 - `praxis-flow-act`
-Rejected:
-- `praxis-flow-discern`
 
 ## Stage 2: Completed
 
 All sub-tasks are finished. Document outcomes and any artifacts produced.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Approved`:
 - `praxis-flow-act`
 
-**Exit Paths:**
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 3: Rejected
 
 Tasks will not be performed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Identified`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
 - `praxis-flow-discern`
 
-**Exit Paths:**
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`

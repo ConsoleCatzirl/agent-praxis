@@ -1,6 +1,6 @@
 # Evidence-Based Lifecycle
 
-This document defines the lifecycle stages for evidenced-based items held in `.praxis/domains/`.
+This document defines the lifecycle stages for evidenced-based items held in [.praxis/domains/](../domains/).
 Every item progresses through stages based on the evidence supporting and/or contradicting it.
 
 
@@ -12,7 +12,7 @@ Every item progresses through stages based on the evidence supporting and/or con
 - Challenged
 - Debunked
 
-### Stage Flow
+## Stage Flow
 
 State-machine grammar for this lifecycle:
 
@@ -25,75 +25,150 @@ Challenged -> [ Evidenced | Established | Debunked ]
 Debunked -> Cleared
 ```
 
-### Stage 1: Hypothesized
+## Stage 1: Hypothesized
 
-An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need heavy revision.
+An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need a major revision.
 
-**Confidence:** [ Low | Medium ]
+### Confidence Levels
 
-**Entry Paths:**
-Low: [ New ]
-Medium: [ New | Hypothesized ] 
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Hypothesized: [ Low | Medium ]
-Evidenced: [ Medium ]
-Debunked: [ None ]
+- `Low`
+- `Medium`
 
-### Stage 2: Evidenced
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+New -> Low
+[ New | Hypothesized ] -> Medium
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Low | Medium ] -> Hypothesized
+Medium -> Evidenced
+None -> Debunked
+```
+
+## Stage 2: Evidenced
 
 The item is supported by multiple independent observations. It is plausible but not yet consistently confirmed. The item may need refinement, or may be under review after refinement.
 
-**Confidence:** [ Medium | High ]
+### Confidence Levels
 
-**Entry Paths:**
-Medium: [ Hypothesized | Challenged ]
-High: [ Evidenced | Challenged ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Evidenced: [ Medium | High ]
-Established: [ Medium | High ]
-Challenged: [ Low | Medium ]
+- `Medium`
+- `High`
 
-### Stage 3: Established
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Hypothesized | Challenged ] -> Medium
+[ Evidenced | Challenged ] -> High
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Medium | High ] -> Evidenced
+[ Medium | High ] -> Established
+[ Low | Medium ] -> Challenged
+```
+
+## Stage 3: Established
 
 The item has been confirmed repeatedly with no significant contradictions. It is treated as reliable for anticipation and decision-making.
 
-**Confidence:** [ Medium | High | Complete ]
+### Confidence Levels
 
-**Entry Paths:**
-Medium: [ Evidenced | Established | Challenged ]
-High: [ Evidenced | Established ] 
-Complete: Established
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Established: [ Medium | High | Complete ]
-Challenged: [ Medium | High ]
+- `Medium`
+- `High`
+- `Complete`
 
-### Stage 4: Challenged
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Evidenced | Established | Challenged ] -> Medium
+[ Evidenced | Established ] -> High
+Established -> Complete
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Medium | High | Complete ] -> Established
+[ Medium | High ] -> Challenged
+```
+
+## Stage 4: Challenged
 
 Contradicting evidence has appeared. The item is under review — it may be revised, or the contradiction may be explained away.
 
-**Confidence:** [ Low | Medium ]
+### Confidence Levels
 
-**Entry Paths:**
-Low: [ Evidenced | Challenged ]
-Medium: [ Evidenced | Established | Challenged ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Evidenced: [ Medium | High ]
-Established: [ Medium ]
-Debunked: [ None ]
+- `Low`
+- `Medium`
 
-### Stage 5: Debunked
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Evidenced | Challenged ] -> Low
+[ Evidenced | Established | Challenged ] -> Medium
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+[ Medium | High ] -> Evidenced
+Medium -> Established
+None -> Debunked
+```
+
+## Stage 5: Debunked
 
 The item has been discarded as no longer supported (abandoned) based on new evidence or user request.
 
-**Confidence:** [ None ]
+### Confidence Levels
 
-**Entry Paths:**
-None: [ Hypothesized | Challenged ]
+Allowed confidence levels for this Stage:
 
-**Exit Paths:**
-Challenged: [ Low ]
-Cleared: [ None ]
+- `None`
+
+### Entry Paths
+
+Grammar describing the allowed transitions into each confidence level for this stage.
+
+```
+[ Hypothesized | Challenged ] -> None
+```
+
+### Exit Paths
+
+Grammar describing the allowed transitions out of this stage for each confidence level.
+
+```
+None -> Cleared
+```
+

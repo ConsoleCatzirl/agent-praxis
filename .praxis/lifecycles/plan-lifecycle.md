@@ -24,13 +24,21 @@ Approved -> Completed
 
 A list of Plans are written that complete all Task criteria.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-flow-plan`
 
-**Exit Paths:**
-Approved:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Approved`:
 - `praxis-flow-discern`
-Rejected:
+
+`Rejected`:
 - `praxis-flow-discern`
 - `praxis-flow-predict`
 
@@ -38,43 +46,71 @@ Rejected:
 
 The Plan is recorded and awaiting execution.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Proposed`:
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Completed:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Completed`:
 - `praxis-flow-act`
 
 ## Stage 3: Completed
 
 All Plans have finished execution. Document Outcomes and any artifacts produced.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Approved`:
 - `praxis-flow-act`
 
-**Exit Paths:**
-Cleared:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 4: Rejected
 
 Plan will not be performed.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`Proposed`:
 - `praxis-flow-predict`
 - `praxis-flow-discern`
 
-**Exit Paths:**
-Cleared:
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
 - `praxis-flow-clear-state`
 
 ## Stage 5: Bypassed
 
-A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
+A Plan for all Trivial complexity Tasks, bypassing Predict and Discern
 
-**Entry Paths:**
-- `praxis-flow-decompose`
+### Entry Skills
 
-**Exit Paths:**
-Completed:
-- `praxis-flow-act`
+Source stages and the skills that transition into this stage:
+
+`New`:
+- `praxis-flow-plan`
+
+### Exit Skills 
+
+Target stages and the skills that transition out of this stage:
+
+`Cleared`:
+- `praxis-flow-clear-state`

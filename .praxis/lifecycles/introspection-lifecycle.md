@@ -1,11 +1,10 @@
 # Introspection Lifecycle
 
-An introspection's item in `.praxis/tracking/introspections/` holds its scope marker, the runs it read, its blind spots, and its forecasts. It is written by the introspection itself and scored by the introspections after it, so introspection is held to the outcomes that follow it.
+An introspection's item in [.praxis/tracking/introspections/](../tracking/introspections/) holds its scope marker, the runs it read, its blind spots, and its findings. The forecasts it makes are items of their own ([.praxis/lifecycles/forecast-lifecycle.md](forecast-lifecycle.md)), scored by the introspections after it, so introspection is held to the outcomes that follow it.
 
 ## Stages
 
 - Recorded
-- Scored
 
 ## Stage Flow
 
@@ -13,28 +12,27 @@ State-machine grammar for this lifecycle:
 
 ```
 New -> Recorded
-Recorded -> Scored
-Scored -> Cleared
+Recorded -> Cleared
 ```
+
+## Stage Promotion
+
+Stage promotion happens within repeated runs of the `praxis-flow-introspect` skill.
 
 ## Stage 1: Recorded
 
-The item is written and some forecast is not yet final. A later introspection may write partial scores (Too early) and the item stays Recorded.
+The item is written. It stays as the record of what that introspection read and found.
 
-**Entry Paths:**
+### Entry Skills
+
+Source stages and the skills that transition into this stage:
+
+`New`:
 - `praxis-create-introspection`
 
-**Exit Paths:**
-Scored:
-- `praxis-refine-introspection` (every forecast is Hit, Miss, or Unscorable)
+### Exit Skills
 
-## Stage 2: Scored
+Target stages and the skills that transition out of this stage:
 
-Every forecast has a final score. The item stays as the record of how well that introspection saw ahead.
-
-**Entry Paths:**
+`Cleared`:
 - `praxis-refine-introspection`
-
-**Exit Paths:**
-Cleared:
-- `praxis-refine-introspection` (when the owner asks; git keeps the item)
