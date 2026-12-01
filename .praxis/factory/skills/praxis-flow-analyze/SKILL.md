@@ -34,7 +34,7 @@ Either an Actualized Prediction and its Actualized Outcome, or a Rejected Predic
 As Outcomes are created in `.praxis/state/outcomes/`:
   1. Review the Outcome's Plan, and that Plan's Prediction.
   2. Review any revisions of the Outcome's Plan and their Predictions.
-  3. Create a new Analysis in `.praxis/state/analyses/` from the template `.praxis/templates/analysis-template.md`.
+  3. Create a new Analysis in `.praxis/state/analyses/` from the template [.praxis/templates/analysis-template.md](../../../templates/analysis-template.md).
   4. Mark the relevant Predictions Analyzed.
   5. Mark the Outcome Analyzed.
   4. Summarize any surprises.

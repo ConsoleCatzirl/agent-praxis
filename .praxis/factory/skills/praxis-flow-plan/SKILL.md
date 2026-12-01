@@ -54,7 +54,7 @@ Tasks in `.praxis/state/tasks.md`
     2. If no existing Pattern is appropriate for modification, create a new Pattern to address the issue:
       1. If existing factory products can be combined into a Pattern to address this Task, create that pattern in the factory and use it in this Plan.
       2. If new factory products need to be created to address the Task, create a new Task for creating the factory products in a new Plan this Plan will depend on.
-  6. Create the Plan from `.praxis/templates/plan-template.md` and add an entry to `.praxis/state/plans.md`.
+  6. Create the Plan from [.praxis/templates/plan-template.md](../../../templates/plan-template.md) and add an entry to `.praxis/state/plans.md`.
 
 ## Output
 

@@ -27,9 +27,9 @@ The skill checks the skill's confidence against the thresholds in `praxis-promot
 The skill's name, and whether to install or uninstall it.
 
 ## Procedure
-1. Read the install step of `.praxis/factory/skills/praxis-promote-factory/SKILL.md` and the skill's row in `.praxis/tracking/confidence/skills.csv`.
+1. Read the install step of [.praxis/factory/skills/praxis-promote-factory/SKILL.md](../praxis-promote-factory/SKILL.md) and the skill's row in [.praxis/tracking/confidence/skills.csv](../../../tracking/confidence/skills.csv).
 2. Check the skill's confidence against the thresholds (to install: High, or Medium for a `praxis-flow-*` skill; to uninstall: None or Retired); if they do not give the move, stop and say why.
-3. To install, run `git mv .praxis/factory/skills/${skill} .claude/skills/${skill}` from the repository root, make the symlink with `ln -s ../../../.claude/skills/${skill} .praxis/factory/skills/${skill}` and `git add` it, and set `install` to `.claude/skills/${skill}` in the skill's row of `.praxis/tracking/confidence/skills.csv`.
+3. To install, run `git mv .praxis/factory/skills/${skill} .claude/skills/${skill}` from the repository root, make the symlink with `ln -s ../../../.claude/skills/${skill} .praxis/factory/skills/${skill}` and `git add` it, and set `install` to `.claude/skills/${skill}` in the skill's row of [.praxis/tracking/confidence/skills.csv](../../../tracking/confidence/skills.csv).
 4. To uninstall, `git rm` the symlink at `.praxis/factory/skills/${skill}`, run `mkdir -p .praxis/factory/skills` (git removes the directory when the symlink was its last entry), run the move the other way, and empty `install` in the skill's row.
 5. Check by hand that the skill's files are in exactly one place, `.praxis/factory/skills/${skill}` when uninstalled and `.claude/skills/${skill}` when installed, that an installed skill has a symlink at its factory path that resolves, that `install` is set exactly when the skill is installed, and that each document that names the skill's factory path still resolves.
 6. Commit the move and the row as one logical change, naming the skill and the confidence that allowed it.

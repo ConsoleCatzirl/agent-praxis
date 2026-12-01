@@ -35,7 +35,7 @@ Approved or Bypassed Plan
 2. Review any Approved Plans to determine an appropriate order.
 2. For each Approved Plan, perform the Plan's procedure.
 3. As each Approved Plan completes:
-  1. Create a new Outcome from `.praxis/templates/outcome-template.md` in `.praxis/state/outcomes/` from the results.
+  1. Create a new Outcome from [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md) in `.praxis/state/outcomes/` from the results.
   2. Mark the Plan's Prediction Actualized.
   3. Mark the Plan's Tasks Completed.
   4. Mark the Plan Completed.

@@ -15,7 +15,7 @@ Every step of a habit's Procedure MUST name one script, hook, tool or habit: its
 
 A habit is a specific repeated or repeatable sequence of deterministic actions; naming only deterministic products keeps it that way, so a skill can rely on a habit without judging its result.
 
-The habit template (`.praxis/templates/habit-template.md`) has a Procedure of numbered steps by product type, and a skill that creates or refines a habit checks each step against this Rule.
+The habit template ([.praxis/templates/habit-template.md](../../templates/habit-template.md)) has a Procedure of numbered steps by product type, and a skill that creates or refines a habit checks each step against this Rule.
 
 ## Violation
 

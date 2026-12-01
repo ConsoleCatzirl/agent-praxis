@@ -17,7 +17,7 @@ Stage promotion happens within repeated runs of the `praxis-flow-introspect` ski
 
 ## Stage 1: Tracked
 
-The metric is being tracked. `praxis-flow-learn` updates its values every run, and introspection reviews its quality through the forecasts about it (`.praxis/lifecycles/forecast-lifecycle.md`): whether its values show what the forecasts need. A Signal may have no forecast; every forecast has at least one Signal.
+The metric is being tracked. `praxis-flow-learn` updates its values every run, and introspection reviews its quality through the forecasts about it ([.praxis/lifecycles/forecast-lifecycle.md](forecast-lifecycle.md)): whether its values show what the forecasts need. A Signal may have no forecast; every forecast has at least one Signal.
 
 ### Entry Skills
 

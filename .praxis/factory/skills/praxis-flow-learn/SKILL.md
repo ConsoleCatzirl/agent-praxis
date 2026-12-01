@@ -37,7 +37,7 @@ Created or Bypassed Analyses
     - Identifying changes to domain items.
   2. Summarize the review.
 2. Review the overall quality of this iteration of the flow.
-3. Apply changes to confidence tables. Update the Signals every run: add a line, newest first, to each Signal's Values heading in `.praxis/tracking/signals/` with the date, the run's last commit, and each per-run value by name (`.praxis/lifecycles/signal-lifecycle.md`). Forecasts about a Signal are scored against these values by introspection, not here.
+3. Apply changes to confidence tables. Update the Signals every run: add a line, newest first, to each Signal's Values heading in [.praxis/tracking/signals/](../../../tracking/signals/) with the date, the run's last commit, and each per-run value by name ([.praxis/lifecycles/signal-lifecycle.md](../../../lifecycles/signal-lifecycle.md)). Forecasts about a Signal are scored against these values by introspection, not here.
 4. Prompt the user with any proposed domain item or factory product changes.
 
 ## Output

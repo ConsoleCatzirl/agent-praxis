@@ -21,10 +21,10 @@ This template holds the working plumbing (the flow, skills, lifecycles, template
 - **Prediction**: the expected results of a Plan, written before the Plan is performed.
 - **Outcome**: what happened when the Plan was performed.
 - **Analysis**: the comparison of an Outcome with its Prediction.
-- **Domain Item**: an entry in one of the categories under `domains/`.
-- **Factory Product**: automation created in one of the categories under `factory/`.
+- **Domain Item**: an entry in one of the categories under [.praxis/domains/](.praxis/domains/).
+- **Factory Product**: automation created in one of the categories under [.praxis/factory/](.praxis/factory/).
 
-`.praxis/state/README.md` describes the state types, `.praxis/domains/README.md` the domain items, and `.praxis/factory/README.md` the factory products. Other terms belong in [`.praxis/glossary.md`](.praxis/glossary.md), which is empty in the template.
+`.praxis/state/README.md` describes the state types, [.praxis/domains/README.md](.praxis/domains/README.md) the domain items, and [.praxis/factory/README.md](.praxis/factory/README.md) the factory products. Other terms belong in [`.praxis/glossary.md`](.praxis/glossary.md), which is empty in the template.
 
 ## Nested READMEs
 
@@ -88,12 +88,12 @@ Everything related to the Praxis Flow can be found in `.praxis/`:
 ```
 
 - `.praxis/`: Base directory for everything related to Praxis Flow
-- `.praxis/glossary.md`: Definitions for key Praxis Flow terms
-- `.praxis/domains/`: Each subdirectory is a category of domain items.
-- `.praxis/factory/`: The Automation Factory: automating repeated tasks
-- `.praxis/lifecycles/`: State-machine grammars describing allowed transitions for each component
+- [.praxis/glossary.md](.praxis/glossary.md): Definitions for key Praxis Flow terms
+- [.praxis/domains/](.praxis/domains/): Each subdirectory is a category of domain items.
+- [.praxis/factory/](.praxis/factory/): The Automation Factory: automating repeated tasks
+- [.praxis/lifecycles/](.praxis/lifecycles/): State-machine grammars describing allowed transitions for each component
 - `.praxis/state/`: State tracking for each run through the Praxis Flow
-- `.praxis/templates/`: Templates for all aspects of the Praxis Flow
-- `.praxis/tracking/`: Tracking the confidence / quality of domain items, factory products, and the flow itself.
+- [.praxis/templates/](.praxis/templates/): Templates for all aspects of the Praxis Flow
+- [.praxis/tracking/](.praxis/tracking/): Tracking the confidence / quality of domain items, factory products, and the flow itself.
 
-**Note**: The names and number of domain categories is highly subjective, and changing them can have significant impact on how an agent responds to the flow. The directory structure of the `domains/` subdirectory essentially encodes the framing for epistemic commitments for the project.
+**Note**: The names and number of domain categories is highly subjective, and changing them can have significant impact on how an agent responds to the flow. The directory structure of the [.praxis/domains/](.praxis/domains/) subdirectory essentially encodes the framing for epistemic commitments for the project.

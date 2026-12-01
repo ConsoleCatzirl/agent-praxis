@@ -19,19 +19,19 @@ Add an environment so that its file, its list entry, its alignment agree, and so
 When the user asks for an environment, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing environment; use `praxis-refine-environment`.
 
 ## How it Works
-The skill checks that the name is new, picks the starting stage and confidence from the evidenced lifecycle's entry paths, writes the item from `.praxis/templates/environment-template.md`, aligns it with the items that already exist, and records it in the domain list. It then commits the result as one logical change.
+The skill checks that the name is new, picks the starting stage and confidence from the evidenced lifecycle's entry paths, writes the item from [.praxis/templates/environment-template.md](../../../templates/environment-template.md), aligns it with the items that already exist, and records it in the domain list. It then commits the result as one logical change.
 
 ## Requirements
 - The owner's request for the environment, or the agent's case-by-case judgement that it may be added now (`CLAUDE.md`, "Domain and Tracking Changes").
 - A name and content for the environment.
-- `.praxis/templates/environment-template.md`, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md` exist.
+- [.praxis/templates/environment-template.md](../../../templates/environment-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md) exist.
 
 ## Inputs
 A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the content of the environment, and its origin: a direct user statement, an indirect user statement, or the agent's own inference.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/domains/README.md`, `.praxis/domains/environment/README.md`, `.praxis/domains/environment.md`, `.praxis/templates/environment-template.md`, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md`.
-2. Check that the name is not already in `.praxis/domains/environment.md`. If it is, stop and use `praxis-refine-environment` instead of adding a second item.
+1. Read the following files if they are not already in context: [.praxis/domains/README.md](../../../domains/README.md), [.praxis/domains/environment/README.md](../../../domains/environment/README.md), [.praxis/domains/environment.md](../../../domains/environment.md), [.praxis/templates/environment-template.md](../../../templates/environment-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
+2. Check that the name is not already in [.praxis/domains/environment.md](../../../domains/environment.md). If it is, stop and use `praxis-refine-environment` instead of adding a second item.
 3. Judge, case by case, whether to add the environment now or to propose it to the owner first (`CLAUDE.md`, "Domain and Tracking Changes"); to propose it, stop here and name it in the `praxis-flow-learn` review.
 4. Choose the starting lifecycle stage and confidence (stages: Hypothesized, Evidenced, Established, Challenged, Debunked):
    - **Hypothesized at Low** when the agent originates the item from a first observation or inference.
@@ -44,22 +44,22 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
    - **Conditions for Revision**: what would put it into Challenged.
    - **Domain Alignment**: Reinforcing / Ambiguous / Contradictory, each naming existing domain items.
    - **Evidence Notes**: the observations that support or contradict it, or a note that there are none yet.
-6. Check every item named under Domain Alignment: it must exist in `.praxis/domains/` or `.praxis/factory/`. Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
-7. Add the environment to `.praxis/domains/environment.md`, keeping the list in alphabetical order, linking to `.praxis/domains/environment/${item-name}.md`, and replacing the template placeholder line if it is still there.
+6. Check every item named under Domain Alignment: it must exist in [.praxis/domains/](../../../domains/) or [.praxis/factory/](../../). Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
+7. Add the environment to [.praxis/domains/environment.md](../../../domains/environment.md), keeping the list in alphabetical order, linking to `.praxis/domains/environment/${item-name}.md`, and replacing the template placeholder line if it is still there.
 8. No confidence table covers this domain; the confidence lives only in the item's file.
 9. Check the new environment: its list entry, its template sections, its Status and Confidence and its alignment references all hold, and no check that passed before now fails.
-10. Look for other documents that already state or contradict this environment: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, `lifecycles/`, `templates/`, `domains/`, `factory/`, `tracking/`; leave `state/` and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new environment and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
+10. Look for other documents that already state or contradict this environment: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new environment and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
 11. Commit the item, the list, and any pointer edits as one logical change with `git -C .praxis`, naming the environment in the commit message.
 
 ## Output
-A new environment file in `.praxis/domains/environment/`, its entry in `.praxis/domains/environment.md`, and a commit.
+A new environment file in [.praxis/domains/environment/](../../../domains/environment/), its entry in [.praxis/domains/environment.md](../../../domains/environment.md), and a commit.
 
 ## Success Criteria
 - The name appears exactly once in the domain list and as one file.
 - No template section is empty or still holds its bracketed prompt.
 - Every Domain Alignment reference resolves to an existing item.
 - A search for the environment's key words finds no document that states it differently without being listed as a contradiction.
-- The starting stage and confidence are a legal entry path of `.praxis/lifecycles/evidenced-lifecycle.md`.
+- The starting stage and confidence are a legal entry path of [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
 - Running the skill again for the same name changes nothing.
 
 ## Domain Alignment
@@ -78,7 +78,7 @@ None recorded yet; the domain lists are still being populated.
 ### Issue: The name is already listed
 
 Identifying:
-`.praxis/domains/environment.md` already links to an item with this name.
+[.praxis/domains/environment.md](../../../domains/environment.md) already links to an item with this name.
 
 Solution:
 Stop. Use `praxis-refine-environment` to change the existing item, and tell the user.
@@ -97,7 +97,7 @@ Identifying:
 The content has nothing to put under a heading.
 
 Solution:
-Do not delete the heading. Write that nothing applies and why, or reconsider whether this is an environment or belongs in another domain (see `.praxis/domains/README.md`).
+Do not delete the heading. Write that nothing applies and why, or reconsider whether this is an environment or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
 ## Notes
 

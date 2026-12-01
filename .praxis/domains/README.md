@@ -32,4 +32,4 @@ which are created from `.praxis/templates/${domain}-template.md`.
 
 ## Domain Item Lifecycles
 
-All domain items follow one of two lifecycles: `.praxis/lifecycles/assertion-lifecycle.md` or `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/domains/${domain}/README.md` will specify which.
+All domain items follow one of two lifecycles: [.praxis/lifecycles/assertion-lifecycle.md](../lifecycles/assertion-lifecycle.md) or [.praxis/lifecycles/evidenced-lifecycle.md](../lifecycles/evidenced-lifecycle.md), and `.praxis/domains/${domain}/README.md` will specify which.

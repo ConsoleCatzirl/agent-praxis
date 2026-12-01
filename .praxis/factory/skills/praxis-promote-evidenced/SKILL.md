@@ -19,7 +19,7 @@ Move an item only on independent evidence, and record that evidence.
 When an Analysis, introspection, self-reflection, or the user shows evidence that a belief, environmental condition, expectation, or pattern should change stage.
 
 ## How it Works
-The skill reads the item and its Evidence Notes, finds the move the evidence supports in the table below, and checks it against `.praxis/lifecycles/evidenced-lifecycle.md` and `.praxis/lifecycles/confidence-lifecycle.md`. Evidence is independent when it comes from a differing situation: several uses inside one Flow run are one piece of evidence. Domain items change through `praxis-refine-<domain>`; patterns through `praxis-refine-pattern`.
+The skill reads the item and its Evidence Notes, finds the move the evidence supports in the table below, and checks it against [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md). Evidence is independent when it comes from a differing situation: several uses inside one Flow run are one piece of evidence. Domain items change through `praxis-refine-<domain>`; patterns through `praxis-refine-pattern`.
 
 | Move | Confidence | Evidence required |
 |------|-----------|-------------------|
@@ -36,15 +36,15 @@ The skill reads the item and its Evidence Notes, finds the move the evidence sup
 | Debunked to Cleared | None | The item is removed from `.praxis/` and the change committed to git |
 
 ## Requirements
-An existing item in a domain or in `.praxis/factory/patterns/` that follows the evidence-based lifecycle, and evidence for the move.
+An existing item in a domain or in [.praxis/factory/patterns/](../../patterns/) that follows the evidence-based lifecycle, and evidence for the move.
 
 ## Inputs
 The item, the proposed move, and the evidence (state files, commits, or user statements).
 
 ## Procedure
-1. Read the item, its Evidence Notes, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md` if they are not already in context.
+1. Read the item, its Evidence Notes, [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md) if they are not already in context.
 2. Count the independent pieces of evidence for and against, and match them to a row of the table. If no row matches, stop: the item does not move.
-3. Check the move: the stage move is an edge of the Stage Flow in `.praxis/lifecycles/evidenced-lifecycle.md`, the confidence move is a path in `.praxis/lifecycles/confidence-lifecycle.md`, and the new stage allows the new confidence. If any check fails, stop.
+3. Check the move: the stage move is an edge of the Stage Flow in [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), the confidence move is a path in [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and the new stage allows the new confidence. If any check fails, stop.
 4. A domain item moving to Debunked or Cleared is judged case by case, like any domain change (`CLAUDE.md`, "Domain and Tracking Changes"); a move up through Evidenced and Established is a tracking change and needs none. An item from a direct user statement is not demoted on the agent's authority.
 5. Add the evidence to the item's Evidence Notes, then write the new Status, Confidence and `modified` time into the item and its row in `.praxis/tracking/confidence/${table}.csv` (beliefs, expectations, patterns).
 6. Commit as one logical change.

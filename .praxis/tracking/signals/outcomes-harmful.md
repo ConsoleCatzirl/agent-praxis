@@ -15,7 +15,7 @@ Harmful Analyses, as a count and as a share of all non-Bypassed Analyses, per ru
 
 ## Purpose
 
-Detects the outcomes the Flow exists to prevent. Any Harmful Result is reported to the user and lowers the confidence of the products used (`.praxis/lifecycles/confidence-lifecycle.md`).
+Detects the outcomes the Flow exists to prevent. Any Harmful Result is reported to the user and lowers the confidence of the products used ([.praxis/lifecycles/confidence-lifecycle.md](../../lifecycles/confidence-lifecycle.md)).
 
 ## Values
 

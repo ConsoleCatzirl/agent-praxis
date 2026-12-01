@@ -19,7 +19,7 @@ Move an item only when the evidence required by the lifecycle is present, and re
 When an Analysis, introspection, self-reflection, or the user suggests that a rule, principle, value, intention, opinion, or practice should change stage: be asserted, questioned, abandoned, or cleared.
 
 ## How it Works
-The skill reads the item, finds the move the evidence supports in the table below, and checks the move is a legal path in `.praxis/lifecycles/assertion-lifecycle.md` and `.praxis/lifecycles/confidence-lifecycle.md`. A move into Asserted, Abandoned, or Cleared needs the user's consent; the item's file and list are then updated through `praxis-refine-<domain>`.
+The skill reads the item, finds the move the evidence supports in the table below, and checks the move is a legal path in [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md). A move into Asserted, Abandoned, or Cleared needs the user's consent; the item's file and list are then updated through `praxis-refine-<domain>`.
 
 | Move | Confidence | Evidence required |
 |------|-----------|-------------------|
@@ -34,16 +34,16 @@ The skill reads the item, finds the move the evidence supports in the table belo
 | Abandoned to Cleared | None | The item is no longer useful for synthesis |
 
 ## Requirements
-An existing item in `.praxis/domains/`, in a domain that follows the assertion-based lifecycle, and evidence for the move.
+An existing item in [.praxis/domains/](../../../domains/), in a domain that follows the assertion-based lifecycle, and evidence for the move.
 
 ## Inputs
 The item, the proposed move, and the evidence (state files, commits, or user statements).
 
 ## Procedure
-1. Read the item, `.praxis/lifecycles/assertion-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md` if they are not already in context.
+1. Read the item, [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md) if they are not already in context.
 2. Match the evidence to a row of the table. If no row matches, stop: the item does not move.
-3. Check the move: the stage move is an edge of the Stage Flow in `.praxis/lifecycles/assertion-lifecycle.md`, the confidence move is a path in `.praxis/lifecycles/confidence-lifecycle.md`, and the new stage allows the new confidence. If any check fails, stop.
-4. For a move into Asserted, Abandoned, or Cleared, judge case by case whether the owner's word is needed (`CLAUDE.md`, "Domain and Tracking Changes"). Present a contradiction between Asserted items as thesis, antithesis, and a proposed synthesis (`.praxis/glossary.md`) before abandoning either.
+3. Check the move: the stage move is an edge of the Stage Flow in [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), the confidence move is a path in [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and the new stage allows the new confidence. If any check fails, stop.
+4. For a move into Asserted, Abandoned, or Cleared, judge case by case whether the owner's word is needed (`CLAUDE.md`, "Domain and Tracking Changes"). Present a contradiction between Asserted items as thesis, antithesis, and a proposed synthesis ([.praxis/glossary.md](../../../glossary.md)) before abandoning either.
 5. Record the evidence in the item (through `praxis-refine-<domain>`), then write the new Status, Confidence and `modified` time into the item. For Cleared, remove the file with `git rm` and delete its entry in `.praxis/domains/${domain}.md`.
 6. Commit as one logical change; for Cleared, git history is the record.
 

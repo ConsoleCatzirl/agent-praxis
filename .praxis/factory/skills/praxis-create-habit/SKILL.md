@@ -21,23 +21,23 @@ The skill checks that the habit is needed and deterministic, writes its README f
 
 ## Requirements
 - The sequence: every step a script, hook, tool or habit that exists.
-- `.praxis/templates/habit-template.md`, `.praxis/factory/habits/README.md` and `.praxis/lifecycles/factory-lifecycle.md` have been read.
+- [.praxis/templates/habit-template.md](../../../templates/habit-template.md), [.praxis/factory/habits/README.md](../../habits/README.md) and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) have been read.
 
 ## Inputs
 The habit's name, its steps, and the skills or runs where the sequence recurs.
 
 ## Procedure
-1. Read `.praxis/templates/habit-template.md`, `.praxis/factory/habits/README.md`, `.praxis/factory/habits.md` and `.praxis/lifecycles/factory-lifecycle.md`.
-2. Check `.praxis/factory/habits.md` for a habit with the same name or the same steps. If one exists, stop and use `praxis-refine-habit`.
+1. Read [.praxis/templates/habit-template.md](../../../templates/habit-template.md), [.praxis/factory/habits/README.md](../../habits/README.md), [.praxis/factory/habits.md](../../habits.md) and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md).
+2. Check [.praxis/factory/habits.md](../../habits.md) for a habit with the same name or the same steps. If one exists, stop and use `praxis-refine-habit`.
 3. Check every step: it names a script, hook, tool or habit that exists, never a skill, an agent or a Pattern, and nothing between two steps needs judgement. If a step needs judgement, stop: the sequence belongs in a skill, which may name a smaller habit.
 4. Create `.praxis/factory/habits/${habit}/README.md` from the template: both timestamps from `date -Iseconds`, Status `Unstable`, Confidence `Low`, and Complexity the highest level of its steps (Regex, Mechanical or Structural, never Qualitative); write Purpose, Origin, Procedure (one numbered step per product, by type and path), Interface, Tests, Conditions for Revision and Domain Alignment.
-5. By hand, add the habit to `.praxis/factory/habits.md` in alphabetical order, and a row to `.praxis/tracking/confidence/habits.csv` with `Low`, `Unstable`, a run count of 0, `source` set to `.praxis/factory/habits/${habit}` and `install` empty.
+5. By hand, add the habit to [.praxis/factory/habits.md](../../habits.md) in alphabetical order, and a row to [.praxis/tracking/confidence/habits.csv](../../../tracking/confidence/habits.csv) with `Low`, `Unstable`, a run count of 0, `source` set to `.praxis/factory/habits/${habit}` and `install` empty.
 6. Run the sequence once as written and record the result under Tests; fix any step that cannot be run as written.
 7. Change each skill whose steps run the sequence to name the habit by path.
 8. Check by hand that the declared Complexity equals the highest of the steps, and commit the habit, its list entry, its row and the skills that now name it as one logical change.
 
 ## Output
-A new habit under `.praxis/factory/habits/`, its list entry and tracking row, the skills that name it, and a commit.
+A new habit under [.praxis/factory/habits/](../../habits/), its list entry and tracking row, the skills that name it, and a commit.
 
 ## Success Criteria
 - Every step names a script, hook, tool or habit that exists, and none needs judgement.

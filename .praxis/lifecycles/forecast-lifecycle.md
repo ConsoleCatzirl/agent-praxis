@@ -1,6 +1,6 @@
 # Forecast Lifecycle
 
-A forecast is an expectation about a Signal: what its per-run values will show over the runs that follow. Its item in `.praxis/tracking/forecasts/` holds the expectation, the finding behind it, and a table of its scores, one row for each time it was scored against the Signals' values. Introspection writes, scores and adjusts forecasts, and so is held to the outcomes that follow it. The Signals themselves are updated in `praxis-flow-learn`, every run.
+A forecast is an expectation about a Signal: what its per-run values will show over the runs that follow. Its item in [.praxis/tracking/forecasts/](../tracking/forecasts/) holds the expectation, the finding behind it, and a table of its scores, one row for each time it was scored against the Signals' values. Introspection writes, scores and adjusts forecasts, and so is held to the outcomes that follow it. The Signals themselves are updated in `praxis-flow-learn`, every run.
 
 ## Signals
 

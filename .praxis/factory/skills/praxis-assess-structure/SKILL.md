@@ -35,10 +35,10 @@ The sweeping checks are scripts; this skill runs them, reads what they report, a
 4. **References** (Mechanical). Check that backticked paths and `praxis-*` skill names name files and skills that exist, and list the skills that other skills call that are not linked.
 5. **Templates** (Structural). For each kind of file that has a template (domain items, Patterns, Signals, skills, product READMEs, state items, lifecycles, domain lists and domain READMEs), read two files of that kind against the template and record what differs: missing or extra sections, wrong headings, empty placeholders.
 6. **Lifecycles** (Structural). Check that each Stages list equals its Stage Flow, that status phrases in skills name real stages, that every stage is reachable from New and able to reach Cleared, that each stage's Exit Paths give the same targets as the Stage Flow, and that skills named in Entry and Exit Paths exist.
-7. **Locations** (Mechanical). Check that each file sits where a README says files of its kind go (a skill directory holds `SKILL.md` and `references/README.md`; a product directory holds `README.md`), no file is empty, nothing generated (`__pycache__`) is tracked, and the project's `.gitignore` ignores `.claude/settings.local.json` and does not ignore the agent's installed skills.
+7. **Locations** (Mechanical). Check that each file sits where a README says files of its kind go (a skill directory holds `SKILL.md` and [.praxis/factory/skills/praxis-assess-structure/references/README.md](references/README.md); a product directory holds `README.md`), no file is empty, nothing generated (`__pycache__`) is tracked, and the project's `.gitignore` ignores `.claude/settings.local.json` and does not ignore the agent's installed skills.
 8. **Ownership of content** (Qualitative). For the files the checks flagged, and for each definition that appears in more than one file (the glossary, READMEs, lifecycles, and the project's `CLAUDE.md`), decide which file owns it: the glossary defines terms, a lifecycle defines its stages, a README defines its directory's layout, a skill defines its procedure, a template defines a file's shape, `CLAUDE.md` points to the others, and `CLAUDE.md` summarizes what the project's specification decides. Record each restatement that differs from its owner, and each piece of content that sits in a file that does not own it, with the file it belongs in.
 9. **Judge each finding** (Qualitative). Confirm each script finding by reading the line; drop false positives and record them as a limit of the script. Give each finding its correct form, if one is determined by a file that exists (then it is mechanical), or the choices (then it needs the owner).
-10. **Triage and record** (Qualitative). For every finding record: kind (link, reference, template, lifecycle, location, ownership), evidence (file and line, or commit), strength (Weak, Moderate, Strong), and application: **fixed now** (mechanical, outside `.praxis/domains/`, and the Plan allows fixes), **needs consent** (a domain item, a convention, a choice between readings, content moved between files), or **report only**. Write them into the Plan's Outcome; re-run steps 2-7 after any fixes and record the counts before and after.
+10. **Triage and record** (Qualitative). For every finding record: kind (link, reference, template, lifecycle, location, ownership), evidence (file and line, or commit), strength (Weak, Moderate, Strong), and application: **fixed now** (mechanical, outside [.praxis/domains/](../../../domains/), and the Plan allows fixes), **needs consent** (a domain item, a convention, a choice between readings, content moved between files), or **report only**. Write them into the Plan's Outcome; re-run steps 2-7 after any fixes and record the counts before and after.
 
 11. If a script fails to run in any step, record the error, do its step by reading a sample of the files, and say the step was partial.
 
@@ -48,7 +48,7 @@ A list of structural findings in the Plan's Outcome, each with kind, evidence, s
 ## Success Criteria
 - Every step ran, or the Outcome says why it was partial.
 - Every finding cites a file and line or a commit; a kind with no findings is stated as "none".
-- No file in `.praxis/domains/` was changed by the assessment; each proposed change is handed to `praxis-flow-learn`.
+- No file in [.praxis/domains/](../../../domains/) was changed by the assessment; each proposed change is handed to `praxis-flow-learn`.
 - The scripts' counts after the fixes are recorded and each remaining finding is classed as a proposal for `praxis-flow-learn` or report only.
 
 ## Domain Alignment
@@ -83,7 +83,7 @@ Each script checks something narrower than the Rule. Read the conflicting findin
 ### Issue: A fix would touch a domain item
 
 Identifying:
-The correct form is clear, but the file is under `.praxis/domains/`.
+The correct form is clear, but the file is under [.praxis/domains/](../../../domains/).
 
 Solution:
 Do not fix it. Record it as a proposal, with the exact change, for `praxis-flow-learn`.

@@ -1,6 +1,6 @@
 # Evidence-Based Lifecycle
 
-This document defines the lifecycle stages for evidenced-based items held in `.praxis/domains/`.
+This document defines the lifecycle stages for evidenced-based items held in [.praxis/domains/](../domains/).
 Every item progresses through stages based on the evidence supporting and/or contradicting it.
 
 

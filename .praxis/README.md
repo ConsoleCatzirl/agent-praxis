@@ -18,7 +18,7 @@ There are multiple Phases, each with its own skill flow:
 4. `End`
 
 The Phases are not strictly linear.
-The lifecycle of a Praxis Flow iteration follows `.praxis/lifecycles/flow-lifecycle.md`.
+The lifecycle of a Praxis Flow iteration follows [.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md).
 Use `praxis-flow-entry` for entry or re-entry.
 
 ### Plan
@@ -61,7 +61,7 @@ Every kind of item follows the same three-part layout:
 - `<kind>/`: the directory holding one file per item (a skill holds a directory per item, with its `SKILL.md`).
 - `<kind>/README.md`: what the kind is, which lifecycle it follows, and how its items are named.
 
-Each item file is created from its template in `templates/`, and moves through the stages of its lifecycle in `lifecycles/`. A list and its directory always hold the same items.
+Each item file is created from its template in [.praxis/templates/](templates/), and moves through the stages of its lifecycle in [.praxis/lifecycles/](lifecycles/). A list and its directory always hold the same items.
 
 ### Where Each Thing Is Defined
 
@@ -70,34 +70,34 @@ When the same idea appears in several files, one of them owns it and the others 
 | Content | Owned by |
 |---------|----------|
 | The meaning of a term | `glossary.md` |
-| The phases and steps of the Flow | this file, and `lifecycles/flow-lifecycle.md` |
-| The stages of an item and the moves between them | its lifecycle in `lifecycles/` |
-| The shape of a file | its template in `templates/` |
+| The phases and steps of the Flow | this file, and [.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md) |
+| The stages of an item and the moves between them | its lifecycle in [.praxis/lifecycles/](lifecycles/) |
+| The shape of a file | its template in [.praxis/templates/](templates/) |
 | The layout of a directory | that directory's `README.md` |
-| How a step is carried out | the skill in `factory/skills/` |
+| How a step is carried out | the skill in [.praxis/factory/skills/](factory/skills/) |
 | Agent behavior in a project | the project's root `CLAUDE.md`, which points to the files above |
 
 ### The Directories
 
-`domains/`: what the agent commits to. Nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values), each with its list, directory and README. Rules, principles, values, intentions, opinions and practices follow `lifecycles/assertion-lifecycle.md`; beliefs, environment and expectations follow `lifecycles/evidenced-lifecycle.md`. `domains/README.md` gives each domain's naming scheme.
+[.praxis/domains/](domains/): what the agent commits to. Nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values), each with its list, directory and README. Rules, principles, values, intentions, opinions and practices follow [.praxis/lifecycles/assertion-lifecycle.md](lifecycles/assertion-lifecycle.md); beliefs, environment and expectations follow [.praxis/lifecycles/evidenced-lifecycle.md](lifecycles/evidenced-lifecycle.md). [.praxis/domains/README.md](domains/README.md) gives each domain's naming scheme.
 
-`factory/`: what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; `factory/README.md` says how to size a product to its complexity. Products follow `lifecycles/factory-lifecycle.md`; the `source` and `install` columns of each product's confidence table say where the product lives and where it is installed, if it is; an installed product's path in `factory/` is a symlink to its install path.
+[.praxis/factory/](factory/): what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; [.praxis/factory/README.md](factory/README.md) says how to size a product to its complexity. Products follow [.praxis/lifecycles/factory-lifecycle.md](lifecycles/factory-lifecycle.md); the `source` and `install` columns of each product's confidence table say where the product lives and where it is installed, if it is; an installed product's path in [.praxis/factory/](factory/) is a symlink to its install path.
 
-`lifecycles/`: the stages of every item, and the phases of the Flow itself (`lifecycles/flow-lifecycle.md`). `lifecycles/README.md` lists them by what they govern: domain items, factory products, state items, and tracking items.
+[.praxis/lifecycles/](lifecycles/): the stages of every item, and the phases of the Flow itself ([.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md)). [.praxis/lifecycles/README.md](lifecycles/README.md) lists them by what they govern: domain items, factory products, state items, and tracking items.
 
 `state/`: the current run. Tasks, Plans, Predictions, Outcomes and Analyses, each with its list and directory; `state/README.md` defines the complexity levels and the result types. State is cleared at the end of every run, so git history is the record of past runs.
 
-`templates/`: one template per kind of file, including the templates for new lifecycles (`templates/state-lifecycle-template.md` for state items, `templates/domain-lifecycle-template.md` for domain items and factory products, `templates/confidence-lifecycle-template.md` for the confidence lifecycle).
+[.praxis/templates/](templates/): one template per kind of file, including the templates for new lifecycles ([.praxis/templates/state-lifecycle-template.md](templates/state-lifecycle-template.md) for state items, [.praxis/templates/domain-lifecycle-template.md](templates/domain-lifecycle-template.md) for domain items and factory products, [.praxis/templates/confidence-lifecycle-template.md](templates/confidence-lifecycle-template.md) for the confidence lifecycle).
 
-`tracking/`: what persists across runs. `tracking/confidence/` holds one table per kind of item (confidence, stage and use counts), `tracking/signals/` the measures of the Flow's quality, `tracking/forecasts/` the expectations about those signals with their scores, and `tracking/introspections/` the record of each introspection.
+[.praxis/tracking/](tracking/): what persists across runs. [.praxis/tracking/confidence/](tracking/confidence/) holds one table per kind of item (confidence, stage and use counts), [.praxis/tracking/signals/](tracking/signals/) the measures of the Flow's quality, [.praxis/tracking/forecasts/](tracking/forecasts/) the expectations about those signals with their scores, and [.praxis/tracking/introspections/](tracking/introspections/) the record of each introspection.
 
 ### What a Run Touches
 
 | Phase | Reads | Writes |
 |-------|-------|--------|
-| Plan | `domains/`, `factory/` | `state/tasks/`, `state/plans/`, `state/predictions/` |
-| Act | the Plan's skills in `factory/skills/` | `state/outcomes/`, and the project itself |
-| Reflect | `state/`, `tracking/` | `state/analyses/`, `tracking/`, and `domains/` or `factory/` when a change is made |
+| Plan | [.praxis/domains/](domains/), [.praxis/factory/](factory/) | `state/tasks/`, `state/plans/`, `state/predictions/` |
+| Act | the Plan's skills in [.praxis/factory/skills/](factory/skills/) | `state/outcomes/`, and the project itself |
+| Reflect | `state/`, [.praxis/tracking/](tracking/) | `state/analyses/`, [.praxis/tracking/](tracking/), and [.praxis/domains/](domains/) or [.praxis/factory/](factory/) when a change is made |
 | End | `state/` | clears `state/` |
 
 Every phase commits what it changed under `.praxis/` when it ends.

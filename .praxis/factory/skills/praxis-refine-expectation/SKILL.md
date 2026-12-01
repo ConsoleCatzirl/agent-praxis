@@ -13,7 +13,7 @@ Change an existing expectation (a generalized, reasonable effect or result to an
 Praxis Template
 
 ## Purpose
-Revise a expectation one reason at a time, so that every change is justified, the confidence and stage follow `.praxis/lifecycles/evidenced-lifecycle.md` and `.praxis/lifecycles/confidence-lifecycle.md`, and nothing is left disagreeing with it.
+Revise a expectation one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
 
 ## When to Use
 When an Analysis, introspection, self-reflection, or the user shows that a expectation is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating a expectation; use `praxis-create-expectation`.
@@ -22,7 +22,7 @@ When an Analysis, introspection, self-reflection, or the user shows that a expec
 The skill classifies the reason for the change, applies the smallest edit that addresses it, adjusts the confidence and stage only as the lifecycle allows, re-checks alignment with the other items, and commits. A stage move is made with `praxis-promote-evidenced`, which holds the evidence required for each move (Hypothesized to Evidenced, Evidenced to Established, any move to Challenged, and any move to Debunked).
 
 ## Requirements
-- An existing expectation in `.praxis/domains/expectations.md`.
+- An existing expectation in [.praxis/domains/expectations.md](../../../domains/expectations.md).
 - A stated reason for the change, with its source: user statement, Analysis, introspection, or an observed contradiction.
 - The owner's request for the change, or the agent's case-by-case judgement that it may be made now (`CLAUDE.md`, "Domain and Tracking Changes").
 
@@ -30,9 +30,9 @@ The skill classifies the reason for the change, applies the smallest edit that a
 The expectation's name and the reason for the change, with any evidence.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/domains/expectations/${item-name}.md`, `.praxis/domains/expectations/README.md`, `.praxis/templates/expectation-template.md`, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md`.
+1. Read the following files if they are not already in context: `.praxis/domains/expectations/${item-name}.md`, [.praxis/domains/expectations/README.md](../../../domains/expectations/README.md), [.praxis/templates/expectation-template.md](../../../templates/expectation-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
 2. Classify the reason, and handle it as follows:
-   - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the expectation, not its phrasing, counts as a minor revision, and content that reverses it as a major revision (`.praxis/glossary.md`, "Major revision").
+   - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the expectation, not its phrasing, counts as a minor revision, and content that reverses it as a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision").
    - **New evidence**: add it under Evidence Notes with where it came from (a Plan, Outcome, Analysis or user statement). Evidence from one Flow run counts once, however many times it was used in that run.
    - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and write the evidence for it in the file.
    - **Stage change**: use `praxis-promote-evidenced` and return here for the file and table updates.
@@ -41,11 +41,11 @@ The expectation's name and the reason for the change, with any evidence.
 4. Edit the file. Update the `modified` timestamp with `date -Iseconds`, leave `created` alone, and keep every template heading.
 5. If the change was a major revision of an item at Medium or higher, lower its confidence to what the lifecycle allows for a revised item (Low or Medium) unless the user directs otherwise.
 6. Re-check Domain Alignment: every referenced item must still exist, and re-read the items that mention this expectation in their own alignment. Update any that no longer agree, and record a new contradiction as a contradiction, not as a silent edit.
-7. Update the item's row in `.praxis/tracking/confidence/expectations.csv` (confidence,lifecycle,details,name) so it matches the file. When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
-8. If the name changed, update the link in `.praxis/domains/expectations.md`.
+7. Update the item's row in [.praxis/tracking/confidence/expectations.csv](../../../tracking/confidence/expectations.csv) (confidence,lifecycle,details,name) so it matches the file. When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
+8. If the name changed, update the link in [.praxis/domains/expectations.md](../../../domains/expectations.md).
 9. Propagate the change when it altered what the expectation says or what it is called (not for a pure typo). Do this by search, not by memory:
    1. State the change in one sentence, with who decided it and when.
-   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, `lifecycles/`, `templates/`, `domains/`, `factory/`, `tracking/`; leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
+   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
    3. Keep one definition: this expectation. Every other document says it in one line or points here.
    4. Change each other document with an exact replacement that fails if the old text is not there, so a stale or already-changed document is noticed and not skipped.
    5. Search again for the old wording; the result is empty except where history is kept on purpose. List what remains and why.
@@ -58,7 +58,7 @@ A revised expectation file, with its list entry, confidence row and neighbors co
 
 ## Success Criteria
 - The change matches the stated reason and nothing more.
-- Status and Confidence are a legal move in `.praxis/lifecycles/evidenced-lifecycle.md`.
+- Status and Confidence are a legal move in [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
 - `grep -rn` finds no reference to a name that no longer exists, and a search for the old wording finds only history.
 - A walked case follows the new wording without a gap.
 - The `modified` timestamp changed and `created` did not.

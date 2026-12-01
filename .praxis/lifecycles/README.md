@@ -24,14 +24,14 @@ The phases of the Flow itself and the skills that move a run from one phase to t
 
 ## Domain Lifecycles
 
-Cover the items in `.praxis/domains/`, in the Domain family.
+Cover the items in [.praxis/domains/](../domains/), in the Domain family.
 
 * [.praxis/lifecycles/assertion-lifecycle.md](assertion-lifecycle.md)
 * [.praxis/lifecycles/evidenced-lifecycle.md](evidenced-lifecycle.md): evidence-based items
 
 ## Factory Lifecycle
 
-Covers the items in `.praxis/factory/`, in the Domain family.
+Covers the items in [.praxis/factory/](../factory/), in the Domain family.
 
 * [.praxis/lifecycles/factory-lifecycle.md](factory-lifecycle.md)
 
@@ -47,7 +47,7 @@ Cover the items in `.praxis/state/`, in the State family.
 
 ## Tracking Lifecycles
 
-Cover items in `.praxis/tracking/` that persist across runs, in the State family.
+Cover items in [.praxis/tracking/](../tracking/) that persist across runs, in the State family.
 
 * [.praxis/lifecycles/forecast-lifecycle.md](forecast-lifecycle.md): an expectation about Signals, Identified until its first score and then Tracked
 

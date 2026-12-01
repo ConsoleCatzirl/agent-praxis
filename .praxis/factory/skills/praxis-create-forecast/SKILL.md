@@ -21,23 +21,23 @@ The skill chooses three to five forecasts tied to findings, each about at least 
 
 ## Requirements
 - The introspection's findings.
-- `.praxis/templates/forecast-template.md` and `.praxis/lifecycles/forecast-lifecycle.md` have been read.
-- The Signals the forecasts are about exist in `.praxis/tracking/signals/`.
+- [.praxis/templates/forecast-template.md](../../../templates/forecast-template.md) and [.praxis/lifecycles/forecast-lifecycle.md](../../../lifecycles/forecast-lifecycle.md) have been read.
+- The Signals the forecasts are about exist in [.praxis/tracking/signals/](../../../tracking/signals/).
 
 ## Inputs
 The Plan's name, the findings, and the Signals they bear on, with the values those Signals have gained in recent runs.
 
 ## Procedure
-1. Read `.praxis/templates/forecast-template.md`, `.praxis/lifecycles/forecast-lifecycle.md`, `.praxis/tracking/forecasts.md`, and each related Signal's file with its Values.
+1. Read [.praxis/templates/forecast-template.md](../../../templates/forecast-template.md), [.praxis/lifecycles/forecast-lifecycle.md](../../../lifecycles/forecast-lifecycle.md), [.praxis/tracking/forecasts.md](../../../tracking/forecasts.md), and each related Signal's file with its Values.
 2. Choose three to five forecasts about the runs after this one, each tied to a finding: what a fix should move, or what will go on if nothing changes. Write each expectation as `<mean|sum|min|max> <metric> <op> <number> over <N> runs`, where the metric is a per-run value written under a Values heading of a related Signal, with the threshold set from that Signal's recent values. Prefer a forecast that could miss over one that cannot.
 3. Give every forecast one or more Signals. If no Signal records the metric a finding needs, create the Signal first (`praxis-create-signal`) or write no forecast for it; never write a forecast with no Signal.
 4. To adjust a forecast, edit its item in place: the Expectation and the Finding, the modified timestamp from `date -Iseconds`, and, when it has rows, replace them by one aggregate row (the date of the adjustment, Scored by `adjustment`, the window from the first to the last run of the rows replaced, Value `-`, Result the counts of the results replaced, for example `Hit 2, Miss 1`). The rationale goes into the message of the commit that changes it, not into the file.
 5. Create each item `.praxis/tracking/forecasts/${date}-${name}.md` from the template: Status `Identified`, both timestamps from `date -Iseconds`, the Signals, who made it, the expectation, the finding, and an empty Scores table.
-6. Add each item to `.praxis/tracking/forecasts.md`, oldest first.
+6. Add each item to [.praxis/tracking/forecasts.md](../../../tracking/forecasts.md), oldest first.
 7. Commit the items and the list as one logical change.
 
 ## Output
-Identified items in `.praxis/tracking/forecasts/` and their entries in `.praxis/tracking/forecasts.md`.
+Identified items in [.praxis/tracking/forecasts/](../../../tracking/forecasts/) and their entries in [.praxis/tracking/forecasts.md](../../../tracking/forecasts.md).
 
 ## Success Criteria
 - Every forecast names a metric, an operator, a number and a number of runs, relates to at least one Signal, and could be scored Hit or Miss.

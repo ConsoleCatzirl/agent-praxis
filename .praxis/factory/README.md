@@ -14,11 +14,11 @@ Create scripts, skills, hooks, tools, agents, and patterns to connect them; trac
 
 ## List of Factory Products
 
-A list of each product can be found in `.praxis/factory/${type}.md`, and where each product lives and is installed in the `source` and `install` columns of its confidence table (`.praxis/tracking/confidence.md`). An installed product's files live at its install path, and its path in `.praxis/factory/` is a symlink to them (`praxis-promote-factory`).
+A list of each product can be found in `.praxis/factory/${type}.md`, and where each product lives and is installed in the `source` and `install` columns of its confidence table ([.praxis/tracking/confidence.md](../tracking/confidence.md)). An installed product's files live at its install path, and its path in [.praxis/factory/](./) is a symlink to them (`praxis-promote-factory`).
 
 ## Factory Product Lifecycles
 
-All factory product types use the factory lifecycle at `.praxis/lifecycles/factory-lifecycle.md`.
+All factory product types use the factory lifecycle at [.praxis/lifecycles/factory-lifecycle.md](../lifecycles/factory-lifecycle.md).
 
 ## Factory Products and Complexity Levels
 

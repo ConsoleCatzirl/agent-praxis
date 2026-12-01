@@ -28,9 +28,9 @@ The kind of item, where its items live, and its lifecycle if it has stages (`pra
 The item kind's name (the heading word, as in `# Introspection: ...`), its directory, and its fields and sections.
 
 ## Procedure
-1. Read `.praxis/templates/README.md` and two templates close to the new kind (for example `.praxis/templates/signal-template.md` and `.praxis/templates/analysis-template.md`). Check that no template in `.praxis/templates/` already covers the items; if one does, stop and change it instead.
+1. Read [.praxis/templates/README.md](../../../templates/README.md) and two templates close to the new kind (for example [.praxis/templates/signal-template.md](../../../templates/signal-template.md) and [.praxis/templates/analysis-template.md](../../../templates/analysis-template.md)). Check that no template in [.praxis/templates/](../../../templates/) already covers the items; if one does, stop and change it instead.
 2. Write `.praxis/templates/${kind}-template.md`:
-   1. Its own frontmatter: `---`, `description: template for ...` naming the directory its items go in, `---`. If the items have frontmatter of their own, a second block follows with their fields (as `.praxis/templates/skill-template.md` does).
+   1. Its own frontmatter: `---`, `description: template for ...` naming the directory its items go in, `---`. If the items have frontmatter of their own, a second block follows with their fields (as [.praxis/templates/skill-template.md](../../../templates/skill-template.md) does).
    2. The heading `# ${Kind}: [ Name ]`; the `created` and `modified` lines when the items keep timestamps; `Status: [ Lifecycle Stage ]` when they have a lifecycle; then each field as `Label: [ what goes here ]` and each section as `## Heading` followed by its placeholder.
    3. Every placeholder is a whole line or a whole list item in `[ ... ]` (or the whole value after a label), never part of a sentence, so an unfilled field is recognizable.
    4. Fields and headings in the order the items need them, with a placeholder that says what to write, not an example.
@@ -40,7 +40,7 @@ The item kind's name (the heading word, as in `# Introspection: ...`), its direc
 6. Stage the template and the README changes, check that the template and the README read correctly, and commit with `git -C .praxis` only when it passes.
 
 ## Output
-A template in `.praxis/templates/`, named where its items are described; Tasks for the check scripts that must learn the item type.
+A template in [.praxis/templates/](../../../templates/), named where its items are described; Tasks for the check scripts that must learn the item type.
 
 ## Success Criteria
 - The template has its own frontmatter and whole-line placeholders, in the order the items need.

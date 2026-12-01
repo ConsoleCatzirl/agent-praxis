@@ -1,6 +1,6 @@
 # Introspection Lifecycle
 
-An introspection's item in `.praxis/tracking/introspections/` holds its scope marker, the runs it read, its blind spots, and its findings. The forecasts it makes are items of their own (`.praxis/lifecycles/forecast-lifecycle.md`), scored by the introspections after it, so introspection is held to the outcomes that follow it.
+An introspection's item in [.praxis/tracking/introspections/](../tracking/introspections/) holds its scope marker, the runs it read, its blind spots, and its findings. The forecasts it makes are items of their own ([.praxis/lifecycles/forecast-lifecycle.md](forecast-lifecycle.md)), scored by the introspections after it, so introspection is held to the outcomes that follow it.
 
 ## Stages
 

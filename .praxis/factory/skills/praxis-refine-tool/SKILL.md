@@ -19,17 +19,17 @@ Change a tool while keeping it tested, documented, and honestly tracked, so that
 When an Outcome, Analysis, introspection, or the user shows that a tool is wrong, incomplete, or no longer right-sized. Not for adding a new tool; use `praxis-create-tool`. A tool here is an MCP tool; a command-line program is a script, refined with `praxis-refine-script`.
 
 ## How it Works
-The skill classifies the change, makes the smallest edit, re-runs the tool's tests, updates its README, and adjusts the lifecycle and confidence in `.praxis/tracking/confidence/tools.csv` by the factory lifecycle: a major revision (`.praxis/glossary.md`, "Major revision") lowers its confidence one level (High to Medium) and keeps its stage (the hysteresis at Medium), and its current plan count restarts with the new revision.
+The skill classifies the change, makes the smallest edit, re-runs the tool's tests, updates its README, and adjusts the lifecycle and confidence in [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) by the factory lifecycle: a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision") lowers its confidence one level (High to Medium) and keeps its stage (the hysteresis at Medium), and its current plan count restarts with the new revision.
 
 ## Requirements
-- An existing tool listed in `.praxis/factory/tools.md`, with its README.
+- An existing tool listed in [.praxis/factory/tools.md](../../tools.md), with its README.
 - A stated reason for the change.
 
 ## Inputs
 The tool's name and the reason for the change.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/factory/README.md`, `.praxis/factory/tools/${tool}/README.md`, the tool's own files, its row in `.praxis/tracking/confidence/tools.csv`, and `.praxis/lifecycles/factory-lifecycle.md`.
+1. Read the following files if they are not already in context: [.praxis/factory/README.md](../../README.md), `.praxis/factory/tools/${tool}/README.md`, the tool's own files, its row in [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv), and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md).
 2. If another factory product already addresses the reason, use it in the tool instead of adding code to the tool.
 3. Classify the change:
    - **Fix** (the tool does not do what its README says): correct it, and add a test that would have caught it.
@@ -37,12 +37,12 @@ The tool's name and the reason for the change.
    - **Interface change** (arguments, output, exit codes): treat as a behavior change and find every caller with `grep -rn` in `.praxis/` first.
 4. If another factory product must change too, create a Task and a Plan for that change instead of editing it here.
 5. Make the change, then re-run the tool's recorded tests. Report any test that fails; do not weaken a test to make it pass.
-6. Update the README (`.praxis/templates/factory-product-template.md`; refresh `modified`, Status, Confidence): purpose, interface or behavior, tests, and conditions for revision.
-7. Update the row in `.praxis/tracking/confidence/tools.csv` (`tool,confidence,lifecycle,run-count,source,install`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
+6. Update the README ([.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md); refresh `modified`, Status, Confidence): purpose, interface or behavior, tests, and conditions for revision.
+7. Update the row in [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) (`tool,confidence,lifecycle,run-count,source,install`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
    - A major revision of a tool at High lowers it to Medium (a minor or patch revision changes no confidence); it stays Stable, since the stage changes only when confidence leaves Medium (factory lifecycle).
-   - An Unstable tool stays Unstable; lower its confidence one level if the change was a fix for a harmful outcome (see `.praxis/lifecycles/confidence-lifecycle.md`).
+   - An Unstable tool stays Unstable; lower its confidence one level if the change was a fix for a harmful outcome (see [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md)).
    - Leave the plan and revision counts to Learn, which writes them from history: this change, once committed, raises its version by its kind, and only a major revision resets its current count.
-8. Stage the change and run the checks that Pattern: Refine a Praxis Component requires before a commit (the checks above and the tests of any staged script); on a failure, fix the cause and check again, and do not commit until it passes. Then commit the change, the README, and the tracking row as one logical change with `git`, giving the reason in the message. The commit carries the trailer of its kind: `Revision: breaking` for a major revision, `Revision: feature` for a minor one, and `Revision: fix` or none for a patch (`.praxis/glossary.md`, "Major revision").
+8. Stage the change and run the checks that Pattern: Refine a Praxis Component requires before a commit (the checks above and the tests of any staged script); on a failure, fix the cause and check again, and do not commit until it passes. Then commit the change, the README, and the tracking row as one logical change with `git`, giving the reason in the message. The commit carries the trailer of its kind: `Revision: breaking` for a major revision, `Revision: feature` for a minor one, and `Revision: fix` or none for a patch ([.praxis/glossary.md](../../../glossary.md), "Major revision").
 
 ## Output
 A modified tool, retested, with an updated README and confidence row, and a commit.
@@ -51,7 +51,7 @@ A modified tool, retested, with an updated README and confidence row, and a comm
 - The change matches the stated reason and nothing more.
 - The tool's tests pass, and a fix has a new test.
 - The README and tracking row agree with the tool.
-- The lifecycle and confidence are a legal move in `.praxis/lifecycles/factory-lifecycle.md`.
+- The lifecycle and confidence are a legal move in [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md).
 
 ## Domain Alignment
 

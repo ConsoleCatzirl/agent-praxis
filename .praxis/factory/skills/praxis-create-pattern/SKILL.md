@@ -9,7 +9,7 @@ implements:
 
 # Skill: Praxis Create Pattern
 
-Create a new pattern (an ordered list of factory products that compose to complete a kind of Task) in the Factory (`.praxis/factory/patterns/`).
+Create a new pattern (an ordered list of factory products that compose to complete a kind of Task) in the Factory ([.praxis/factory/patterns/](../../patterns/)).
 
 ## Origin
 Praxis Template
@@ -21,19 +21,19 @@ Add a pattern so that its file, its list entry, its alignment, and its confidenc
 When the user asks for a pattern, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one and the user consents. Not for changing or removing an existing pattern; use `praxis-refine-pattern`.
 
 ## How it Works
-The skill checks that the name is new, picks the starting stage and confidence from the evidenced lifecycle's entry paths, writes the item from `.praxis/templates/pattern-template.md`, aligns it with the domain items and factory products that already exist, and records it in the list and the confidence table. It then commits the result as one logical change.
+The skill checks that the name is new, picks the starting stage and confidence from the evidenced lifecycle's entry paths, writes the item from [.praxis/templates/pattern-template.md](../../../templates/pattern-template.md), aligns it with the domain items and factory products that already exist, and records it in the list and the confidence table. It then commits the result as one logical change.
 
 ## Requirements
 - No consent is needed: a Pattern is a factory product, not a domain item. `praxis-flow-plan` may create one for a Plan.
 - A name and content for the pattern.
-- `.praxis/templates/pattern-template.md`, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md` exist.
+- [.praxis/templates/pattern-template.md](../../../templates/pattern-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md) exist.
 
 ## Inputs
 A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the content of the pattern, and its origin: a direct user statement, an indirect user statement, or the agent's own inference.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/factory/README.md`, `.praxis/factory/patterns/README.md`, `.praxis/factory/patterns.md`, `.praxis/templates/pattern-template.md`, `.praxis/lifecycles/evidenced-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md`.
-2. Check that the name is not already in `.praxis/factory/patterns.md`. If it is, stop and use `praxis-refine-pattern` instead of adding a second item.
+1. Read the following files if they are not already in context: [.praxis/factory/README.md](../../README.md), [.praxis/factory/patterns/README.md](../../patterns/README.md), [.praxis/factory/patterns.md](../../patterns.md), [.praxis/templates/pattern-template.md](../../../templates/pattern-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
+2. Check that the name is not already in [.praxis/factory/patterns.md](../../patterns.md). If it is, stop and use `praxis-refine-pattern` instead of adding a second item.
 3. Check the evidence: a Pattern needs a first occurrence or a Plan that uses it; several uses in one run count as one piece of evidence.
 4. Choose the starting lifecycle stage and confidence (stages: Hypothesized, Evidenced, Established, Challenged, Debunked):
    - **Hypothesized at Low** when the agent originates the item from a first observation or inference.
@@ -49,22 +49,22 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
    - **Evidence Notes**: the independent runs that support it (several uses in one run count once), or a note that there are none yet.
    - **Confidence Alignment**: the patterns whose confidence correlates with this one.
    - **Domain Alignment**: Reinforcing / Ambiguous / Contradictory, each naming existing domain items.
-6. Check every item named under Domain Alignment: it must exist in `.praxis/domains/` or `.praxis/factory/`. Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
-7. Add the pattern to `.praxis/factory/patterns.md`, keeping the list in alphabetical order, linking to `.praxis/factory/patterns/${item-name}.md`, and replacing the template placeholder line if it is still there.
-8. Add a row to `.praxis/tracking/confidence/patterns.csv` with the columns `confidence,lifecycle,complexity,details,name`, using the starting confidence and lifecycle stage from step 4, the complexity and the file name of the item.
+6. Check every item named under Domain Alignment: it must exist in [.praxis/domains/](../../../domains/) or [.praxis/factory/](../../). Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
+7. Add the pattern to [.praxis/factory/patterns.md](../../patterns.md), keeping the list in alphabetical order, linking to `.praxis/factory/patterns/${item-name}.md`, and replacing the template placeholder line if it is still there.
+8. Add a row to [.praxis/tracking/confidence/patterns.csv](../../../tracking/confidence/patterns.csv) with the columns `confidence,lifecycle,complexity,details,name`, using the starting confidence and lifecycle stage from step 4, the complexity and the file name of the item.
 9. Check the new pattern: its list entry, its template sections, its Status and Confidence and its alignment references all hold, every step of its Procedure names a product, and no check that passed before now fails.
-10. Look for other documents that already state or contradict this pattern: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, `lifecycles/`, `templates/`, `domains/`, `factory/`, `tracking/`; leave `state/` and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new pattern and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
+10. Look for other documents that already state or contradict this pattern: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new pattern and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
 11. Commit the item, the list, the confidence table, and any pointer edits as one logical change with `git -C .praxis`, naming the pattern in the commit message.
 
 ## Output
-A new pattern file in `.praxis/factory/patterns/`, its entry in `.praxis/factory/patterns.md`, its row in `.praxis/tracking/confidence/patterns.csv`, and a commit.
+A new pattern file in [.praxis/factory/patterns/](../../patterns/), its entry in [.praxis/factory/patterns.md](../../patterns.md), its row in [.praxis/tracking/confidence/patterns.csv](../../../tracking/confidence/patterns.csv), and a commit.
 
 ## Success Criteria
 - The name appears exactly once in the list and as one file.
 - No template section is empty or still holds its bracketed prompt.
 - Every Domain Alignment reference resolves to an existing item.
 - A search for the pattern's key words finds no document that states it differently without being listed as a contradiction.
-- The starting stage and confidence are a legal entry path of `.praxis/lifecycles/evidenced-lifecycle.md`.
+- The starting stage and confidence are a legal entry path of [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
 - Every step of the Procedure names one factory product that exists, and none is written as prose (read each step to check).
 - Running the skill again for the same name changes nothing.
 
@@ -86,7 +86,7 @@ None recorded yet; the lists are still being populated.
 ### Issue: The name is already listed
 
 Identifying:
-`.praxis/factory/patterns.md` already links to an item with this name.
+[.praxis/factory/patterns.md](../../patterns.md) already links to an item with this name.
 
 Solution:
 Stop. Use `praxis-refine-pattern` to change the existing item, and tell the user.
@@ -105,7 +105,7 @@ Identifying:
 The content has nothing to put under a heading.
 
 Solution:
-Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a pattern or belongs in another domain (see `.praxis/domains/README.md`).
+Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a pattern or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
 ### Issue: A step has no factory product
 
