@@ -31,7 +31,7 @@ The skill reads each product's steps and rates the level each step needs, using 
 The scope, and the candidates the Plan or the owner has already chosen to extract, if any.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/state/README.md`, [.praxis/factory/README.md](../../README.md), [.praxis/factory/scripts.md](../../scripts.md), and [.praxis/factory/skills/praxis-find-lower-complexity-components/references/candidates.md](references/candidates.md).
+1. Read the following files if they are not already in context: [.praxis/state/README.md](../../../state/README.md), [.praxis/factory/README.md](../../README.md), [.praxis/factory/scripts.md](../../scripts.md), and [.praxis/factory/skills/praxis-find-lower-complexity-components/references/candidates.md](references/candidates.md).
 2. Set the scope: the products the Plan names, or for "all" every `SKILL.md` in [.praxis/factory/skills/](../), every script README in [.praxis/factory/scripts/](../../scripts/), and any agent, hook or tool listed in `.praxis/factory/{agents,hooks,tools}.md`.
 3. For each product in the scope, read its Procedure (a skill) or its README's Interface and code (a script), and rate each step by the lowest level that does it: Regex, Mechanical, Structural, or Qualitative (judgement: choosing, classifying, reviewing, or writing prose). A step that only runs an existing script takes that script's level; name the script.
 4. Mark a candidate where one of these holds:
