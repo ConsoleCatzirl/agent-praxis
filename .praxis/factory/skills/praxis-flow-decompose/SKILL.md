@@ -37,14 +37,15 @@ Coherent user prompt
   - [.praxis/factory/README.md](../../README.md)
 2. Identify all Tasks contained in the user prompt, asking the user for any needed clarity.
 3. Create an item in `.praxis/state/tasks/` for each Identified Task using the template [.praxis/templates/task-template.md](../../../templates/task-template.md).
+4. Tell the user, in plain conversation, the Tasks you identified: each one's name and what it asks, and anything you set aside or read in a particular way (an ambiguous phrase, a name taken to mean another), so a misreading is corrected before the Plan is made.
 
 ## Output
 
-One or more Identified Tasks
+One or more Identified Tasks, and a conversational summary of them for the user
 
 ## Success Criteria
 
-All Tasks inferred from the user prompt are written to state.
+All Tasks inferred from the user prompt are written to state, and the user has been told which they are.
 
 ## Domain Alignment
 
