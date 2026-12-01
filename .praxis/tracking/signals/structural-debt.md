@@ -1,5 +1,10 @@
 # Signal: Structural Debt
 
+Signal created: 2026-11-24T17:15:00-08:00
+Signal modified: 2026-11-30T16:46:48-08:00
+
+Confidence: Low
+
 ## Description
 
 The findings the structural checks report on the tree: how far the records are from their templates and lifecycles.
@@ -11,6 +16,10 @@ The sum of the finding counts of the structural checks (cohesion, templates, sta
 ## Purpose
 
 Shows whether runs pay the debt down or add to it, and which kind (references, retired terms, templates) dominates. It also shows when the checks disagree.
+
+## Values
+
+None yet: no run has been recorded in this project.
 
 ## Notes
 

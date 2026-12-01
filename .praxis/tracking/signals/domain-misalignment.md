@@ -1,5 +1,10 @@
 # Signal: Recurring Misalignment
 
+Signal created: 2026-11-24T17:15:00-08:00
+Signal modified: 2026-11-30T16:46:48-08:00
+
+Confidence: Low
+
 ## Description
 
 Domain items that appear repeatedly as not followed: named in an Analysis's Domain Misalignment, or listed Ambiguous or Contradictory in another item's Domain Alignment.
@@ -11,6 +16,10 @@ For each domain item, the number of independent recorded runs whose Analysis nam
 ## Purpose
 
 Finds items that are repeatedly set aside, are in conflict with each other, or no longer fit the work: candidates for refinement, a synthesis, or a lifecycle move.
+
+## Values
+
+None yet: no run has been recorded in this project.
 
 ## Notes
 

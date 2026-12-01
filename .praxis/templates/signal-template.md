@@ -13,13 +13,13 @@ Confidence: [ Confidence Level ]
 
 [ Description of Signal ]
 
-## Purpose
-
-[ What this metric tracks, and why ]
-
 ## Metric
 
 [ The Signal Metric: how it is computed, and the name of each per-run value it holds. Forecasts about this Signal, kept in `.praxis/tracking/forecasts/`, cite these names; a Signal may have none. ]
+
+## Purpose
+
+[ What this metric tracks, and why ]
 
 ## Values
 

@@ -1,5 +1,10 @@
 # Signal: Surprise Rate
 
+Signal created: 2026-11-24T17:15:00-08:00
+Signal modified: 2026-11-30T16:46:48-08:00
+
+Confidence: Low
+
 ## Description
 
 The share of Analyses that recorded at least one Surprise: an unanticipated outcome, good or bad.
@@ -11,6 +16,10 @@ Analyses with at least one bullet under Surprises that does not begin with "none
 ## Purpose
 
 Tracks how completely Predictions anticipate side effects. A falling rate with steady Accurate and Helpful shares means better anticipation; a rising rate means Predictions are missing consequences.
+
+## Values
+
+None yet: no run has been recorded in this project.
 
 ## Notes
 

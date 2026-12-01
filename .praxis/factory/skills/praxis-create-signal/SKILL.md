@@ -31,7 +31,7 @@ The Signal's name, what it describes, how it is measured, and what it is for; fo
 ## Procedure
 1. Read `.praxis/templates/signal-template.md`, `.praxis/tracking/signals.md`, and the Signals that measure neighboring parts of the Flow (to avoid two Signals that read the same thing).
 2. Look for the name in `.praxis/tracking/signals.md`. If it is listed, this is a revision: read its file and change only what the reason touches.
-3. Write `.praxis/tracking/signals/${subject}-${measure}.md` (lowercase, hyphenated, like `outcomes-accurate.md`) from the template, with the template's headings in its order:
+3. Write `.praxis/tracking/signals/${subject}-${measure}.md` (lowercase, hyphenated, like `outcomes-accurate.md`) from the template: its three fields (`Signal created` and `Signal modified` from `date -Iseconds`, the second refreshed whenever the file changes, and `Confidence`, Low for a new Signal) and its headings in its order:
    - **Description**: what the Signal measures.
    - **Metric**: how it is computed, stated so that a script can compute it (for a mechanical metric, say what is counted and where the number is printed or written), and the name of each per-run value it holds, which forecasts about the Signal cite. A metric that needs judgement says so and names the skill that makes it.
    - **Purpose**: what it tracks and why, naming the domain items it serves (Rule, Value, Intention).
