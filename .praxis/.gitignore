@@ -1,0 +1,3 @@
+# Compiled Python files, written when a script of the factory is run
+__pycache__/
+*.pyc
