@@ -28,11 +28,11 @@ The final status of the near-empty Plan, Prediction, and Outcome that the Flow w
 
 ### Complexity level
 
-A quality of the implementation, not of the end state: Trivial, Regex, Mechanical, Structural, or Qualitative ([.praxis/state/README.md](state/README.md)). Tasks and Plans are categorized by it, and factory products are right-sized to it (a habit's is the highest of its steps, never above Structural). See [.praxis/factory/README.md](factory/README.md).
+A quality of the implementation, not of the end state: Trivial, Regex, Mechanical, Structural, or Qualitative ([.praxis/factory/README.md](factory/README.md)). Tasks and Plans are categorized by it, and factory products are right-sized to it (a habit's is the highest of its steps, never above Structural). See [.praxis/factory/README.md](factory/README.md).
 
 ### Confidence
 
-How far a tracked subject can be trusted: None, Low, Medium, High, or Complete. It rises with successful use and falls on detrimental or harmful outcomes. See [.praxis/lifecycles/confidence-lifecycle.md](lifecycles/confidence-lifecycle.md) and [.praxis/tracking/confidence.md](tracking/confidence.md).
+How far a tracked subject can be trusted: None, Low, Medium, High, or Complete. It rises with successful use and falls on detrimental or harmful outcomes. See [.praxis/tracking/confidence/README.md](tracking/confidence/README.md) for the levels, [.praxis/lifecycles/confidence-lifecycle.md](lifecycles/confidence-lifecycle.md) for the moves between them, and [.praxis/tracking/confidence.md](tracking/confidence.md) for the tables.
 
 ### Domain
 

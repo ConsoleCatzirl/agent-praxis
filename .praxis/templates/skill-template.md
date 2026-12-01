@@ -4,7 +4,7 @@ description: template for skills in `.praxis/factory/skills/`.
 name: skill-name
 description: One sentence description of what this skill does (required for discloseContext discovery).
 confidence: None | Low | Medium | High | Complete
-complexity: Trivial | Regex | Mechanical | Structural | Qualitative (the highest level its steps need: `.praxis/state/README.md`)
+complexity: Trivial | Regex | Mechanical | Structural | Qualitative (the highest level its steps need: `.praxis/factory/README.md`)
 implements:
   - [ Name of a Pattern this skill implements; leave out the `implements:` block if none ]
 ---

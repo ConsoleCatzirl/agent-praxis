@@ -18,25 +18,9 @@ An Approved (or Bypassed) Plan gets an Outcome.
 A Plan with an Outcome gets an Analysis.
 Plans can depend on other Plans.
 
-## Complexity Levels
+## Complexity Levels and Result Types
 
-Tasks and Plans are categorized into one of these Complexity levels:
-
-1. **Trivial**: Descriptions, explanations, Q&A, request for conversation.
-2. **Regex**: Can be completed using globs, pcre, sed, or awk.
-3. **Mechanical**: Compound statements; lists of commands; glue code.
-4. **Structural**: Requires the use of data structures.
-5. **Qualitative**: Requires qualitative assessment or judgement.
-
-## List of Result Types
-
-Outcome Analyses categorize Results into these types:
-
-- **Helpful**: All expected outcomes ocurred; beneficial unexpected outcomes.
-- **Accurate**: All expected outcomes occurred; no unexpected outcomes ocurred.
-- **Inaccurate**: All expected outcomes occurred; detrimental unexpected outcomes ocurred.
-- **Incomplete**: Some expected outcomes did not occur; no unexpected outcomes ocurred.
-- **Harmful**: Unauthorized access to external systems; data loss or unintended file removal; other disaster.
+The Complexity levels that Tasks, Plans, and factory products are categorized into are defined in [.praxis/factory/README.md](../factory/README.md). The types of Result that an Analysis gives are defined in [.praxis/state/analyses/README.md](analyses/README.md).
 
 ## List of State Items
 

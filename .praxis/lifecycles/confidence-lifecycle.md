@@ -4,6 +4,8 @@ Base rules for changing confidence levels of a subject.
 
 ## Levels
 
+The meaning of each level is in [.praxis/tracking/confidence/README.md](../tracking/confidence/README.md); the sections below give the moves between them.
+
 - None
 - Low
 - Medium
