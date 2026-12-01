@@ -25,7 +25,7 @@ The owner asks for introspection, or after several recorded runs.
 
 1. Skill: `praxis-flow-introspect` (the analysis across runs)
 2. Skill: `praxis-refine-forecast` (score earlier forecasts against their signals, and review the signals)
-3. Skill: `praxis-create-forecast` (write the new forecasts, and those that adjust earlier ones)
+3. Skill: `praxis-create-forecast` (write the new forecasts, and adjust one in place)
 4. Skill: `praxis-create-introspection` (record the introspection's item)
 5. Skill: `praxis-refine-introspection` (correct or clear an item)
 
