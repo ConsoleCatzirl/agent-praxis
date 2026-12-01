@@ -14,9 +14,9 @@ Agent, and Every Pattern MUST Be Implemented by at Least One Skill):
 - A live Plan in `state/plans/` (not a Rejected one, which stays unedited): each step `N. Pattern: <name> — Skill: <skill>` names a Pattern the skill implements, and the
   Plan's `Complexity:` is the highest of its skills' levels, now or at the start of the run (the last `Clear state` commit): a
   Plan valid when the run began stays valid when the run renames or changes what it names. The skills at
-  the start are read from `.praxis` with git, an installed skill from the workspace's `.claude/skills/` at its last commit then (and,
+  the start are read from `.praxis` with git, an installed skill from the project's `.claude/skills/` at its last commit then (and,
   for a run that began before the move-install process, a skill that was a symlink in `.praxis`, at the target of the link).
-- An installed skill (moved to the workspace's `.claude/skills/<name>/`) is a skill like any other: its level, its `implements:`
+- An installed skill (moved to the project's `.claude/skills/<name>/`) is a skill like any other: its level, its `implements:`
   and its Procedure are read there.
 Prints `file: message` lines and `Findings: N`; exit 1 if any.
 """
@@ -135,7 +135,7 @@ def skills_at_start(root):
         mode, _, _, path = ln.split(None, 3); name = path.rsplit("/", 1)[-1]
         if mode == "040000":
             text = git(root, "show", f"{c}:{path}/SKILL.md")
-        elif mode == "120000":  # installed: the files are in the workspace, at the target of the link
+        elif mode == "120000":  # installed: the files are in the project, at the target of the link
             ws = root.parent; target = (root / "factory/skills" / (git(root, "show", f"{c}:{path}") or "").strip()).resolve()
             try:
                 rel = str(target.relative_to(ws.resolve()))
@@ -147,7 +147,7 @@ def skills_at_start(root):
             continue
         if text:
             out[name] = frontmatter(text)
-    ws = root.parent  # skills installed by moving them: in the workspace repository, under .claude/skills/
+    ws = root.parent  # skills installed by moving them: in the project repository, under .claude/skills/
     wc = (git(ws, "log", "-1", f"--until={t}", "--format=%H") or "").strip()
     for ln in (git(ws, "ls-tree", wc, ".claude/skills/") or "").splitlines() if wc else []:
         mode, _, _, path = ln.split(None, 3); text = git(ws, "show", f"{wc}:{path}/SKILL.md") if mode == "040000" else None

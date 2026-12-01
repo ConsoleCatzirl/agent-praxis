@@ -98,7 +98,7 @@ class T(unittest.TestCase):
         self.assertIn("praxis-k does not implement Pattern 'R'", out)  # valid at neither time
         self.assertEqual(code, 1, out)
     def install(self, name, text):
-        """A skill as the install process leaves it: its files in the workspace's .claude/skills/, nothing in factory/skills/."""
+        """A skill as the install process leaves it: its files in the project's .claude/skills/, nothing in factory/skills/."""
         (self.ws / ".claude/skills" / name).mkdir(parents=True); (self.ws / ".claude/skills" / name / "SKILL.md").write_text(text)
 
     def test_an_installed_skill_is_a_skill(self):
@@ -130,7 +130,7 @@ class T(unittest.TestCase):
         g("init", "-q"); self.install("praxis-i", skill("praxis-i", "Qualitative", ["P"])); g("add", "-A", "-f"); g("commit", "-qm", "Clear state")
         self.install("praxis-later", skill("praxis-later", "Regex"))  # added after the start of the run
         start = cc.skills_at_start(self.root)
-        self.assertEqual(start["praxis-i"][0], "Qualitative"); self.assertNotIn("praxis-later", start); self.assertIn("praxis-k", start)  # a skill of .praxis/factory/skills in the workspace repository
+        self.assertEqual(start["praxis-i"][0], "Qualitative"); self.assertNotIn("praxis-later", start); self.assertIn("praxis-k", start)  # a skill of .praxis/factory/skills in the project repository
 
 
 if __name__ == "__main__":

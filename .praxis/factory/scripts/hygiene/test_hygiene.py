@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         self.t = tempfile.TemporaryDirectory(); self.root = Path(self.t.name) / ".praxis"
         shutil.copytree(PRAXIS, self.root, ignore=lambda d, names: [n for n in names if n in (".git", "__pycache__") or (Path(d) == PRAXIS and n == "state")])
         (self.root / "state").mkdir()
-        # an installed skill has left factory/skills/ for the workspace's .claude/skills/ (a skill still linked from the old process is copied as files)
+        # an installed skill has left factory/skills/ for the project's .claude/skills/ (a skill still linked from the old process is copied as files)
         if (PRAXIS.parent / ".claude/skills").is_dir():
             shutil.copytree(PRAXIS.parent / ".claude/skills", self.root.parent / ".claude/skills", ignore=lambda d, names: [n for n in names if n == "__pycache__"])
 
@@ -38,12 +38,26 @@ class T(unittest.TestCase):
         f = self.findings()
         self.assertTrue(any("does not list extra.md" in x for x in f)); self.assertTrue(any("Bogus" in x for x in f))
 
-    def test_introspections_list_and_status(self):
-        d = self.root / "tracking/introspections"; src = sorted(d.glob("*.md"))[0]
-        (d / "2026-01-01-extra.md").write_text(src.read_text().replace("Status: Recorded", "Status: Bogus"))
+    def test_introspections_list(self):
+        d = self.root / "tracking/introspections"; src = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"][0]
+        (d / "2026-01-01-extra.md").write_text(src.read_text())
         f = self.findings()
-        self.assertTrue(any("does not list 2026-01-01-extra.md" in x for x in f), f)
-        self.assertTrue(any("2026-01-01-extra.md: Status Bogus" in x for x in f), f)
+        self.assertTrue(any("tracking/introspections.md: does not list 2026-01-01-extra.md" in x for x in f), f)
+
+    def test_forecasts(self):
+        d = self.root / "tracking/forecasts"; src = [x for x in sorted(d.glob("*.md")) if x.name != "README.md"][0]; text = src.read_text()
+        (d / "2026-01-01-extra.md").write_text(text)
+        f = self.findings(); self.assertTrue(any("tracking/forecasts.md: does not list 2026-01-01-extra.md" in x for x in f), f)
+        (d / "2026-01-01-extra.md").unlink()
+        src.write_text(text.replace("Status: Tracked", "Status: Bogus", 1))
+        self.assertTrue(any(f"{src.name}: Status Bogus is not a stage of the forecast lifecycle" in x for x in self.findings()))
+        import re
+        src.write_text(re.sub(r"(?m)^\| \d{4}-.*\n", "", text))     # Tracked with no row in its Scores table
+        self.assertTrue(any(f"{src.name}: Tracked, but its Scores table has no row" in x for x in self.findings()))
+        src.write_text(re.sub(r"(?ms)^Signals:\n.*?\n\n", "Signals:\n\n", text, count=1))
+        self.assertTrue(any(f"{src.name}: relates to no Signal" in x for x in self.findings()))
+        src.write_text(re.sub(r"signals/[a-z0-9-]+\.md", "signals/nonexistent.md", text))
+        self.assertTrue(any(f"{src.name}: Signal nonexistent does not exist" in x for x in self.findings()))
 
     def test_tracking_and_skill_name(self):
         c = self.root / "tracking/confidence/beliefs.csv"; lines = c.read_text().splitlines(); c.write_text("\n".join(lines[:-1]) + "\n")
@@ -64,11 +78,11 @@ class T(unittest.TestCase):
         if not inst.exists(): shutil.move(str(src.parent), str(inst))
         shutil.rmtree(self.root / "factory/skills/praxis-flow-act", ignore_errors=True)  # installed: nothing left in factory/skills/
         sl = self.root / "factory/skills.md"; text = sl.read_text()
-        old, new = "](.praxis/factory/skills/praxis-flow-act/SKILL.md)", "](.claude/skills/praxis-flow-act/SKILL.md)"
+        old, new = "](skills/praxis-flow-act/SKILL.md)", "](../../.claude/skills/praxis-flow-act/SKILL.md)"  # relative to factory/skills.md
         text = text.replace(new, old)  # the list may link it either way: start from the factory path
         sl.write_text(text); self.assertEqual(self.findings(), [])  # listed by its factory path, the installed skill still exists
         sl.write_text(text.replace(old, new)); self.assertEqual(self.findings(), [])  # or by its install path
-        sl.write_text(text.replace(old, "](.claude/skills/praxis-flow-gone/SKILL.md)"))
+        sl.write_text(text.replace(old, "](../../.claude/skills/praxis-flow-gone/SKILL.md)"))
         f = self.findings()
         self.assertTrue(any("does not list praxis-flow-act" in x for x in f) and any("lists praxis-flow-gone, which does not exist" in x for x in f), f)
 
@@ -79,7 +93,7 @@ class T(unittest.TestCase):
         self.assertTrue(any("rule name 'Follow the Flow' is not of the form X V Y" in x for x in self.findings()))
         p.write_text(text.replace("# Rule: Every Prompt MUST Follow the Flow", "# Rule: Every Prompt MAY Follow the Flow"))
         self.assertTrue(any("rule name 'Every Prompt MAY Follow the Flow'" in x for x in self.findings()))
-        for v in ("SHALL", "SHALL NOT"):  # the owner: a rule's verb is MUST or SHOULD (with NOT)
+        for v in ("SHALL", "SHALL NOT"):  # the owner: a rule's verb is MUST or SHOULD (with NOT), 2026-11-24
             p.write_text(text.replace("# Rule: Every Prompt MUST Follow the Flow", f"# Rule: Every Prompt {v} Follow the Flow"))
             self.assertTrue(any(f"rule name 'Every Prompt {v} Follow the Flow'" in x for x in self.findings()), v)
         for v in ("MUST NOT", "SHOULD", "SHOULD NOT"):

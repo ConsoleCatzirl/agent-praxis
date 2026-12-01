@@ -1,12 +1,12 @@
 """tmplcheck.py: check that files follow their templates, without judgement.
 
 Usage (run as `python3 -I`): tmplcheck.py [--root ROOT] [PATH ...]
-For each file under the root, and each file of a skill installed in the workspace's `.claude/skills/` (or the given paths), that has a template, prints each `## ` heading or leading
+For each file under the root, and each file of a skill installed in the project's `.claude/skills/` (or the given paths), that has a template, prints each `## ` heading or leading
 field (`Label:` line) that the template requires and the file lacks, and each `## ` heading the file has that the
 template does not, and headings out of the template's order; a template's `[ placeholder ]` in a heading matches any
 text (Rule: Praxis Records MUST Conform to Their Templates and Lifecycles). Covered: domain items, patterns, skills (the optional heading `Notes` may be absent),
-factory product READMEs, state items, and domain lists and domain READMEs, whose `# ` title is also
-compared. A skill's `## Procedure` must be one ordered list: every line that is not blank and not
+factory product READMEs, state items, and (since 2026-11-21) domain lists and domain READMEs, whose `# ` title is also
+compared. A skill's `## Procedure` must be one ordered list (since 2026-11-22): every line that is not blank and not
 indented is a step `N. `, the steps are numbered 1, 2, 3 ... without a gap or a repeat, and numbered sub-steps (indented)
 are numbered the same way under each step; indented lines that are not numbered (notes, bullets, code) belong to the
 step above them. Prints `Findings: N`; exit 0 when none.
@@ -20,7 +20,7 @@ from pathlib import Path
 OPTIONAL = {"skill": {"Notes"}}
 KIND_TEMPLATE = {"Rule": "rule", "Principle": "principle", "Value": "value", "Belief": "belief", "Opinion": "opinion", "Practice": "practice",
                  "Expectation": "expectation", "Intention": "intention", "Environmental Condition": "environment", "Pattern": "pattern",
-                 "Signal": "signal", "Introspection": "introspection", "Task": "task", "Plan": "plan", "Prediction": "prediction", "Outcomes": "outcome", "Analysis": "analysis"}
+                 "Signal": "signal", "Forecast": "forecast", "Introspection": "introspection", "Task": "task", "Plan": "plan", "Prediction": "prediction", "Outcomes": "outcome", "Analysis": "analysis"}
 FACTORY_TYPES = {"Agent", "Hook", "Script", "Tool"}
 
 
@@ -42,7 +42,7 @@ def structure(text, skill=False):
 
 
 def rel_of(root, path):
-    """A file's path as the layout names it: inside ROOT as it is, and an installed skill's file, which lives in the workspace's
+    """A file's path as the layout names it: inside ROOT as it is, and an installed skill's file, which lives in the project's
     `.claude/skills/<name>/`, as `factory/skills/<name>/...` (`factory/skills/README.md`, "Installing a Skill")."""
     path = Path(path)
     if root in path.parents:
@@ -67,7 +67,7 @@ def template_for(root, path):
     if not m:
         return None
     kind = m.group(1)
-    if re.fullmatch(r"(domains/[^/]+|factory/patterns|tracking/signals|tracking/introspections|state/[^/]+)/[^/]+\.md", rel) and path.name != "README.md" and kind in KIND_TEMPLATE:
+    if re.fullmatch(r"(domains/[^/]+|factory/patterns|tracking/signals|tracking/forecasts|tracking/introspections|state/[^/]+)/[^/]+\.md", rel) and path.name != "README.md" and kind in KIND_TEMPLATE:
         return KIND_TEMPLATE[kind], f"{KIND_TEMPLATE[kind]}-template.md"
     return None
 
@@ -142,7 +142,7 @@ def check_file(root, path):
 
 
 def installed_skill_files(root):
-    """Every .md file of the skills installed in the workspace's `.claude/skills/`."""
+    """Every .md file of the skills installed in the project's `.claude/skills/`."""
     base = root.parent / ".claude/skills"
     return sorted(base.rglob("*.md")) if base.is_dir() else []
 

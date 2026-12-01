@@ -21,7 +21,7 @@ from pathlib import Path
 
 
 def install_module():
-    """install/install.py, which knows where every skill is (factory/skills/, or the workspace's .claude/skills/ once installed)."""
+    """install/install.py, which knows where every skill is (factory/skills/, or the project's .claude/skills/ once installed)."""
     spec = importlib.util.spec_from_file_location("install", Path(__file__).resolve().parent.parent / "install/install.py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod

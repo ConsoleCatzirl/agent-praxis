@@ -1,16 +1,19 @@
 """lifecyclecheck.py: check that each lifecycle is a valid state machine whose prose agrees with its Stage Flow, without judgement.
 
 Usage (run as `python3 -I`): lifecyclecheck.py [--root ROOT] [--graph]
-For each `.praxis/lifecycles/*-lifecycle.md` (the confidence lifecycle uses Levels, and is skipped):
+For each `.praxis/lifecycles/*-lifecycle.md` (the confidence lifecycle uses Levels and the flow lifecycle phases; both are skipped):
 - template: `## Stages`, `## Stage Flow` and `## Stage N: Name` headings at the levels the lifecycle template gives
   (`templates/state-lifecycle-template.md`, `templates/confidence-lifecycle-template.md`), stage numbers consecutive;
 - the Stages list equals the stage headings;
 - every stage is reachable from New and can reach Cleared (New and Cleared are implicit);
-- each stage's labelled Exit Paths name only targets the Stage Flow gives from it (a label equal to the stage itself is a
-  confidence move within the stage and is allowed), and every Stage Flow target is named when the exits are labelled;
-- each source named in a stage's Entry Paths (`Level: [ Source | ... ]`) has an edge to the stage in the Stage Flow, and
-  every Stage Flow edge into the stage is named there;
-- every backticked skill name in Entry and Exit Paths is a directory of `factory/skills/`.
+- the wording is that of the lifecycle's family (`templates/state-lifecycle-template.md`, `templates/domain-lifecycle-template.md`):
+  a state lifecycle (task, plan, prediction, outcome, analysis, signal, forecast, introspection) has `### Entry Skills` and
+  `### Exit Skills` by source and target stage, a domain lifecycle (assertion, evidenced, factory) has `### Entry Paths` and
+  `### Exit Paths` as grammars between confidence levels and stages;
+- the sources named under Entry and the targets named under Exit are exactly the Stage Flow's edges into and out of the stage
+  (in a domain lifecycle a target equal to the stage itself is a confidence move within the stage and is allowed), and in a
+  state lifecycle the skills of an edge are the same under the source's Exit and the target's Entry;
+- every backticked skill name under Entry and Exit Skills is a directory of `factory/skills/` (or installed).
 With --graph it prints each lifecycle's edges. Prints `file: message` lines and `Findings: N`; exit 1 if any.
 """
 import argparse
@@ -21,7 +24,7 @@ from pathlib import Path
 
 
 def install_module():
-    """install/install.py, which knows where every skill is (factory/skills/, or the workspace's .claude/skills/ once installed)."""
+    """install/install.py, which knows where every skill is (factory/skills/, or the project's .claude/skills/ once installed)."""
     spec = importlib.util.spec_from_file_location("install", Path(__file__).resolve().parent.parent / "install/install.py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
@@ -50,36 +53,38 @@ def sections(text):
     return out
 
 
-def block(body, label):
-    m = re.search(r"(?ms)^\*\*%s:?\*\*:?\s*\n(.*?)(?=^\*\*|^#|\Z)" % label, body)
+def subsection(body, title):
+    """The text under `### title` up to the next heading, or None."""
+    m = re.search(r"(?ms)^### %s\s*\n(.*?)(?=^#|\Z)" % title, body)
     return m.group(1) if m else None
 
 
-def exits(body):
-    """(labelled targets, skills) of a stage's Exit Paths."""
-    b = block(body, "Exit Paths?")
-    if b is None:
-        return None, set()
-    labels = set(re.findall(r"(?m)^[*-]?\s*([A-Z]\w+)\\?:", b))
-    return labels, set(re.findall(r"`(praxis-[a-z-]+)`", b))
+def skill_blocks(text):
+    """({label: [skills]}, labels in order) of an Entry Skills or Exit Skills section: `Stage`: then `- `skill`` lines."""
+    out, cur = {}, None
+    for ln in text.splitlines():
+        lm = re.match(r"^`?([A-Z]\w+)`?\\?:\s*$", ln)
+        if lm:
+            cur = lm.group(1); out.setdefault(cur, []); continue
+        sm = re.match(r"^- `(praxis-[a-z-]+)`", ln)
+        if sm and cur:
+            out[cur].append(sm.group(1))
+    return out
 
 
-def entries(body):
-    b = block(body, "Entry Paths?")
-    if b is None:
-        return set(), set()
-    srcs = set()
-    for ln in b.splitlines():
-        m = re.match(r"^[*-]?\s*[A-Z]\w+\\?:\s*(.*)$", ln)
-        if m:
-            sources = m.group(1)
-            while re.search(r"\([^()]*\)", sources):  # a note in parentheses names no stage
-                sources = re.sub(r"\([^()]*\)", "", sources)
-            srcs |= set(re.findall(r"[A-Z]\w+", sources))
-    return srcs, set(re.findall(r"`(praxis-[a-z-]+)`", b))
+def grammar(text):
+    """[(left words, right words)] of the `X -> Y` lines in the fenced block of an Entry Paths or Exit Paths section."""
+    m = re.search(r"(?ms)```\n(.*?)```", text)
+    out = []
+    for ln in (m.group(1).splitlines() if m else []):
+        if "->" in ln:
+            l, r = ln.split("->", 1)
+            out.append((re.findall(r"[A-Z]\w+", l), re.findall(r"[A-Z]\w+", r)))
+    return out
 
 
 LEVELS = {"None", "Low", "Medium", "High", "Complete", "Any"}
+DOMAIN = {"assertion", "evidenced", "factory"}
 
 
 def check(root, f, skills, graph=False):
@@ -123,25 +128,45 @@ def check(root, f, skills, graph=False):
         back.add(n); todo += [a for a, b in edges if b == n]
     for n in sorted((nodes | named) - back - {"New"}):
         out.append(f"'{n}' cannot reach Cleared")
+    family = "domain" if f.name.split("-")[0] in DOMAIN else "state"
+    bodies = {name: body for _, _, name, body in secs}
     for _, num, name, body in secs:
-        labels, xs = exits(body)
-        srcs, es = entries(body)
-        given = succ.get(name, set())
-        if labels is not None and labels:
-            for t in sorted(labels - given - {name} - LEVELS):
+        given = succ.get(name, set()); into = {a for a, b in edges if b == name}
+        ent, ext = subsection(body, "Entry Skills" if family == "state" else "Entry Paths"), subsection(body, "Exit Skills" if family == "state" else "Exit Paths")
+        other = ("Entry Paths", "Exit Paths", "Entry Levels", "Exit Levels") if family == "state" else ("Entry Skills", "Exit Skills", "Entry Levels", "Exit Levels")
+        if any(subsection(body, t) is not None or ("**%s:**" % t) in body for t in other):
+            out.append(f"Stage {num} {name}: the wording is not that of the {family} family ({'Entry Skills and Exit Skills' if family == 'state' else 'Entry Paths and Exit Paths'})")
+        if ent is None or ext is None:
+            out.append(f"Stage {num} {name}: no {'Entry Skills' if family == 'state' else 'Entry Paths'} or no {'Exit Skills' if family == 'state' else 'Exit Paths'} section")
+            continue
+        if family == "state":
+            entry, exit_ = skill_blocks(ent), skill_blocks(ext)
+            for t in sorted(set(exit_) - given):
+                out.append(f"Stage {num} {name}: Exit Skills name '{t}', which is not a target of the Stage Flow (it gives {sorted(given) or 'none'})")
+            for t in sorted(given - set(exit_)):
+                out.append(f"Stage {num} {name}: the Stage Flow gives '{t}' but the Exit Skills do not name it")
+            for s_ in sorted(set(entry) - into):
+                out.append(f"Stage {num} {name}: Entry Skills name '{s_}', which is not a source in the Stage Flow")
+            for s_ in sorted(into - set(entry)):
+                out.append(f"Stage {num} {name}: the Stage Flow gives an edge from '{s_}' but the Entry Skills do not name it")
+            for s_ in sorted(set(entry) & into - {"New"}):
+                src = skill_blocks(subsection(bodies.get(s_, ""), "Exit Skills") or "") if s_ in bodies else {}
+                if name in src and set(src[name]) != set(entry[s_]):
+                    out.append(f"Stage {num} {name}: the skills of the edge {s_} -> {name} differ: Entry {sorted(entry[s_])}, Exit of {s_} {sorted(src[name])}")
+            for sk in sorted(({x for v in entry.values() for x in v} | {x for v in exit_.values() for x in v}) - skills):
+                out.append(f"Stage {num} {name}: skill `{sk}` does not exist")
+        else:
+            srcs = {w for l, r in grammar(ent) for w in l} - LEVELS
+            tgts = {w for l, r in grammar(ext) for w in r} - LEVELS
+            for t in sorted(tgts - given - {name}):
                 out.append(f"Stage {num} {name}: Exit Path to '{t}' is not in the Stage Flow (it gives {sorted(given) or 'none'})")
-            for t in sorted(given - labels):
+            for t in sorted(given - tgts):
                 out.append(f"Stage {num} {name}: the Stage Flow gives '{t}' but the Exit Paths do not name it")
-        elif labels is not None and len(given) > 1:
-            out.append(f"Stage {num} {name}: unlabelled Exit Paths, but the Stage Flow gives {sorted(given)}")
-        for s in sorted(srcs - LEVELS - {name}):
-            if (s, name) not in edges:
-                out.append(f"Stage {num} {name}: Entry Path from '{s}' is not in the Stage Flow")
-        if srcs - LEVELS:
-            for s in sorted({a for a, b in edges if b == name} - srcs - {name}):
-                out.append(f"Stage {num} {name}: the Stage Flow gives an edge from '{s}' but the Entry Paths do not name it")
-        for sk in sorted((xs | es) - skills):
-            out.append(f"Stage {num} {name}: skill `{sk}` does not exist")
+            for s_ in sorted(srcs - {name}):
+                if (s_, name) not in edges:
+                    out.append(f"Stage {num} {name}: Entry Path from '{s_}' is not in the Stage Flow")
+            for s_ in sorted(into - srcs - {name}):
+                out.append(f"Stage {num} {name}: the Stage Flow gives an edge from '{s_}' but the Entry Paths do not name it")
     if graph:
         print(f"{f.name}: " + ", ".join(f"{a}->{b}" for a, b in sorted(edges)))
     return out
@@ -153,7 +178,7 @@ def main():
     a = ap.parse_args(); root = Path(a.root).resolve(); bad = 0
     skills = set(install_module().skill_files(root))
     for f in sorted((root / "lifecycles").glob("*-lifecycle.md")):
-        if f.name == "confidence-lifecycle.md":
+        if f.name in ("confidence-lifecycle.md", "flow-lifecycle.md"):
             continue
         for msg in check(root, f, skills, a.graph):
             print(f"lifecycles/{f.name}: {msg}"); bad += 1

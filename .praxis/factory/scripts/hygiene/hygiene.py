@@ -6,9 +6,11 @@ Checks (Rule: Praxis Records MUST Conform to Their Templates and Lifecycles):
 - each item's Status is a stage of its lifecycle and its Confidence a confidence level;
 - each Domain Alignment reference (`- Kind: Name`) names an item that exists;
 - each confidence table row (`tracking/confidence/*.csv`) matches an item or product, and each tracked item has a row;
-- each signal listed in `tracking/signals.md` has its file, and each file is listed; the same for `tracking/introspections.md`,
-  and each introspection's Status is a stage of `lifecycles/introspection-lifecycle.md`;
-- each skill's `name` equals its directory, and its `confidence` and `complexity` equal its tracking row;
+- each signal listed in `tracking/signals.md` has its file, and each file is listed; the same for `tracking/introspections.md` and
+  `tracking/forecasts.md`; each forecast's Status is a stage of `lifecycles/forecast-lifecycle.md` (Tracked exactly when its Scores table
+  has a row), and it names at least one Signal that exists;
+- each skill's `name` equals its directory, and its `confidence` and `complexity` equal its tracking row; every product's `source` is its own path
+  in `.praxis/factory/`, and a skill's `install` is empty or `.claude/skills/<name>` (`install/install.py check` compares them with the files);
 - each rule's name has the form `X V Y` (V is MUST, MUST NOT, SHOULD or SHOULD NOT), and each line of its Exceptions has the form
   `X MAY Y if/when Z` or is `None.` (`domains/rules/README.md`, Rule Template).
 Prints counts, then findings; exit 0 when there are none, 1 otherwise.
@@ -22,7 +24,7 @@ from pathlib import Path
 
 
 def install_module():
-    """install/install.py, which knows where every skill is (factory/skills/, or the workspace's .claude/skills/ once installed)."""
+    """install/install.py, which knows where every skill is (factory/skills/, or the project's .claude/skills/ once installed)."""
     spec = importlib.util.spec_from_file_location("install", Path(__file__).resolve().parent.parent / "install/install.py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
@@ -81,19 +83,19 @@ def check(root):
     for d in sorted(life):
         base = "factory/patterns" if d == "patterns" else f"domains/{d}"
         lst = root / ("factory/patterns.md" if d == "patterns" else f"domains/{d}.md")
-        listed = set(re.findall(r"\]\(\.praxis/%s/([^)/]+\.md)\)" % re.escape(base), lst.read_text())) - {"short-name.md"}
+        listed = set(re.findall(r"\]\(%s/([^)/]+\.md)\)" % re.escape(d), lst.read_text())) - {"short-name.md"}  # relative to the list file
         have = {p.name for p in (root / base).glob("*.md") if p.name != "README.md"}
         for n in sorted(have - listed): f(f"{lst.relative_to(root)}: does not list {n}")
         for n in sorted(listed - have): f(f"{lst.relative_to(root)}: lists {n}, which does not exist")
     skill_file = install_module().skill_files(root); skills = sorted(skill_file)  # an installed skill has left factory/skills/
     sl = (root / "factory/skills.md").read_text()
-    listed = set(re.findall(r"\]\((?:\.praxis/factory/skills|\.claude/skills)/([^)/]+)/SKILL\.md\)", sl))
+    listed = set(re.findall(r"\]\((?:skills|\.\./\.\./\.claude/skills)/([^)/]+)/SKILL\.md\)", sl))  # relative to factory/skills.md: an installed skill by its install path
     for n in sorted(set(skills) - listed): f(f"factory/skills.md: does not list {n}")
     for n in sorted(listed - set(skills)): f(f"factory/skills.md: lists {n}, which does not exist")
     for typ in ("agents", "habits", "hooks", "scripts", "tools"):
         have = {p.parent.name for p in (root / f"factory/{typ}").glob("*/README.md")}
         lst = (root / f"factory/{typ}.md").read_text()
-        listed = set(re.findall(r"\]\(\.praxis/factory/%s/([^)/]+)/README\.md\)" % typ, lst)) - {"short-name"}
+        listed = set(re.findall(r"\]\(%s/([^)/]+)/README\.md\)" % typ, lst)) - {"short-name"}  # relative to the list file
         for n in sorted(have - listed): f(f"factory/{typ}.md: does not list {n}")
         for n in sorted(listed - have): f(f"factory/{typ}.md: lists {n}, which does not exist")
     # status, confidence, alignment
@@ -132,24 +134,38 @@ def check(root):
     slisted = set(re.findall(r"\]\(\./signals/([^)]+\.md)\)", sg))
     for n in sorted(sfiles - slisted): f(f"tracking/signals.md: does not list {n}")
     for n in sorted(slisted - sfiles): f(f"tracking/signals.md: lists {n}, which does not exist")
-    # introspections
-    il, idir = root / "tracking/introspections.md", root / "tracking/introspections"
-    if il.exists() or idir.exists():
-        ifiles = {p.name for p in idir.glob("*.md") if p.name != "README.md"} if idir.exists() else set()
-        ilisted = set(re.findall(r"\]\(\./introspections/([^)]+\.md)\)", il.read_text())) if il.exists() else set()
-        for n in sorted(ifiles - ilisted): f(f"tracking/introspections.md: does not list {n}")
-        for n in sorted(ilisted - ifiles): f(f"tracking/introspections.md: lists {n}, which does not exist")
-        lc = root / "lifecycles/introspection-lifecycle.md"
-        istages = set(re.findall(r"(?m)^- (\w+)\s*$", lc.read_text().split("## Stage Flow")[0])) if lc.exists() else set()
-        for n in sorted(ifiles):
-            m = re.search(r"(?m)^Status: (\w+)", (idir / n).read_text())
-            if not m or m.group(1) not in istages: f(f"tracking/introspections/{n}: Status {m.group(1) if m else 'missing'} is not a stage of the introspection lifecycle")
+    # introspections (an item has no Status: it is Recorded by existing) and forecasts
+    for list_name, dname, kind in (("introspections", "introspections", "introspection"), ("forecasts", "forecasts", "forecast")):
+        il, idir = root / f"tracking/{list_name}.md", root / f"tracking/{dname}"
+        if il.exists() or idir.exists():
+            ifiles = {p.name for p in idir.glob("*.md") if p.name != "README.md"} if idir.exists() else set()
+            ilisted = set(re.findall(r"\]\(\./%s/([^)]+\.md)\)" % dname, il.read_text())) if il.exists() else set()
+            for n in sorted(ifiles - ilisted): f(f"tracking/{list_name}.md: does not list {n}")
+            for n in sorted(ilisted - ifiles): f(f"tracking/{list_name}.md: lists {n}, which does not exist")
+    fdir = root / "tracking/forecasts"
+    if fdir.exists():
+        lc = root / "lifecycles/forecast-lifecycle.md"
+        fstages = set(re.findall(r"(?m)^- (\w+)\s*$", lc.read_text().split("## Stage Flow")[0])) if lc.exists() else set()
+        for p in sorted(fdir.glob("*.md")):
+            if p.name == "README.md": continue
+            text = p.read_text(); n = p.name
+            m = re.search(r"(?m)^Status: (\w+)", text)
+            if not m or m.group(1) not in fstages: f(f"tracking/forecasts/{n}: Status {m.group(1) if m else 'missing'} is not a stage of the forecast lifecycle")
+            scored = bool(re.search(r"(?m)^\| \d{4}-\d\d-\d\d \|", text))
+            if m and m.group(1) == "Tracked" and not scored: f(f"tracking/forecasts/{n}: Tracked, but its Scores table has no row")
+            if m and m.group(1) == "Identified" and scored: f(f"tracking/forecasts/{n}: Identified, but its Scores table has a row")
+            sg = re.search(r"(?m)^Signals:\s*\n((?:- .*\n)+)", text)
+            names = re.findall(r"signals/([a-z0-9-]+)\.md", sg.group(1)) if sg else []
+            if not names: f(f"tracking/forecasts/{n}: relates to no Signal")
+            for sname in names:
+                if not (root / "tracking/signals" / f"{sname}.md").exists(): f(f"tracking/forecasts/{n}: Signal {sname} does not exist")
     # skills tracking and frontmatter
     rows = {r["skill"]: r for r in csv.DictReader((root / "tracking/confidence/skills.csv").read_text().splitlines())}
     for n in sorted(set(skills) - set(rows)): f(f"tracking/confidence/skills.csv: no row for {n}")
     for n in sorted(set(rows) - set(skills)): f(f"tracking/confidence/skills.csv: row for {n}, which does not exist")
     for n in sorted(rows):
-        if rows[n].get("installed") not in ("Installed", "Uninstalled"): f(f"tracking/confidence/skills.csv: {n}: installed is {rows[n].get('installed')!r}")
+        if rows[n].get("source") != f".praxis/factory/skills/{n}": f(f"tracking/confidence/skills.csv: {n}: source is {rows[n].get('source')!r}, not '.praxis/factory/skills/{n}'")
+        if rows[n].get("install", "") not in ("", f".claude/skills/{n}"): f(f"tracking/confidence/skills.csv: {n}: install is {rows[n].get('install')!r}, not empty or '.claude/skills/{n}'")
     for n in skills:
         m = re.match(r"---\nname: (.*)\ndescription: .*\n(?:confidence: (.*)\n)?(?:complexity: (.*)\n)?(?:implements:\n(?:  - .*\n)+)?---\n", skill_file[n].read_text())
         if not m: f(f"factory/skills/{n}/SKILL.md: frontmatter is not name, description, confidence, complexity, implements"); continue
@@ -158,7 +174,11 @@ def check(root):
         if not m.group(3): f(f"factory/skills/{n}/SKILL.md: no complexity in its frontmatter")
         elif n in rows and m.group(3) != rows[n]["complexity"]: f(f"factory/skills/{n}/SKILL.md: complexity {m.group(3)} != tracking row {rows[n]['complexity']}")
     for typ, col in (("scripts", "script"), ("agents", "agent"), ("habits", "habit"), ("hooks", "hook"), ("tools", "tool")):
-        rws = {r[col] for r in csv.DictReader((root / f"tracking/confidence/{typ}.csv").read_text().splitlines())}
+        trows = list(csv.DictReader((root / f"tracking/confidence/{typ}.csv").read_text().splitlines()))
+        rws = {r[col] for r in trows}
+        for r in trows:
+            if r.get("source") != f".praxis/factory/{typ}/{r[col]}": f(f"tracking/confidence/{typ}.csv: {r[col]}: source is {r.get('source')!r}, not '.praxis/factory/{typ}/{r[col]}'")
+            if typ in ("scripts", "habits") and r.get("install"): f(f"tracking/confidence/{typ}.csv: {r[col]}: install is {r.get('install')!r}, but a {col} is not installed")
         have = {p.parent.name for p in (root / f"factory/{typ}").glob("*/README.md")}
         for n in sorted(have - rws): f(f"tracking/confidence/{typ}.csv: no row for {n}")
         for n in sorted(rws - have): f(f"tracking/confidence/{typ}.csv: row for {n}, which does not exist")

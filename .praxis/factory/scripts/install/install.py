@@ -1,30 +1,32 @@
-"""install.py: install a skill or an agent by moving it from `.praxis/factory/` to where Claude Code finds it, record it in
-`factory/installs.yaml`, and check installs.
+"""install.py: install a skill or an agent by moving its files from `.praxis/factory/` to where Claude Code finds them, leaving a symlink at
+its factory path, and check installs against the confidence tables.
 
-Usage (run as `python3 -I`; ROOT defaults to the .praxis that holds this script, WORKSPACE to the directory that holds ROOT):
-  install.py [--root ROOT] [--workspace WORKSPACE] [check]      (the default)
-  install.py [--root ROOT] [--workspace WORKSPACE] install NAME | uninstall NAME
-An installed skill's files live in `WORKSPACE/.claude/skills/NAME/`, an installed agent's file at `WORKSPACE/.claude/agents/NAME.md`
-(its README stays in `factory/agents/NAME/`). `install` moves the files there and leaves nothing behind in `factory/`, no symlink;
-`uninstall` moves them back. Both write `ROOT/factory/installs.yaml` (below), and neither writes the tracking row: `promote.py` does.
-`install` replaces an installed copy with the same content and refuses one that differs. A product that is still a symlink from the
-old process (`factory/skills/NAME` -> `.claude/skills/NAME`) is adopted: the symlink is removed, the files stay where they are, and
-the product is recorded. Agents install from Low, a standing exception of the owner's.
-`installs.yaml` is a `skills:` map and an `agents:` map, each `name: path` with the path relative to the workspace, sorted; it is
-read and written here by hand (no PyYAML: this runs as `python3 -I` and a template branch cannot count on it).
+Usage (run as `python3 -I`; ROOT defaults to the .praxis that holds this script, PROJECT to the directory that holds ROOT):
+  install.py [--root ROOT] [--project PROJECT] [check]      (the default)
+  install.py [--root ROOT] [--project PROJECT] install NAME | uninstall NAME
+An installed skill's files live in `PROJECT/.claude/skills/NAME/`, an installed agent's file at `PROJECT/.claude/agents/NAME.md`
+(its README stays in `factory/agents/NAME/`). The product's own path in `factory/` (`factory/skills/NAME`, `factory/agents/NAME/NAME.md`)
+is then a relative symlink to the files, so every path of `factory/` still resolves. `install` moves the files
+and makes the symlink and points the skill's entry in `factory/skills.md` at the installed files (a viewer does not follow the symlink);
+`uninstall` removes the symlink, moves them back and points the entry at `skills/NAME/SKILL.md` again. Neither writes the tracking row: `promote.py` writes its
+`install` column (`.claude/skills/NAME`, `.claude/agents/NAME.md`, or empty), and the `source` column is the product's own path in
+`factory/` whether it is installed or not.
+`install` replaces an installed copy with the same content and refuses one that differs.
+Agents install from Low: the Agent tool calls only installed agents.
 `skill_files(root)` is every skill's SKILL.md, in `factory/skills/` or installed, and `layout_path(root, f)` names an installed skill's
 file as `factory/skills/<name>/...`, for the scripts that read all skills.
-`installed_path(root, ws, kind, name)` is where a product's files are now: its install location if `installs.yaml` records it, else
-its place in `factory/`; other scripts use it instead of reading `installs.yaml` themselves.
-`check` prints one line per finding and `Findings: N`, against the install lifecycle (`lifecycles/install-lifecycle.md`), the
-`installed` column of `tracking/confidence/{skills,agents}.csv`, and `installs.yaml`:
-- an `installs.yaml` entry whose path is missing, or that is also still in `factory/`; an installed directory or file in `.claude/`
-  that `installs.yaml` does not record;
-- a symlink left from the old process (to adopt with `install NAME`);
-- an `installed` value that disagrees with `installs.yaml`, or that is not Installed or Uninstalled;
-- a product the thresholds say to move: Uninstalled at High or above (a `praxis-flow-*` skill at Medium or above, an agent at Low
-  or above) and not Retired; Installed at None or Retired;
-- each product that is Installed and Unstable: a priority for improving its confidence.
+`load_installs(root)` is {"skills": {name: path}, "agents": {name: path}} from the `install` columns of the tables, paths relative to the
+project; `installed_path(root, ws, kind, name)` is where a product's files are now: its install location if its row has one, else its
+place in `factory/`; other scripts use them instead of reading the tables themselves.
+`check` prints one line per finding and `Findings: N`, against the factory lifecycle's install thresholds and the `source` and `install`
+columns of `tracking/confidence/{skills,agents}.csv` (`tracking/confidence.md`, "Source and Install"):
+- a `source` that is not the product's own path in `factory/`; an `install` that is neither empty nor the product's install location;
+- an `install` set for a product whose factory path is not a symlink to its install location, or whose installed files are missing, or
+  that is also still a real copy in `factory/`; a symlink at a factory path whose row has no `install`;
+- a directory or file in `.claude/skills/` or `.claude/agents/` whose row has no `install`;
+- a product the thresholds say to move: not installed at High or above (a `praxis-flow-*` skill at Medium or above, an agent at Low or
+  above) and not Retired; installed at None or Retired;
+- each product that is installed and Unstable: a priority for improving its confidence.
 Exit 1 on a finding or a refusal. It never commits.
 """
 import argparse
@@ -38,20 +40,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LEVELS = ["None", "Low", "Medium", "High", "Complete"]
 KINDS = {"skill": "skills", "agent": "agents"}
-HEADER = "# What is installed, and where (path relative to the workspace). Written by factory/scripts/install/install.py.\n"
 
 
 class Refuse(Exception):
     pass
 
 
-def rows(root):
-    return {r["skill"]: r for r in csv.DictReader((root / "tracking/confidence/skills.csv").read_text().splitlines())}
-
-
-def agent_rows(root):
-    path = root / "tracking/confidence/agents.csv"
-    return {r["agent"]: r for r in csv.DictReader(path.read_text().splitlines())} if path.is_file() else {}
+def rows(root, kind="skill"):
+    path = root / "tracking/confidence" / f"{KINDS[kind]}.csv"
+    return {r[kind]: r for r in csv.DictReader(path.read_text().splitlines())} if path.is_file() else {}
 
 
 def threshold(name, kind="skill"):
@@ -61,38 +58,13 @@ def threshold(name, kind="skill"):
 
 
 def should_be_installed(name, row, installed, kind="skill"):
-    """The install lifecycle: install at the threshold, uninstall at None or Retired, otherwise keep the current state."""
+    """The install thresholds: install at the threshold, uninstall at None or Retired, otherwise keep the current state."""
     cf, st = LEVELS.index(row["confidence"]), row["lifecycle"]
     if st == "Retired" or cf == 0:
         return False
     if cf >= LEVELS.index(threshold(name, kind)):
         return True
     return installed
-
-
-def load_installs(root):
-    """installs.yaml as {"skills": {name: path}, "agents": {name: path}}; a missing file is empty."""
-    out, sect, path = {"skills": {}, "agents": {}}, None, root / "factory/installs.yaml"
-    for n, line in enumerate(path.read_text().splitlines() if path.is_file() else [], 1):
-        text = line.split("#", 1)[0].rstrip()
-        if not text.strip():
-            continue
-        if not line.startswith(" ") and text.endswith(":") and text[:-1] in out:
-            sect = text[:-1]
-        elif line.startswith(" ") and sect and ": " in text:
-            key, val = text.strip().split(": ", 1); out[sect][key] = val.strip()
-        else:
-            raise Refuse(f"{path}:{n}: not a `skills:` or `agents:` section or a `name: path` entry: {line!r}")
-    return out
-
-
-def save_installs(root, data):
-    text = HEADER + "".join(f"{s}:\n" + "".join(f"  {k}: {v}\n" for k, v in sorted(data[s].items())) for s in ("skills", "agents"))
-    (root / "factory/installs.yaml").write_text(text)
-
-
-def is_agent(root, name):
-    return not (root / "factory/skills" / name).exists() and (root / "factory/agents" / name).is_dir()
 
 
 def where(root, ws, kind, name):
@@ -102,17 +74,32 @@ def where(root, ws, kind, name):
     return root / "factory/skills" / name, ws / ".claude/skills" / name
 
 
+def source_of(root, ws, kind, name):
+    """The `source` column's value: the product's own path in factory/, relative to the project."""
+    return str(where(root, ws, kind, name)[0].parent.relative_to(ws) if kind == "agent" else where(root, ws, kind, name)[0].relative_to(ws))
+
+
+def install_of(root, ws, kind, name):
+    """The `install` column's value when the product is installed."""
+    return str(where(root, ws, kind, name)[1].relative_to(ws))
+
+
+def load_installs(root):
+    """{"skills": {name: path}, "agents": {name: path}} from the `install` columns of the tables (paths relative to the project)."""
+    return {KINDS[k]: {n: r["install"] for n, r in rows(root, k).items() if r.get("install")} for k in KINDS}
+
+
 def installed_path(root, ws, kind, name):
     inst = load_installs(root)[KINDS[kind]].get(name)
     return ws / inst if inst else where(root, ws, kind, name)[0]
 
 
 def skill_files(root, ws=None):
-    """{name: SKILL.md} of every skill: those in factory/skills/ and the installed ones in WORKSPACE/.claude/skills/, once each."""
+    """{name: SKILL.md} of every skill: those in factory/skills/ and the installed ones in PROJECT/.claude/skills/, once each."""
     ws = ws or root.parent; out = {}
     for base in (root / "factory/skills", ws / ".claude/skills"):
         for f in sorted(base.glob("*/SKILL.md")):
-            out[f.parent.name] = f
+            out[f.parent.name] = f  # the installed file comes last, and is the one that counts
     return out
 
 
@@ -134,18 +121,37 @@ def remove(p):
     shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
 
 
+def link(src, dst):
+    """A relative symlink at SRC to DST."""
+    src.symlink_to(os.path.relpath(dst, src.parent))
+
+
+def relist(root, kind, name, installed):
+    """A skill's entry in factory/skills.md points at the files where they are: `skills/NAME/SKILL.md` while the skill is in factory/, and its install
+    path while it is installed, since a viewer does not follow the symlink that stands at the factory path."""
+    lst = root / "factory/skills.md"
+    if kind != "skill" or not lst.is_file():
+        return
+    here, there = f"](skills/{name}/SKILL.md)", f"]({os.path.relpath(root.parent / '.claude/skills' / name / 'SKILL.md', root / 'factory')})"
+    text = lst.read_text()
+    old, new = (here, there) if installed else (there, here)
+    if old in text:
+        lst.write_text(text.replace(old, new))
+
+
+def kind_of(root, name, installing):
+    if installing:
+        if (root / "factory/skills" / name).exists() or (root / "factory/skills" / name).is_symlink():
+            return "skill"
+        return "agent" if (root / "factory/agents" / name).is_dir() else "skill"
+    return "agent" if (root / "factory/agents" / name / f"{name}.md").is_symlink() and not (root / "factory/skills" / name).is_symlink() else "skill"
+
+
 def install(root, ws, name):
-    kind = "agent" if is_agent(root, name) else "skill"
+    kind = kind_of(root, name, True)
     src, dst = where(root, ws, kind, name)
-    data = load_installs(root); sect = data[KINDS[kind]]
-    ok = (dst / "SKILL.md").is_file() if kind == "skill" else dst.is_file()
-    if src.is_symlink():  # the old process: adopt it, the files are already at the install location
-        if Path(os.path.realpath(src)) != Path(os.path.realpath(dst)) or not ok:
-            raise Refuse(f"{src} is a symlink, but not to an installed {name} at {dst}")
-        src.unlink(); sect[name] = str(dst.relative_to(ws)); save_installs(root, data)
-        return [f"installed {kind} {name}: adopted the old symlink {src.relative_to(root)}; files stay at {dst}"]
-    if name in sect:
-        raise Refuse(f"{name} is already installed ({sect[name]})")
+    if src.is_symlink():
+        raise Refuse(f"{name} is already installed: {src.relative_to(ws)} is a symlink to {os.readlink(src)}")
     if not (src / "SKILL.md" if kind == "skill" else src).is_file():
         raise Refuse(f"no {kind} {name} in {src.parent}")
     if dst.is_symlink():
@@ -156,77 +162,70 @@ def install(root, ws, name):
         remove(dst)  # an earlier installed copy with the same content
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(src), str(dst))
-    sect[name] = str(dst.relative_to(ws)); save_installs(root, data)
-    return [f"installed {kind} {name}: moved to {dst}"]
+    link(src, dst)
+    relist(root, kind, name, True)
+    return [f"installed {kind} {name}: moved to {dst}, and {src.relative_to(ws)} is a symlink to it"]
 
 
 def uninstall(root, ws, name):
-    data = load_installs(root)
-    kind = "agent" if name in data["agents"] and name not in data["skills"] else "skill"
-    src, dst = where(root, ws, kind, name); sect = data[KINDS[kind]]
-    if name not in sect:
-        raise Refuse(f"{name} is not installed (it is not in factory/installs.yaml)")
-    if not (dst.is_file() if kind == "agent" else dst.is_dir()):
-        raise Refuse(f"{name}: its installed files {dst} are missing")
-    if src.is_symlink():
-        src.unlink()
-    elif src.exists():
-        raise Refuse(f"{name} is in both {src} and {dst}; compare them and remove the wrong one first")
+    kind = kind_of(root, name, False)
+    src, dst = where(root, ws, kind, name)
+    if not src.is_symlink():
+        raise Refuse(f"{name} is not installed ({src.relative_to(ws)} is not a symlink)")
+    if Path(os.path.realpath(src)) != Path(os.path.realpath(dst)) or not (dst.is_file() if kind == "agent" else dst.is_dir()):
+        raise Refuse(f"{src.relative_to(ws)} is a symlink, but not to an installed {name} at {dst}")
+    src.unlink()
     src.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(dst), str(src))
-    del sect[name]; save_installs(root, data)
-    return [f"uninstalled {kind} {name}: moved back to {src.relative_to(root)}"]
+    relist(root, kind, name, False)
+    return [f"uninstalled {kind} {name}: moved back to {src.relative_to(ws)}"]
 
 
-def check_kind(root, ws, kind, data, r):
+def check_kind(root, ws, kind, r):
     """The findings for the skills or the agents."""
-    out, sect, base, inst = [], data[KINDS[kind]], (root / "factory" / KINDS[kind]), ws / ".claude" / KINDS[kind]
-    csvname, legacy = f"{KINDS[kind]}.csv", set()
-    for name, path in sorted(sect.items()):
-        if not (ws / path).exists():
-            out.append(f"installs.yaml: {name} is at {path}, which does not exist")
-        if where(root, ws, kind, name)[0].exists() and not where(root, ws, kind, name)[0].is_symlink():
-            out.append(f"installs.yaml: {name} is also in {where(root, ws, kind, name)[0].relative_to(root)}: remove the wrong copy")
-    # an installed product has left factory/, so the products are the tracking rows and what is still in factory/
-    names = set(r) | {p.name for p in (base.iterdir() if base.is_dir() else []) if p.is_dir() or p.is_symlink()}
-    for name in sorted(names):
-        src = where(root, ws, kind, name)[0]
-        if src.is_symlink():
-            legacy.add(name)
-            out.append(f"{src.relative_to(root)}: a symlink from the old process: run install.py install {name} to adopt it")
-        row = r.get(name)
-        if not row:
-            continue
-        is_inst = name in sect or name in legacy
-        val = row.get("installed", "")
-        if val not in ("Installed", "Uninstalled"):
-            out.append(f"{csvname}: {name}: installed is {val!r}, not Installed or Uninstalled"); continue
-        if (val == "Installed") != is_inst:
-            out.append(f"{csvname}: {name} is {val}, but installs.yaml {'lists' if name in sect else 'does not list'} it")
-        want = should_be_installed(name, row, val == "Installed", kind)
-        if want and val == "Uninstalled":
+    out, csvname = [], f"{KINDS[kind]}.csv"
+    inst_dir = ws / ".claude" / KINDS[kind]
+    for name, row in sorted(r.items()):
+        src, dst = where(root, ws, kind, name)
+        want_src, want_inst = source_of(root, ws, kind, name), install_of(root, ws, kind, name)
+        if row.get("source") != want_src:
+            out.append(f"{csvname}: {name}: source is {row.get('source')!r}, not {want_src!r}")
+        inst = row.get("install", "")
+        if inst not in ("", want_inst):
+            out.append(f"{csvname}: {name}: install is {inst!r}, not empty or {want_inst!r}"); continue
+        if inst:
+            if not src.is_symlink():
+                out.append(f"{csvname}: {name} has install {inst}, but {src.relative_to(ws)} is "
+                           + ("also a real copy: remove the wrong one" if src.exists() else "missing: it should be a symlink to it"))
+            elif Path(os.path.realpath(src)) != Path(os.path.realpath(dst)):
+                out.append(f"{src.relative_to(ws)} is a symlink, but not to {inst}")
+            if not (dst.is_file() if kind == "agent" else (dst / "SKILL.md").is_file()):
+                out.append(f"{csvname}: {name} has install {inst}, which does not exist")
+        elif src.is_symlink():
+            out.append(f"{src.relative_to(ws)} is a symlink, but {csvname} has no install for {name}")
+        want = should_be_installed(name, row, bool(inst), kind)
+        if want and not inst:
             out.append(f"{csvname}: {name} is at {row['confidence']}, at or above its install threshold ({threshold(name, kind)}): install it")
-        if not want and val == "Installed":
+        if not want and inst:
             out.append(f"{csvname}: {name} is {row['lifecycle']} at {row['confidence']}: uninstall it")
-        if val == "Installed" and row["lifecycle"] == "Unstable":
+        if inst and row["lifecycle"] == "Unstable":
             out.append(f"{csvname}: {name} is Installed and Unstable: a priority for improving its confidence")
-    for f in sorted(inst.iterdir()) if inst.is_dir() else []:
+    for f in sorted(inst_dir.iterdir()) if inst_dir.is_dir() else []:
         name = f.stem if kind == "agent" else f.name
-        if (kind == "agent") == f.is_file() and name not in sect and name not in legacy:
-            out.append(f".claude/{KINDS[kind]}/{f.name}: installed, but factory/installs.yaml does not list it")
+        if (kind == "agent") == f.is_file() and not r.get(name, {}).get("install"):
+            out.append(f".claude/{KINDS[kind]}/{f.name}: installed, but its row in tracking/confidence/{csvname} has no install")
     return out
 
 
 def check(root, ws):
-    data = load_installs(root)
-    return check_kind(root, ws, "skill", data, rows(root)) + check_kind(root, ws, "agent", data, agent_rows(root))
+    return check_kind(root, ws, "skill", rows(root, "skill")) + check_kind(root, ws, "agent", rows(root, "agent"))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(HERE.parents[2])); ap.add_argument("--workspace")
+    ap.add_argument("--root", default=str(HERE.parents[2])); ap.add_argument("--project")
     ap.add_argument("cmd", nargs="?", default="check", choices=["check", "install", "uninstall"]); ap.add_argument("name", nargs="?")
-    a = ap.parse_args(); root = Path(a.root).resolve(); ws = Path(a.workspace).resolve() if a.workspace else root.parent
+    a = ap.parse_args(); root = Path(a.root).resolve(); ws = Path(a.project).resolve() if a.project else root.parent
     try:
         if a.cmd == "check":
             out = check(root, ws)

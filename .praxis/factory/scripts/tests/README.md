@@ -1,7 +1,7 @@
 # Script: tests
 
-Script created: 2026-11-24T20:00:48-08:00
-Script modified: 2026-11-24T20:00:48-08:00
+Script created: 2026-12-01T00:29:27-08:00
+Script modified: 2026-12-01T00:29:27-08:00
 
 Status: Unstable
 
@@ -14,7 +14,8 @@ Complexity: Mechanical
 Run the tests of every factory script in one call, in parallel, and count the failures.
 
 ## Origin
-Taken from the workspace's script of the same name, without its run evidence; no recorded use on this branch.
+
+Part of the template's script set.
 
 ## Interface
 

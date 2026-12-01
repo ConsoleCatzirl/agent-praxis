@@ -2,8 +2,8 @@
 
 A library for the scripts that read earlier commits (load it with importlib: `python3 -I` cannot import by name):
     h = History(root)            # ROOT is the `.praxis` directory
-`.praxis` is its own repository in a project (and in the template branches), and a directory of the workspace repository in the
-meta workspace, where the Meta refactor (commit 367196a) moved every file from the repository root to `.praxis/`. So a commit
+`.praxis` is its own repository in a project, or a directory of the project's repository, where files may have moved from the
+repository root to `.praxis/`. So a commit
 has a path either at the root of the repository or under `.praxis/`, and `git show <commit>:<path>` takes a path from the root
 of the repository, not from the current directory, so a path that is right in one commit is wrong in another.
 - `h.at(commit)`: the prefix of `.praxis` paths in that commit's tree: `.praxis/` when the commit has its files there (`flow.md`, `factory/`, `domains/`, `state/` or `lifecycles/`), else none
@@ -18,7 +18,7 @@ import subprocess
 from pathlib import Path
 
 
-#: What a commit has under `.praxis/` when the files of `.praxis` are there (some other file of a workspace, such as its templates,
+#: What a commit has under `.praxis/` when the files of `.praxis` are there (some other file of a project, such as its templates,
 #: does not make a commit use the layout).
 MARKERS = ("flow.md", "factory", "domains", "state", "lifecycles")
 

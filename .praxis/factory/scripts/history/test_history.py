@@ -31,7 +31,7 @@ class T(unittest.TestCase):
         self.assertEqual(sorted(h.ls("HEAD", "state/", "domains/")), ["domains/a.md", "state/plans.md"])
         self.assertEqual(h.pathspecs("state"), ["state"]); self.assertEqual(h.show("HEAD", "no/such.md"), "")
 
-    def test_praxis_is_a_directory_of_the_workspace(self):
+    def test_praxis_is_a_directory_of_the_project(self):
         repo = self.d; git(repo, "init", "-q"); (repo / ".praxis").mkdir()
         put(repo, ".praxis/state/plans.md", "one\n"); put(repo, "CLAUDE.md", "c\n"); git(repo, "add", "-A"); git(repo, "commit", "-qm", "c1")
         put(repo, ".praxis/state/plans.md", "two\n"); git(repo, "commit", "-qam", "c2")

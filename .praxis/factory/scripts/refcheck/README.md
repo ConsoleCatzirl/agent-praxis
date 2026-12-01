@@ -1,7 +1,7 @@
 # Script: refcheck
 
-Script created: 2026-11-24T20:00:48-08:00
-Script modified: 2026-11-24T20:00:48-08:00
+Script created: 2026-12-01T00:29:27-08:00
+Script modified: 2026-12-01T00:29:27-08:00
 
 Status: Unstable
 
@@ -11,14 +11,15 @@ Complexity: Mechanical
 
 ## Purpose
 
-Check that backticked paths and `praxis-*` skill names in `.praxis/` and the agent layer of the workspace and of each project repository (the `CLAUDE.md` of the workspace and of each project repository, `.claude/`, the auto-memory) name things that exist, that the skills installed in `.claude/skills/<name>/` are sound, and that every skill an installed skill names is itself installed.
+Check that backticked paths and `praxis-*` skill names in `.praxis/` and the agent layer of the project and of each project repository (the `CLAUDE.md` of the project and of each project repository, `.claude/`, the auto-memory) name things that exist, that the skills installed in `.claude/skills/` are sound, and that every skill an installed skill names is itself installed.
 
 ## Origin
-Taken from the workspace's script of the same name, without its run evidence; no recorded use on this branch.
+
+Part of the template's script set.
 
 ## Interface
 
-`python3 -I .praxis/factory/scripts/refcheck/refcheck.py [--root ROOT] [--memory DIR | --no-memory] [--records]`. Skips `state/`; leaves module-relative paths in the `CLAUDE.md` files outside `.praxis/` alone; counts matches in `## Origin` and `## Evidence Notes` apart as records (listed with `--records`). Prints `file:line: message` lines, the record count, and `Findings: N`; exit 1 if any. Read only. An installed skill (moved to `.claude/skills/<name>/`, listed in `factory/installs.yaml`) counts as a skill that exists, and the files of installed skills and agents (`.claude/skills/<name>/`, `.claude/agents/`) are read like the rest of `.praxis/`; a skill still a symlink from the old process is left to `install.py check`, and a skill in `.claude/skills/<name>/` that `installs.yaml` does not list is a finding.
+`python3 -I .praxis/factory/scripts/refcheck/refcheck.py [--root ROOT] [--memory DIR | --no-memory] [--records]`. Skips `state/`; leaves module-relative paths in the `CLAUDE.md` files outside `.praxis/` alone; counts matches in `## Origin` and `## Evidence Notes` apart as records (listed with `--records`). Prints `file:line: message` lines, the record count, and `Findings: N`; exit 1 if any. Read only. An installed skill (moved to `.claude/skills/<name>/`, with its install path in its table row) counts as a skill that exists, and the files of installed skills and agents (`.claude/skills/`, `.claude/agents/`) are read like the rest of `.praxis/`; a skill still a symlink from the old process is left to `install.py check`, and a skill in `.claude/skills/` whose table row has no install path is a finding.
 
 Limits: a backticked token with a `/` that is not a path (an MCP method such as `tools/call`) is reported; paths created on demand (`.claude/agents/`, `.claude/settings.json`) are reported while they do not exist.
 

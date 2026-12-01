@@ -1,4 +1,4 @@
-"""Tests for tmplcheck.py's extension: domain lists and READMEs, placeholders in headings, heading order. Run: python3 -I test_tmplcheck.py"""
+"""Tests for tmplcheck.py's 2026-11-21 extension: domain lists and READMEs, placeholders in headings, heading order. Run: python3 -I test_tmplcheck.py"""
 import subprocess
 import sys
 import tempfile

@@ -4,7 +4,7 @@ Usage (run as `python3 -I`): statuscheck.py [--root ROOT]
 - each lifecycle's `## Stages` list equals the stages in its Stage Flow (New and Cleared are implicit);
 - each stage of a state lifecycle (task, plan, prediction, outcome, analysis) appears in some Stage Flow line;
 - a phrase "<Status> <Item>" or "<Status> <Items>" in a skill (for example `Approved Plan`, `Created Plans`) names a stage
-  of that item's lifecycle when the word is a stage of some lifecycle (plurals `Created Plans` went
+  of that item's lifecycle when the word is a stage of some lifecycle (plurals since 2026-11-21: `Created Plans` went
   unreported; a field such as `Anticipated Outcomes` is not a stage word and is skipped).
 Prints `Findings: N`; exit 0 when none.
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 def install_module():
-    """install/install.py, which knows where every skill is (factory/skills/, or the workspace's .claude/skills/ once installed)."""
+    """install/install.py, which knows where every skill is (factory/skills/, or the project's .claude/skills/ once installed)."""
     spec = importlib.util.spec_from_file_location("install", Path(__file__).resolve().parent.parent / "install/install.py")
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
