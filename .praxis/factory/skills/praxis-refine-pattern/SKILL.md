@@ -38,7 +38,7 @@ The pattern's name and the reason for the change, with any evidence.
    - **New evidence**: add it under Evidence Notes with where it came from (a Plan, Outcome, Analysis or user statement). Evidence from one Flow run counts once, however many times it was used in that run.
    - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and write the evidence for it in the file.
    - **Stage change**: use `praxis-promote-evidenced` and return here for the file and table updates.
-   - **Abandonment**: a Debunked pattern stays in git history; follow the lifecycle's Cleared stage with the user's consent.
+   - **Abandonment**: a Debunked pattern stays in git history; follow the lifecycle's Cleared stage.
 3. Check that no Plan in `.praxis/state/plans/` depends on the current procedure; if one does, revise that Plan instead of editing the Pattern under it.
 4. Edit the file. The Procedure stays general prose, with no paths or product names. If the change adds or removes an implementing skill, change the skill's frontmatter `implements:` to match (`praxis-refine-skill`, or `praxis-create-skill` for a new skill); the Pattern keeps at least one (Rule: Every Pattern MUST Be Implemented by at Least One Skill). Update the `modified` timestamp with `date -Iseconds`, leave `created` alone, and keep every template heading.
 5. If the change was a major revision of an item at Medium or higher, lower its confidence to what the lifecycle allows for a revised item (Low or Medium) unless the user directs otherwise.

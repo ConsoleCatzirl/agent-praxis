@@ -36,7 +36,7 @@ Something to reflect on: state in `.praxis/state/`, a recent conversation, or co
 1. Fix the window and the focus, and state them.
 2. Read the state items in the window. For each Plan, compare Prediction and Outcome: what was predicted, what happened, and whether the difference was anticipated.
 3. Check the agent's behavior against the domains it cited and the ones it did not. Read `.praxis/domains/*.md` and the items most relevant to the focus, and note every item that was violated, set aside without a recorded reason, or stretched.
-4. Check the agent's behavior against the Flow: were the stages followed in order, were the templates filled in, was each domain change judged case by case and named in the review, and was consent obtained where a factory promotion needed it?
+4. Check the agent's behavior against the Flow: were the stages followed in order, were the templates filled in, was each domain change judged case by case and named in the review, and was the evidence of each factory move recorded?
 5. Look at the rationale, not just the result: where did the agent state a belief or expectation that the evidence did not support, act on an unverified premise, or do more or less than the Task asked?
 6. Check the confidence of the factory products used (`.praxis/tracking/confidence/*.csv`): were any trusted beyond their confidence, or did any behave in a way that argues for a change?
 7. For each finding, write: what happened, the evidence (state file, commit, or conversation turn), the domain item or Flow rule it bears on, and its strength (Weak, Moderate, or Strong). A single observation is Weak.
@@ -55,7 +55,7 @@ A short self-assessment: the window, the findings with evidence and strength, an
 - The window and focus are stated.
 - Each finding cites evidence, and a window with no findings says "none found".
 - Departures from the domains or the Flow are named, not softened, including those the agent had not recorded itself.
-- No factory product was promoted without the user's consent, and every domain change was named in the review.
+- Every factory product move had its evidence recorded, and every domain change was named in the review.
 
 ## Domain Alignment
 

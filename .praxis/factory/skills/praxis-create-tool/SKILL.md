@@ -19,10 +19,10 @@ Add a tool that is right-sized to its purpose, recorded in the factory list and 
 When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new tool is the right size of solution. Check [.praxis/factory/tools.md](../../tools.md) first; if a tool exists that nearly fits, use `praxis-refine-tool` instead. A tool here is an MCP tool: one the agent calls through a Model Context Protocol server. A command-line program or a library is a script: use `praxis-create-script`.
 
 ## How it Works
-The skill states the tool's purpose and complexity, builds it, tests it, documents it in its README, lists it in [.praxis/factory/tools.md](../../tools.md), and adds its row to [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; it does not promote it, or register it with the harness.
+The skill states the tool's purpose and complexity, builds it, tests it, documents it in its README, lists it in [.praxis/factory/tools.md](../../tools.md), and adds its row to [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; promoting it, and registering it with the harness, need none either and wait for the evidence the factory lifecycle gives.
 
 ## Requirements
-- A Task or Plan that needs the tool, and the user's consent where the Plan requires it.
+- A Task or Plan that needs the tool.
 - Complexity: Mechanical or Structural (an MCP tool wraps scripts behind a stable, schema-defined interface).
 - [.praxis/factory/README.md](../../README.md), [.praxis/factory/tools/README.md](../../tools/README.md), and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) have been read.
 
@@ -44,13 +44,13 @@ The purpose of the tool, a short name (lowercase, hyphenated, prefixed `praxis-`
 12. Commit the tool, its README, the list, and the table row as one logical change with `git`.
 
 ## Output
-A new tool under `.praxis/factory/tools/${tool}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The tool stays under [.praxis/factory/tools/](../../tools/). Registering the server with the harness (an MCP server entry in `.mcp.json` or settings, and a permission entry) needs the user's approval; use the `update-config` skill.
+A new tool under `.praxis/factory/tools/${tool}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The tool stays under [.praxis/factory/tools/](../../tools/). Registering the server with the harness (an MCP server entry in `.mcp.json` or settings, and a permission entry) is a separate step, taken when the tool's evidence meets the factory lifecycle (no approval); use the `update-config` skill.
 
 ## Success Criteria
 - The tool does what its README says, shown by the recorded test or trial.
 - The list entry, README, and tracking row all exist and agree on the name.
 - The complexity level is stated and is the smallest that works.
-- Nothing is promoted, or registered with the harness, without the user's approval.
+- A promotion or a registration is made when the evidence meets the factory lifecycle, and the evidence is recorded.
 
 ## Domain Alignment
 

@@ -81,7 +81,7 @@ Identifying:
 The purpose no longer fits in one sentence, or most of the hook is being rewritten.
 
 Solution:
-Create a new hook with `praxis-create-hook`, and retire the old one through the factory lifecycle with the user's consent.
+Create a new hook with `praxis-create-hook`, and retire the old one through the factory lifecycle.
 
 ## Notes
 

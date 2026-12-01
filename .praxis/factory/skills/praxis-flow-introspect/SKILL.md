@@ -67,7 +67,7 @@ Findings, the scores of the earlier forecasts and the review of the Signals, and
 ## Success Criteria
 - The number of independent runs in scope is stated.
 - Every finding cites evidence (files and commits), and a kind with no findings is stated as "none".
-- No factory product was promoted without the user's consent, and every domain change was named for `praxis-flow-learn`.
+- Every factory product move had its evidence recorded, and every domain change was named for `praxis-flow-learn`.
 - Evidence from one run is not presented as a pattern.
 - Every forecast that is not Cleared is scored, or there was none; this introspection wrote three to five forecasts that parse, each with at least one Signal, and its item is Recorded.
 - The number of blind spots is stated, with the number of the owner's prompts compared.

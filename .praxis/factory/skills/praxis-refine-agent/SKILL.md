@@ -81,7 +81,7 @@ Identifying:
 The purpose no longer fits in one sentence, or most of the agent is being rewritten.
 
 Solution:
-Create a new agent with `praxis-create-agent`, and retire the old one through the factory lifecycle with the user's consent.
+Create a new agent with `praxis-create-agent`, and retire the old one through the factory lifecycle.
 
 ## Notes
 

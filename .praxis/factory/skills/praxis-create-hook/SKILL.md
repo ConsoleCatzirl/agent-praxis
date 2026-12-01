@@ -19,10 +19,10 @@ Add a hook that is right-sized to its purpose, recorded in the factory list and 
 When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new hook is the right size of solution. Check [.praxis/factory/hooks.md](../../hooks.md) first; if a hook exists that nearly fits, use `praxis-refine-hook` instead. A hook here is an agent hook: a Claude Code hook the harness runs on an event. A git hook, or a check run by path, is a script: use `praxis-create-script`.
 
 ## How it Works
-The skill states the hook's purpose and complexity, builds it, tests it, documents it in its README, lists it in [.praxis/factory/hooks.md](../../hooks.md), and adds its row to [.praxis/tracking/confidence/hooks.csv](../../../tracking/confidence/hooks.csv) at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; it does not promote it, or register it with the harness.
+The skill states the hook's purpose and complexity, builds it, tests it, documents it in its README, lists it in [.praxis/factory/hooks.md](../../hooks.md), and adds its row to [.praxis/tracking/confidence/hooks.csv](../../../tracking/confidence/hooks.csv) at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; promoting it, and registering it with the harness, need none either and wait for the evidence the factory lifecycle gives.
 
 ## Requirements
-- A Task or Plan that needs the hook, and the user's consent where the Plan requires it.
+- A Task or Plan that needs the hook.
 - Complexity: Regex or Mechanical (a hook is a script; keep it deterministic and fast).
 - [.praxis/factory/README.md](../../README.md), [.praxis/factory/hooks/README.md](../../hooks/README.md), and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) have been read.
 
@@ -44,13 +44,13 @@ The purpose of the hook, a short name (lowercase, hyphenated, prefixed `praxis-`
 12. Commit the hook, its README, the list, and the table row as one logical change with `git`.
 
 ## Output
-A new hook under `.praxis/factory/hooks/${hook}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The hook is not registered while it is Unstable. Registering it in the project's Claude settings file or `.claude/settings.local.json` is a separate step that needs the user's approval; use the `update-config` skill for it.
+A new hook under `.praxis/factory/hooks/${hook}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The hook is not registered while it is Unstable. Registering it in the project's Claude settings file or `.claude/settings.local.json` is a separate step, taken when the hook's evidence meets the factory lifecycle (no approval); use the `update-config` skill for it.
 
 ## Success Criteria
 - The hook does what its README says, shown by the recorded test or trial.
 - The list entry, README, and tracking row all exist and agree on the name.
 - The complexity level is stated and is the smallest that works.
-- Nothing is promoted, or registered with the harness, without the user's approval.
+- A promotion or a registration is made when the evidence meets the factory lifecycle, and the evidence is recorded.
 
 ## Domain Alignment
 
