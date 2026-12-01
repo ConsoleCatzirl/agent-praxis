@@ -2,14 +2,21 @@
 
 Usage (run as `python3 -I`): clear.py [--root ROOT] [--dry-run]
 Removes every item file in state/{tasks,plans,predictions,outcomes,analyses}/ (keeping README.md) and resets the
-list files state/{tasks,...}.md to their header and the placeholder entry. It never commits. Exit 0 on success.
+list files state/{tasks,...}.md to their header and the placeholder entry, which is an example of an entry in backticks
+(`* `[Task](./tasks/task-name.md)``), not a link, since the file it names does not exist; a list that still holds the old linked
+placeholder is changed to it (a list may use `*` or `-` bullets, and keeps its own), and a list with none gets it. It never commits. Exit 0 on success.
 """
 import argparse
 import re
 from pathlib import Path
 
 KINDS = {"tasks": "Task", "plans": "Plan", "predictions": "Prediction", "outcomes": "Outcome", "analyses": "Analysis"}
-ENTRY = re.compile(r"^\* \[[^\]]*\]\(\./(\w+)/([^)]+)\)\s*$")
+ENTRY = re.compile(r"^([*-]) \[[^\]]*\]\(\./(\w+)/([^)]+)\)\s*$")  # a real entry, a link (or the old linked placeholder), with a * or - bullet
+PLACEHOLDER = re.compile(r"^([*-]) `\[[^\]]*\]\(\./(\w+)/(\w+)-name\.md\)`\s*$")  # the placeholder: an example in backticks, no link
+
+
+def placeholder_entry(kind, bullet="*"):
+    return f"{bullet} `[{KINDS[kind]}](./{kind}/{KINDS[kind].lower()}-name.md)`"
 
 
 def clear(root, dry_run=False):
@@ -28,15 +35,20 @@ def clear(root, dry_run=False):
             keep, placeholder = [], None
             for ln in lines:
                 m = ENTRY.match(ln)
-                if m and m.group(2).endswith("-name.md"):
-                    placeholder = ln  # the template placeholder entry stays
-                    keep.append(ln)
+                if PLACEHOLDER.match(ln):
+                    if placeholder is None:
+                        placeholder = ln  # the placeholder entry stays, once
+                        keep.append(ln)
+                elif m and m.group(3).endswith("-name.md"):
+                    if placeholder is None:
+                        placeholder = placeholder_entry(kind, m.group(1))  # the old linked placeholder becomes the example, with its bullet
+                        keep.append(placeholder)
                 elif m:
                     continue  # a real entry goes
                 else:
                     keep.append(ln)
             if placeholder is None:
-                keep.append(f"* [{KINDS[kind]}](./{kind}/{KINDS[kind].lower()}-name.md)")
+                keep.append(placeholder_entry(kind))
             text = "\n".join(keep).rstrip("\n") + "\n"
             if not dry_run and text != lst.read_text():
                 lst.write_text(text)

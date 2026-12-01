@@ -63,7 +63,7 @@ class T(unittest.TestCase):
         self.assertEqual(self.items(), []); self.assertEqual(self.git("status", "--porcelain"), "")
         msg = self.git("log", "-1", "--format=%B")
         self.assertTrue(msg.startswith("Clear state\n\nPlans:\n- P (Completed, Accurate)\n\nTasks:\n- T (Completed)"), msg)
-        self.assertIn("* [Plan](./plans/plan-name.md)", (self.root / "state/plans.md").read_text())
+        self.assertIn("* `[Plan](./plans/plan-name.md)`", (self.root / "state/plans.md").read_text())
         self.assertTrue((self.root / "state/plans/README.md").exists())
 
     def test_a_change_outside_praxis_in_the_project_repository_is_not_this_runs(self):
