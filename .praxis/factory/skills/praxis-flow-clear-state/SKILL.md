@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-clear-state
 description: Clear previous praxis state
-confidence: High
+confidence: Low
 complexity: Structural
 implements:
   - Clear Praxis State

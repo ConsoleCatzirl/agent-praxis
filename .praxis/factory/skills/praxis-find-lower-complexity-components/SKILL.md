@@ -56,10 +56,7 @@ An updated [.praxis/factory/skills/praxis-find-lower-complexity-components/refer
 ## Domain Alignment
 
 Aligned
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
-- Opinion: Automating a Task Beats Performing It
-- Expectation: Complexity Levels Will Spread as Lower-Complexity Steps Move to Scripts and Skills
-- Opinion: History Belongs in Git, Summaries in Live Files
+- none known
 
 Unaligned
 - none known

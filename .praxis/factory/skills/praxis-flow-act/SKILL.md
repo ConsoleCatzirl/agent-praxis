@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-act
 description: Perform an approved Plan and record the Outcome
-confidence: High
+confidence: Low
 complexity: Qualitative
 ---
 

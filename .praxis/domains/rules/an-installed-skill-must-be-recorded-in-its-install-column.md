@@ -15,7 +15,7 @@ A skill's files MUST be in exactly one of `.praxis/factory/skills/<name>/` and `
 
 The agent finds installed skills only in `.claude/skills/<name>/`, and the factory finds every skill by its own path in [.praxis/factory/skills/](../../factory/skills/); a copy in both places, an install the table does not show, or an installed skill whose factory path does not lead to its files makes the two disagree about what the agent can use and which confidence applies.
 
-`praxis-install-skill` carries out the move and the record together.
+`promote.py` and `install.py` carry out the move and the record together.
 
 ## Violation
 

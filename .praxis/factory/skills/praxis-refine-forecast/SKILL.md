@@ -47,8 +47,7 @@ Scores written into the forecasts, forecasts moved to Tracked, and the scores an
 ## Domain Alignment
 
 Aligned
-- Value: Reliable Self-Knowledge
-- Belief: Self-Knowledge Is Reliable Only When Checked Against Outcomes
+- none known
 
 Unaligned
 - none known

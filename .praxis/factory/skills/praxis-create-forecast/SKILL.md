@@ -47,9 +47,7 @@ Identified items in [.praxis/tracking/forecasts/](../../../tracking/forecasts/) 
 ## Domain Alignment
 
 Aligned
-- Practice: State Falsifiable Anticipated Outcomes
-- Intention: Predicting Outcomes Accurately
-- Belief: Self-Knowledge Is Reliable Only When Checked Against Outcomes
+- none known
 
 Unaligned
 - none known

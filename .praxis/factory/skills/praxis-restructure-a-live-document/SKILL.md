@@ -50,8 +50,7 @@ The rewritten document, committed with the removed items verbatim in its message
 ## Domain Alignment
 
 Aligned
-- Opinion: History Belongs in Git, Summaries in Live Files
-- Practice: Verify Generated Output Before Committing
+- none known
 
 Unaligned
 - none known

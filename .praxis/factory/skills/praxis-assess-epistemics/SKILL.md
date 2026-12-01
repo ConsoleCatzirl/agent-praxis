@@ -55,10 +55,7 @@ Epistemic findings in the Plan's Outcome; each contradiction between Asserted it
 ## Domain Alignment
 
 Aligned
-- Principle: Synthesis of Contradictions
-- Belief: Contradictions Are Informative
-- Value: Reliable Self-Knowledge
-- Practice: Ground Each Premise in a Read or a Trial, Not Memory
+- none known
 
 Unaligned
 - none known

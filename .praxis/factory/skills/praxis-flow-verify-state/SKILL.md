@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-verify-state
 description: Verify current praxis state
-confidence: High
+confidence: Low
 complexity: Structural
 implements:
   - Verify Praxis State

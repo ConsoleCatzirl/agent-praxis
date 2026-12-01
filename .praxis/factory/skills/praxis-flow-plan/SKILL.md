@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-plan
 description: Create a Plan for a list of Tasks
-confidence: High
+confidence: Low
 complexity: Qualitative
 implements:
   - Propose a Design in Conversation, Then Run It as a Flow Task

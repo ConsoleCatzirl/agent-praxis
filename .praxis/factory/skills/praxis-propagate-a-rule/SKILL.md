@@ -49,8 +49,7 @@ The rule defined once and stated consistently in every live document; one `.prax
 ## Domain Alignment
 
 Aligned
-- Practice: Cross-Check Paired Documents After Substantial or Accumulated Changes
-- Practice: Walk a Case Through a Changed Rule Before Calling It Done
+- none known
 
 Unaligned
 - none known

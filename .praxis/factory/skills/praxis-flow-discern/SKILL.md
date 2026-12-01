@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-discern
 description: Determine whether or not to act on a Plan: read its Prediction against the domains and give a verdict of Approve, Revise, or Reject, with reasons. Use after a Prediction is Created and before its Plan is performed.
-confidence: High
+confidence: Low
 complexity: Qualitative
 ---
 

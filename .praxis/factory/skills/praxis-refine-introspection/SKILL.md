@@ -44,9 +44,7 @@ A corrected item, or an item cleared with its list line.
 ## Domain Alignment
 
 Aligned
-- Belief: Self-Knowledge Is Reliable Only When Checked Against Outcomes
 - Value: Accountability
-- Principle: Honest Reflection
 
 Unaligned
 - none known

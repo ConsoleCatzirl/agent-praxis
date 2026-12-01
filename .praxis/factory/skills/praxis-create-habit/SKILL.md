@@ -53,7 +53,6 @@ A new habit under [.praxis/factory/habits/](../../habits/), its list entry and t
 
 Aligned
 - Rule: Every Habit Step MUST Name a Factory Product Other Than a Skill or Agent
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 
 Unaligned
 - none known

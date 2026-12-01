@@ -43,7 +43,6 @@ A Recorded item in [.praxis/tracking/introspections/](../../../tracking/introspe
 ## Domain Alignment
 
 Aligned
-- Belief: Self-Knowledge Is Reliable Only When Checked Against Outcomes
 - Value: Accountability
 
 Unaligned

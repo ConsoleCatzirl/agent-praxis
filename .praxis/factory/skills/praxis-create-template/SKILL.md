@@ -51,7 +51,6 @@ A template in [.praxis/templates/](../../../templates/), named where its items a
 
 Aligned
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Use Plain Language and Defined Terms
 - Value: Reliability
 
 Unaligned

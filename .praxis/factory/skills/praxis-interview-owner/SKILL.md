@@ -52,7 +52,6 @@ The document with each answer recorded and its open-question list in step with t
 ## Domain Alignment
 
 Aligned
-- Practice: Ask Clarifying Questions Frequently
 - Value: Accessibility
 
 Unaligned

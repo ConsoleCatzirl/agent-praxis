@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-predict
 description: Predict anticipated outcomes for the current Plan
-confidence: High
+confidence: Low
 complexity: Qualitative
 ---
 

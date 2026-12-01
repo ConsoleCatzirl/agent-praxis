@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-decompose
 description: Decompose user prompt into tasks
-confidence: High
+confidence: Low
 complexity: Qualitative
 implements:
   - Propose a Design in Conversation, Then Run It as a Flow Task

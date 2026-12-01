@@ -54,9 +54,7 @@ A new or revised Signal file in [.praxis/tracking/signals/](../../../tracking/si
 ## Domain Alignment
 
 Aligned
-- Value: Reliable Self-Knowledge
-- Rule: Each Outcome MUST Be Compared With Its Prediction
-- Intention: Improving With Each Run
+- none known
 
 Unaligned
 - none known

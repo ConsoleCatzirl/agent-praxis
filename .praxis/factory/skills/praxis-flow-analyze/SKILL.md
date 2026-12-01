@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-analyze
 description: Analyze the outcome of performing a plan
-confidence: High
+confidence: Low
 complexity: Qualitative
 ---
 

@@ -51,10 +51,7 @@ One document at the path the Task names, with every checkable statement verified
 ## Domain Alignment
 
 Aligned
-- Practice: Ground Each Premise in a Read or a Trial, Not Memory
-- Practice: Verify Generated Output Before Committing
-- Practice: Use Plain Language and Defined Terms
-- Principle: Evidence-Gated Change
+- none known
 
 Unaligned
 - none known
