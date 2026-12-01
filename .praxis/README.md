@@ -16,23 +16,36 @@ There are multiple Phases, each with its own skill flow:
 4. `End`
 
 The lifecycle of a Praxis Flow iteration follows [.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md).
-Use `praxis-flow-entry` for entry or re-entry.
+Use `praxis-flow-entry` for entry or re-entry: it reads the state of the run and says which skill comes next. Each skill of the Flow is named `praxis-flow-<step>`.
 
 ### Plan
 
 Determine the Tasks, Plans to address them, and Predictions of Plan Outcomes.
 
+- `praxis-flow-decompose` turns the user prompt into Tasks.
+- `praxis-flow-plan` groups the Tasks into Plans. Each Plan is an ordered list of steps, each naming a Pattern and the skill that carries it out. When every Task of a prompt is trivial, the Plan, Prediction, and Outcome are Bypassed (near-empty) instead of the stages being skipped.
+- `praxis-flow-predict` writes what each Plan is expected to do, in outcomes that can be observed.
+- `praxis-flow-discern` reads each Prediction against the domain items and approves the Plan, sends it back to `praxis-flow-plan` for revision, or rejects it. A Plan is not acted on until its Prediction is Approved.
+
 ### Act
 
 Perform the procedures of Approved Plans.
+
+`praxis-flow-act` performs each Approved Plan after the Plans it depends on, and writes its Outcome. If a step fails, it stops, records what was done and what remains, and the remainder becomes new Tasks.
 
 ### Reflect
 
 Analyze the Predictions and Outcomes for each Plan, suggest changes to Domain Items and Factory Products, and record what was learned.
 
+- `praxis-flow-analyze` compares each Outcome with its Prediction, and gives its Result (the types are in [.praxis/state/analyses/README.md](state/analyses/README.md)).
+- `praxis-flow-learn` reviews the Analyses, and changes or proposes changes to domain items, factory products, and tracking.
+- `praxis-flow-record` commits what was learned.
+
 ### End
 
 Report what happened to the user, then remove state related to Plans and Tasks that have been completed, analyzed, and recorded.
+
+`praxis-flow-report` summarizes the run for the user. Its last step is `praxis-flow-clear-state`, which clears the state once `praxis-flow-verify-state` has confirmed that the run is complete. Git history is the record of past runs.
 
 ## Special Flow-Related Tasks
 
@@ -48,7 +61,7 @@ Run the skill `praxis-flow-introspect` as a Task to run a deep analysis of conve
 
 ## Working Inside `.praxis/`
 
-A map of `.praxis/`: how its directories are laid out, which file owns each kind of content, and which directories a run of the Flow reads and writes. The root `README.md` gives a one-line summary of each directory; this section is the guide for working inside them.
+A map of `.praxis/`: how its directories are laid out, which file owns each kind of content, and which directories a run of the Flow reads and writes. The root `README.md` gives a short map; this section is the guide for working inside them.
 
 ### Layout Conventions
 
@@ -81,7 +94,7 @@ When the same idea appears in several files, one of them owns it and the others 
 
 [.praxis/domains/](domains/): what the agent commits to. Nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values), each with its list, directory and README. Rules, principles, values, intentions, opinions and practices follow [.praxis/lifecycles/assertion-lifecycle.md](lifecycles/assertion-lifecycle.md); beliefs, environment and expectations follow [.praxis/lifecycles/evidenced-lifecycle.md](lifecycles/evidenced-lifecycle.md). [.praxis/domains/README.md](domains/README.md) gives each domain's naming scheme.
 
-[.praxis/factory/](factory/): what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; [.praxis/factory/README.md](factory/README.md) says how to size a product to its complexity. Products follow [.praxis/lifecycles/factory-lifecycle.md](lifecycles/factory-lifecycle.md); the `source` and `install` columns of each product's confidence table say where the product lives and where it is installed, if it is; an installed product's path in [.praxis/factory/](factory/) is a symlink to its install path.
+[.praxis/factory/](factory/): what the agent uses to act. Seven product types (agents, habits, hooks, patterns, scripts, skills, tools), each with its list, directory and README; [.praxis/factory/README.md](factory/README.md) says how to size a product to its complexity, and where a product lives and is installed. Products follow [.praxis/lifecycles/factory-lifecycle.md](lifecycles/factory-lifecycle.md).
 
 [.praxis/lifecycles/](lifecycles/): the stages of every item, and the phases of the Flow itself ([.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md)). [.praxis/lifecycles/README.md](lifecycles/README.md) lists them by what they govern: domain items, factory products, state items, and tracking items.
 
