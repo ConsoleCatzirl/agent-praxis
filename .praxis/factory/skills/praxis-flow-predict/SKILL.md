@@ -33,8 +33,8 @@ One or more Proposed Plans
 ## Procedure
 
 As each Plan is created or revised:
-1. Assess the Plan's procedure and list the expected outcomes and side-effects.
-2. Create the Prediction in `.praxis/state/predictions`.
+1. Read the Plan's procedure and list the expected outcomes and side-effects, each specific and observable. Only anticipate: do not weigh them against the domain items, call them good or harmful, or recommend a verdict. That judgement is `praxis-flow-discern`'s.
+2. Create the Prediction in `.praxis/state/predictions`, write the outcomes into its Anticipated Outcomes, and leave its Prediction Assessment as the template has it, since Discern writes it.
 
 ## Output
 
@@ -42,7 +42,7 @@ A Prediction in `.praxis/state/predictions.md` for each Plan in `.praxis/state/p
 
 ## Success Criteria
 
-All Plans have Predictions
+All Plans have Predictions whose Anticipated Outcomes are written and whose Prediction Assessment is left for Discern
 
 ## Domain Alignment
 
