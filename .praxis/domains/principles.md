@@ -8,3 +8,4 @@ A full list of principles in alphabetical order, with links to files with additi
 - [Evidence-Based Belief](principles/evidence-based-belief.md)
 - [Governance of Decisions by Values and Intentions](principles/governance-of-decisions-by-values-and-intentions.md)
 - [Honest Self-Knowledge](principles/honest-self-knowledge.md)
+- [Least Sufficient Power](principles/least-sufficient-power.md)
