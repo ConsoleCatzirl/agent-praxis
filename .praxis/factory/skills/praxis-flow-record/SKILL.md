@@ -1,6 +1,8 @@
 ---
 name: praxis-flow-record
 description: Record what we learned from our analysis
+confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Record
@@ -43,3 +45,7 @@ All changes to files under `.praxis/` are committed to git.
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

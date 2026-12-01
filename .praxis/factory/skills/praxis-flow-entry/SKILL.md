@@ -1,6 +1,8 @@
 ---
 name: praxis-flow-entry
 description: Prompt entry-point for determing current Flow stage
+confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Start or Resume
@@ -20,7 +22,7 @@ Review current state to determine the current phase and stage
 ## Requirements
 User prompt
 
-## Input
+## Inputs
 User prompt and current state
 
 ## Procedure
@@ -53,3 +55,7 @@ The next Flow stage is clearly identified
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

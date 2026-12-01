@@ -1,147 +1,96 @@
 ---
-
+name: praxis-promote-factory
+description: Move a factory product (agent, hook, script, skill, tool) between lifecycle stages (Unstable, Stable, Retired, Cleared) and put it into or take it out of use. Use when a product reaches High confidence, needs a major revision, or is superseded.
+confidence: Low
+complexity: Qualitative
 ---
 
+# Skill: Praxis Promote Factory
 
----
+Promote a factory product from Unstable to Stable and into use, or return or retire it.
 
----
+## Origin
+Praxis Template
 
-## Stage 1: Unstable
-**Entry Path:**
-New:
-- Initial creation
-Stable:
-- Product requires significant modification.
-- Product causes a harmful outcome.
-Retired:
-- Product is brought back into use.
+## Purpose
+Put a product into use only when its confidence is High, and it has been reviewed; and take it out of use when it should no longer be trusted.
 
-**Exit Paths:**
-Stable:
-- Confidence level reaches High+
-- 
+## When to Use
+- A product's confidence has reached High through repeated use: promote it.
+- A Stable product needs a major revision or causes a harmful outcome: return it to Unstable.
+- A product is superseded or the user asks: retire it. A Retired product no longer useful as a reference is Cleared.
 
-## Stage 2: Stable
+## How it Works
+The skill checks the product's confidence and plan counts in `.praxis/tracking/confidence/${type}.csv`, reviews it for safe unsupervised use, records the review, and then performs the type's action: putting it into use (linking or registering it), or taking it out. Moves follow [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md).
 
-**Entry Paths:**
-High:
-- product is consistently accurate or helpful
-Complete:
-- Extensive use at High confidence
+| Move | Confidence | Evidence required |
+|------|-----------|-------------------|
+| New to Unstable | Low or Medium | Initial creation (`praxis-create-<type>`) |
+| Unstable to Stable | High (from Medium) | Consistently accurate or helpful outcomes over repeated supervised use; the review below passes |
+| Stable to Stable | Complete | Extensive use at High without unanticipated outcomes |
+| Stable to Stable | Medium (from High) | A major revision, or occasional detrimental outcomes; the stage stays Stable (hysteresis at Medium) |
+| Stable to Unstable | Low (from Medium) | Repeated detrimental outcomes, or a harmful outcome |
+| Unstable or Stable to Retired | Any | A user request to abandon the product; the product is superseded or deprecated |
+| Retired to Unstable | None, Low, or Medium | A user request; the need or use-case is relevant again |
+| Retired to Cleared | None | Deemed no longer useful as a reference |
 
-**Exit Paths:**
+## Requirements
+A listed product with a tracking row, and evidence for the move.
 
-## Stage 3: Retired
-**Entry Paths:**
-None:
-- user request to abandon product
-Unchanged:
-- product is superceded or deprecated 
+## Inputs
+The product, its type, and the proposed move.
 
-**Exit Paths:**
-Unstable:
-- user request to bring out of retirement
-- need or use-case becomes relavent again
-Cleared:
-- Deemed no-longer-useful as a reference
+## Procedure
+1. Read the product's README or SKILL.md, its tracking row, and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) if they are not already in context.
+2. Match the evidence to a row of the table. If no row matches, stop.
+3. For promotion to Stable, review the product: does it align with the domain items it touches, is it safe to run without supervision, is every effect reversible or confirmed first, and does it ask for consent where a domain or factory change needs it? Record the review in the README (or SKILL.md Notes). A concern that is a known trade-off is documented; a blocking concern sends the product back for `praxis-refine-<type>`.
+4. Make the move: no approval is asked for. Record the evidence for it with the move, in the product's README or SKILL.md Notes, and name the move in the `praxis-flow-learn` review.
+5. Perform the action for the type. A product's `source` is its own path inside [.praxis/factory/](../../), and does not change. A product is installed when its files live at its install path and its `source` path is a symlink to them (a relative link, so that it resolves in any copy of the project); it is uninstalled by removing the symlink and moving the files back. In its row, `install` is the install path while it is installed, and empty otherwise.
+   - **Skill**: install it when its confidence reaches High (a `praxis-flow-*` skill: Medium), and uninstall it only at None or Retired, whatever its stage, so that a skill does not move in and out as its confidence moves; a skill that is installed and Unstable is a priority to improve and a finding to report. To install, move the directory with `git mv .praxis/factory/skills/<name> .claude/skills/<name>`, make the symlink `ln -s ../../../.claude/skills/<name> .praxis/factory/skills/<name>` and `git add` it, and set `install` to `.claude/skills/<name>` in its row of [.praxis/tracking/confidence/skills.csv](../../../tracking/confidence/skills.csv). To uninstall, `git rm` the symlink, run `mkdir -p .praxis/factory/skills` (git removes the directory when the symlink was its last entry), move the directory back with `git mv`, and empty `install`.
+   - **Agent**: installed from Low confidence and uninstalled only at None or Retired, since the Agent tool calls only installed agents. To install, move the agent file with `git mv .praxis/factory/agents/${agent}/${agent}.md .claude/agents/${agent}.md` (its README stays in `.praxis/factory/agents/${agent}/`), make the symlink `ln -s ../../../../.claude/agents/${agent}.md .praxis/factory/agents/${agent}/${agent}.md` and `git add` it, and set `install` to `.claude/agents/${agent}.md` in its row of [.praxis/tracking/confidence/agents.csv](../../../tracking/confidence/agents.csv); uninstalling reverses it and empties `install`.
+   - **Hook**: register or unregister it in the Claude Code settings (use the `update-config` skill), and set `install` to the settings file that holds the registration (empty when unregistered). Nothing moves, so there is no symlink.
+   - **Tool**: register or unregister the MCP server entry (use the `update-config` skill), and set `install` the same way. Nothing moves.
+   - **Script, habit, Pattern**: none; they are used by path, and their `install` stays empty.
+6. Check that the move is an edge of the Stage Flow in [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) and a path in [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), then write the new stage and confidence into the tracking row, and into a skill's frontmatter `confidence:` or a README's Status and Confidence.
+7. Commit the change. Retiring or clearing a product is committed; git history is the record.
 
----
+## Output
+A product at its new stage, in or out of use, with updated tracking, and a commit.
 
+## Success Criteria
+- The move matches a row of the table and its evidence is recorded.
+- A promoted product is reachable (linked or registered) and nothing else was.
+- Tracking, frontmatter, and README agree.
 
-## Summary Table
+## Domain Alignment
 
-| Stage | Name | Location | Confidence | Gate |
-|-------|------|----------|------------|------|
-| 0 | Observation | `confidence.md` commands table | Low | Reaches Medium |
-| 1 | Pattern Recognition | `introspect` analysis | Medium | User approves incubation |
-| 2 | Incubation | `.praxis/skills/incubation/` | Low → High | Reaches High |
-| 3 | Discernment Review | `discern` verdict | High | AGREE verdict |
-| 4 | Certified | `.praxis/skills/` | Ongoing | — |
+None recorded yet; the domain lists are still being populated.
 
-## Stage Flow
+## Related Skills
 
-Observation -> Pattern Recognition
-Pattern Recognition -> [ Incubation | Abandoned ]
-Incubation -> Discernment Review
-Discernment Review -> [ Incubation | Certified | Abandoned ]
-Certified -> Abandoned
+- praxis-create-skill
+- praxis-refine-skill
+- praxis-flow-introspect
+- praxis-promote-evidenced
 
-## Stage 0: Observation
+## Troubleshooting
 
-A command, tool sequence, or task pattern is executed and recorded in `confidence.md`.
+### Issue: The product has few runs
 
-- The behavior is tracked in the Commands or Tools table.
-- Confidence starts at Low.
-- No skill exists yet — this is raw observed behavior.
+Identifying:
+Its plan counts are low, or all its Plans were in one Flow run.
 
-**Entry trigger:** Any command run or tool used during a praxis cycle.
-**Exit trigger:** Confidence reaches Medium through repeated correct use.
+Solution:
+Do not promote; record the evidence and wait for independent use.
 
-## Stage 1: Pattern Recognition
+### Issue: A link already exists
 
-During `introspect` (step 6 — Commands Pattern Analysis), the agent reviews the commands table for:
-- Commands that share a common structure (candidates for regex consolidation)
-- Commands with Medium or higher confidence that represent a repeatable, nameable behavior
+Identifying:
+`.claude/skills/${skill}` or `.claude/agents/${agent}.md` exists and points elsewhere.
 
-If a command or pattern looks like it could be a skill:
-- Draft a name and purpose
-- Assess whether it can be generalized with parameters
-- Propose to user via `consent`
+Solution:
+Do not overwrite it; report it and ask the user.
 
-**Entry trigger:** Command reaches Medium confidence + introspect identifies skill candidacy.
-**Exit trigger:** User approves incubation.
+## Notes
 
-## Stage 2: Incubation
-
-An approved skill candidate is drafted using `.praxis/templates/skill-incubation-template.md` and placed in `.praxis/skills/incubation/`.
-
-The skill is added to the Skills table in `confidence.md` at Low confidence.
-
-During this stage:
-- The skill is used under supervision — the agent invokes it and reflects on outcomes
-- Each use is recorded as confidence evidence.
-- Supervision notes are added to the incubation file after each cycle
-- Confidence is updated via the `learn` skill after each use
-
-**Entry trigger:** User approves incubation; file created in `.praxis/skills/incubation/`.
-**Exit trigger:** Skill confidence reaches High through supervised use.
-
-## Stage 3: Discernment Review
-
-Before promotion, `discern` is invoked to assess the incubating skill for integrity:
-
-- Does the skill align with stated values?
-- Does it protect needs (e.g. does it require consent where appropriate)?
-- Is it safe to run without supervision?
-- Are there any reversibility concerns?
-
-A AGREE verdict is required to proceed to promotion.
-A CONCERN is documented and may proceed if the concern is a known trade-off.
-A BLOCK requires revision before promotion can be reconsidered.
-
-**Entry trigger:** Skill confidence reaches High.
-**Exit trigger:** Discern returns SOUND or CONCERN (documented).
-
-## Stage 4: Promotion
-
-The agent proposes promotion to the user via `consent`.
-
-If approved:
-- Move the skill file from `.praxis/skills/incubation/` to `.praxis/skills/`
-- Update the skill file to use the certified skill template (`.praxis/templates/skill-template.md`)
-- Update `confidence.md`: move the skill entry from incubating to the main Skills table, retaining its current confidence level
-- Log the promotion in git.
-
-**Entry trigger:** User approves promotion via consent.
-**Exit trigger:** File moved, confidence updated, promotion logged in git.
-
-## Stage 5: Certified Use
-
-The skill is in `.praxis/skills/` and is invoked as part of normal praxis cycles.
-
-- Confidence continues to be updated via `learn` after each use
-- If the skill consistently underperforms, `introspect` may flag it for revision
-- Major revisions return the skill to Stage 2 (Incubation) under a new supervision cycle
-
-**Entry trigger:** Skill promoted through user approval (→ Promotion).
+None yet.

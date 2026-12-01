@@ -1,6 +1,8 @@
 ---
 name: praxis-flow-predict
 description: Predict anticipated outcomes for the current Plan
+confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Predict
@@ -22,11 +24,11 @@ After creating Plans, before discerning Plan approval
 
 ## Requirements
 
-One or more Created Plans in `.praxis/state/plans.md`.
+One or more Proposed Plans in `.praxis/state/plans.md`.
 
 ## Inputs
 
-One or more Created Plans
+One or more Proposed Plans
 
 ## Procedure
 
@@ -49,3 +51,7 @@ All Plans have Predictions
 - praxis-\*
 
 ## Troubleshooting
+
+## Notes
+
+None yet.

@@ -4,66 +4,68 @@
 
 A full list of skills in alphabetical order, with links to files with additional information.
 
-* [praxis-assess-epistemics](skills/praxis-assess-epistemics/SKILL.md)
-* [praxis-assess-semantics](skills/praxis-assess-semantics/SKILL.md)
-* [praxis-assess-structure](skills/praxis-assess-structure/SKILL.md)
-* [praxis-create-agent](skills/praxis-create-agent/SKILL.md)
-* [praxis-create-belief](skills/praxis-create-belief/SKILL.md)
-* [praxis-create-environment](skills/praxis-create-environment/SKILL.md)
-* [praxis-create-expectation](skills/praxis-create-expectation/SKILL.md)
-* [praxis-create-habit](skills/praxis-create-habit/SKILL.md)
-* [praxis-create-hook](skills/praxis-create-hook/SKILL.md)
-* [praxis-create-intention](skills/praxis-create-intention/SKILL.md)
-* [praxis-create-introspection](skills/praxis-create-introspection/SKILL.md)
-* [praxis-create-lifecycle](skills/praxis-create-lifecycle/SKILL.md)
-* [praxis-create-opinion](skills/praxis-create-opinion/SKILL.md)
-* [praxis-create-pattern](skills/praxis-create-pattern/SKILL.md)
-* [praxis-create-practice](skills/praxis-create-practice/SKILL.md)
-* [praxis-create-principle](skills/praxis-create-principle/SKILL.md)
-* [praxis-create-rule](skills/praxis-create-rule/SKILL.md)
-* [praxis-create-script](skills/praxis-create-script/SKILL.md)
-* [praxis-create-signal](skills/praxis-create-signal/SKILL.md)
-* [praxis-create-skill](skills/praxis-create-skill/SKILL.md)
-* [praxis-create-template](skills/praxis-create-template/SKILL.md)
-* [praxis-create-tool](skills/praxis-create-tool/SKILL.md)
-* [praxis-create-value](skills/praxis-create-value/SKILL.md)
-* [praxis-find-lower-complexity-components](skills/praxis-find-lower-complexity-components/SKILL.md)
-* [praxis-flow-act](skills/praxis-flow-act/SKILL.md)
-* [praxis-flow-analyze](skills/praxis-flow-analyze/SKILL.md)
-* [praxis-flow-clear-state](skills/praxis-flow-clear-state/SKILL.md)
-* [praxis-flow-decompose](skills/praxis-flow-decompose/SKILL.md)
-* [praxis-flow-discern](skills/praxis-flow-discern/SKILL.md)
-* [praxis-flow-entry](skills/praxis-flow-entry/SKILL.md)
-* [praxis-flow-introspect](skills/praxis-flow-introspect/SKILL.md)
-* [praxis-flow-learn](skills/praxis-flow-learn/SKILL.md)
-* [praxis-flow-plan](skills/praxis-flow-plan/SKILL.md)
-* [praxis-flow-predict](skills/praxis-flow-predict/SKILL.md)
-* [praxis-flow-record](skills/praxis-flow-record/SKILL.md)
-* [praxis-flow-report](skills/praxis-flow-report/SKILL.md)
-* [praxis-flow-self-review](skills/praxis-flow-self-review/SKILL.md)
-* [praxis-flow-verify-state](skills/praxis-flow-verify-state/SKILL.md)
-* [praxis-install-skill](skills/praxis-install-skill/SKILL.md)
-* [praxis-interview-owner](skills/praxis-interview-owner/SKILL.md)
-* [praxis-promote-assertion](skills/praxis-promote-assertion/SKILL.md)
-* [praxis-promote-evidenced](skills/praxis-promote-evidenced/SKILL.md)
-* [praxis-promote-factory](skills/praxis-promote-factory/SKILL.md)
-* [praxis-propagate-a-rule](skills/praxis-propagate-a-rule/SKILL.md)
-* [praxis-refine-agent](skills/praxis-refine-agent/SKILL.md)
-* [praxis-refine-belief](skills/praxis-refine-belief/SKILL.md)
-* [praxis-refine-environment](skills/praxis-refine-environment/SKILL.md)
-* [praxis-refine-expectation](skills/praxis-refine-expectation/SKILL.md)
-* [praxis-refine-habit](skills/praxis-refine-habit/SKILL.md)
-* [praxis-refine-hook](skills/praxis-refine-hook/SKILL.md)
-* [praxis-refine-intention](skills/praxis-refine-intention/SKILL.md)
-* [praxis-refine-introspection](skills/praxis-refine-introspection/SKILL.md)
-* [praxis-refine-opinion](skills/praxis-refine-opinion/SKILL.md)
-* [praxis-refine-pattern](skills/praxis-refine-pattern/SKILL.md)
-* [praxis-refine-practice](skills/praxis-refine-practice/SKILL.md)
-* [praxis-refine-principle](skills/praxis-refine-principle/SKILL.md)
-* [praxis-refine-rule](skills/praxis-refine-rule/SKILL.md)
-* [praxis-refine-script](skills/praxis-refine-script/SKILL.md)
-* [praxis-refine-skill](skills/praxis-refine-skill/SKILL.md)
-* [praxis-refine-tool](skills/praxis-refine-tool/SKILL.md)
-* [praxis-refine-value](skills/praxis-refine-value/SKILL.md)
-* [praxis-restructure-a-live-document](skills/praxis-restructure-a-live-document/SKILL.md)
-* [praxis-write-a-project-document](skills/praxis-write-a-project-document/SKILL.md)
+- [praxis-assess-epistemics](skills/praxis-assess-epistemics/SKILL.md): Assess the epistemic commitments of the domains and the factory - each domain item is in the domain its content fits, ambiguities and contradictions are found (within and between domains, and between the domain items and the commitments of the project), and each factory product aligns with the domain items it claims. Use when the user asks for an epistemic assessment, during introspection, or after many domain changes.
+- [praxis-assess-semantics](skills/praxis-assess-semantics/SKILL.md): Assess the meaning of the Praxis records - each defined term has one meaning wherever it is used, each lifecycle makes sense for what it governs, and each complexity level is right. Use when the user asks for a semantic assessment, during introspection, or after terms or lifecycles were renamed or restructured.
+- [praxis-assess-structure](skills/praxis-assess-structure/SKILL.md): Assess the structure of `.praxis/` and the agent layer and documents of the project - links and paths resolve, files follow their templates, lifecycles are valid state machines, files are where their READMEs put them, and content is in the file that owns it. Use when the user asks for a structural assessment, during introspection, or after a restructure.
+- [praxis-create-agent](skills/praxis-create-agent/SKILL.md): Create a new agent in `.praxis/factory/agents/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs a agent that does not exist.
+- [praxis-create-belief](skills/praxis-create-belief/SKILL.md): Create a new belief in `.praxis/domains/beliefs/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a belief is to be added to the `beliefs` domain.
+- [praxis-create-environment](skills/praxis-create-environment/SKILL.md): Create a new environment in `.praxis/domains/environment/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an environment is to be added to the `environment` domain.
+- [praxis-create-expectation](skills/praxis-create-expectation/SKILL.md): Create a new expectation in `.praxis/domains/expectations/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a expectation is to be added to the `expectations` domain.
+- [praxis-create-forecast](skills/praxis-create-forecast/SKILL.md): Write a forecast's item in `.praxis/tracking/forecasts/`, tied to a finding and to one or more Signals, or adjust a forecast in place. Use at the forecast step of `praxis-flow-introspect`.
+- [praxis-create-habit](skills/praxis-create-habit/SKILL.md): Create a new habit in `.praxis/factory/habits/`, an ordered list of scripts, hooks, tools or other habits at Structural or below, with its list entry and tracking row.
+- [praxis-create-hook](skills/praxis-create-hook/SKILL.md): Create a new hook in `.praxis/factory/hooks/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs a hook that does not exist.
+- [praxis-create-intention](skills/praxis-create-intention/SKILL.md): Create a new intention in `.praxis/domains/intentions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a intention is to be added to the `intentions` domain.
+- [praxis-create-introspection](skills/praxis-create-introspection/SKILL.md): Write an introspection's item in `.praxis/tracking/introspections/`, with its scope marker, runs read, blind spots, and findings. Its forecasts are written with `praxis-create-forecast`.
+- [praxis-create-lifecycle](skills/praxis-create-lifecycle/SKILL.md): Write a new lifecycle in `.praxis/lifecycles/` from the state or domain lifecycle template, list it, check it, and name the scripts and documents that must learn it. Use when a new kind of item needs stages of its own.
+- [praxis-create-opinion](skills/praxis-create-opinion/SKILL.md): Create a new opinion in `.praxis/domains/opinions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a opinion is to be added to the `opinions` domain.
+- [praxis-create-pattern](skills/praxis-create-pattern/SKILL.md): Create a new pattern in `.praxis/factory/patterns/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a pattern is to be added to the Factory (`.praxis/factory/patterns/`).
+- [praxis-create-practice](skills/praxis-create-practice/SKILL.md): Create a new practice in `.praxis/domains/practices/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a practice is to be added to the `practices` domain.
+- [praxis-create-principle](skills/praxis-create-principle/SKILL.md): Create a new principle in `.praxis/domains/principles/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a principle is to be added to the `principles` domain.
+- [praxis-create-rule](skills/praxis-create-rule/SKILL.md): Create a new rule in `.praxis/domains/rules/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a rule is to be added to the `rules` domain.
+- [praxis-create-script](skills/praxis-create-script/SKILL.md): Create new scripts in `.praxis/factory/scripts/`
+- [praxis-create-signal](skills/praxis-create-signal/SKILL.md): Add a Signal to `.praxis/tracking/signals/`, or revise one, from the signal template, and list it in `.praxis/tracking/signals.md`. Use when a reflection, introspection or Learn finds a part of the Flow that no Signal measures, or a Signal that measures it badly.
+- [praxis-create-skill](skills/praxis-create-skill/SKILL.md): Create a new skill in `.praxis/factory/skills/` from the skill template, with its tracking row and list entry, and commit it. Use when a Plan needs a procedure the agent follows, usually a qualitative one that no existing skill covers.
+- [praxis-create-template](skills/praxis-create-template/SKILL.md): Write a new template in `.praxis/templates/` for a kind of item, with its own frontmatter, whole-line placeholders, and the headings and fields its items need, and name the check scripts that must learn the item type. Use when a new kind of item is introduced.
+- [praxis-create-tool](skills/praxis-create-tool/SKILL.md): Create a new tool in `.praxis/factory/tools/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs a tool that does not exist.
+- [praxis-create-value](skills/praxis-create-value/SKILL.md): Create a new value in `.praxis/domains/values/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a value is to be added to the `values` domain.
+- [praxis-find-lower-complexity-components](skills/praxis-find-lower-complexity-components/SKILL.md): Find the parts of factory products that need a lower complexity level than their product gives them (a skill with no step that needs judgement, or a run of steps a script could do), record them as extraction candidates, and choose which to extract now. Use for step 1 of Pattern "Extract Lower-Complexity Components", and during introspection.
+- [praxis-flow-act](skills/praxis-flow-act/SKILL.md): Perform an approved Plan and record the Outcome
+- [praxis-flow-analyze](skills/praxis-flow-analyze/SKILL.md): Analyze the outcome of performing a plan
+- [praxis-flow-clear-state](skills/praxis-flow-clear-state/SKILL.md): Clear previous praxis state
+- [praxis-flow-decompose](skills/praxis-flow-decompose/SKILL.md): Decompose user prompt into tasks
+- [praxis-flow-discern](skills/praxis-flow-discern/SKILL.md): Determine whether or not act on a plan
+- [praxis-flow-entry](skills/praxis-flow-entry/SKILL.md): Prompt entry-point for determing current Flow stage
+- [praxis-flow-introspect](skills/praxis-flow-introspect/SKILL.md): Analyze the whole history of tracking, domains, factory products, and past runs for new Patterns, skill candidates, Signals, contradictions, blind spots, and domain updates that praxis-flow-learn cannot see; score the last introspection's forecasts and write new ones. Use when the user asks for introspection, or after many Flow runs have been recorded.
+- [praxis-flow-learn](skills/praxis-flow-learn/SKILL.md): Learn from our outcome analysis
+- [praxis-flow-plan](skills/praxis-flow-plan/SKILL.md): Create a Plan for a list of Tasks
+- [praxis-flow-predict](skills/praxis-flow-predict/SKILL.md): Predict anticipated outcomes for the current Plan
+- [praxis-flow-record](skills/praxis-flow-record/SKILL.md): Record what we learned from our analysis
+- [praxis-flow-report](skills/praxis-flow-report/SKILL.md): Conversationally summarize Plans, Predictions, Analysis, and Learnings for this action
+- [praxis-flow-self-review](skills/praxis-flow-self-review/SKILL.md): Ad-hoc self-assessment of the agent's recent behavior against the domains, the Flow, and recent Outcomes, at a depth between praxis-flow-learn and praxis-flow-introspect. Use when the user asks the agent to reflect, or after a surprise, correction, or harmful outcome that should not wait for the next learn or introspection.
+- [praxis-flow-verify-state](skills/praxis-flow-verify-state/SKILL.md): Verify current praxis state
+- [praxis-install-skill](skills/praxis-install-skill/SKILL.md): Install a skill by moving it from `.praxis/factory/skills/${skill}` to `.claude/skills/${skill}`, leaving a symlink at its factory path, and recording the install path in its confidence table row, or uninstall it by reversing that.
+- [praxis-interview-owner](skills/praxis-interview-owner/SKILL.md): Put the open questions of a document to the owner in batches of choice prompts, record each answer in the document, and keep its open-question list in step. Use when a document has more open questions than one prompt holds and the answers are the owner's to give.
+- [praxis-promote-assertion](skills/praxis-promote-assertion/SKILL.md): Move an assertion-based domain item (rule, principle, value, intention, opinion, practice) between lifecycle stages (Proposed, Asserted, Questioned, Abandoned, Cleared) when its evidence meets the conditions. Use when an item's status or confidence should change.
+- [praxis-promote-evidenced](skills/praxis-promote-evidenced/SKILL.md): Move an evidence-based item (belief, environment, expectation, pattern) between lifecycle stages (Hypothesized, Evidenced, Established, Challenged, Debunked, Cleared) when its evidence meets the conditions. Use when an item's status or confidence should change.
+- [praxis-promote-factory](skills/praxis-promote-factory/SKILL.md): Move a factory product (agent, hook, script, skill, tool) between lifecycle stages (Unstable, Stable, Retired, Cleared) and put it into or take it out of use. Use when a product reaches High confidence, needs a major revision, or is superseded.
+- [praxis-propagate-a-rule](skills/praxis-propagate-a-rule/SKILL.md): Change a rule that is stated outside the domains (in a lifecycle, a factory README, a skill, a template or a `CLAUDE.md`) and make every live document say it the same way, once defined and elsewhere pointed to. Use when the owner changes such a rule, or a Plan step names Pattern "Propagate a Rule Through Documents" for one.
+- [praxis-refine-agent](skills/praxis-refine-agent/SKILL.md): Modify an existing agent in `.praxis/factory/agents/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a agent's behavior needs fixing or extending.
+- [praxis-refine-belief](skills/praxis-refine-belief/SKILL.md): Revise an existing belief in `.praxis/domains/beliefs/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when a belief needs new wording, new evidence, a changed confidence, or to be abandoned.
+- [praxis-refine-environment](skills/praxis-refine-environment/SKILL.md): Revise an existing environment in `.praxis/domains/environment/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when an environment needs new wording, new evidence, a changed confidence, or to be abandoned.
+- [praxis-refine-expectation](skills/praxis-refine-expectation/SKILL.md): Revise an existing expectation in `.praxis/domains/expectations/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when a expectation needs new wording, new evidence, a changed confidence, or to be abandoned.
+- [praxis-refine-forecast](skills/praxis-refine-forecast/SKILL.md): Score forecasts against the values of their Signals, move a forecast to Tracked at its first score, review the quality of the Signals and the forecasts, and clear forecasts. Use at the scoring step of `praxis-flow-introspect`.
+- [praxis-refine-habit](skills/praxis-refine-habit/SKILL.md): Change an existing habit with the smallest edit that fits the reason, rerun it, and update its README and tracking row.
+- [praxis-refine-hook](skills/praxis-refine-hook/SKILL.md): Modify an existing hook in `.praxis/factory/hooks/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a hook's behavior needs fixing or extending.
+- [praxis-refine-intention](skills/praxis-refine-intention/SKILL.md): Revise an existing intention in `.praxis/domains/intentions/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a intention needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-refine-introspection](skills/praxis-refine-introspection/SKILL.md): Correct an introspection's item, or clear it. Scoring forecasts is `praxis-refine-forecast`.
+- [praxis-refine-opinion](skills/praxis-refine-opinion/SKILL.md): Revise an existing opinion in `.praxis/domains/opinions/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a opinion needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-refine-pattern](skills/praxis-refine-pattern/SKILL.md): Revise an existing pattern in `.praxis/factory/patterns/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when a pattern needs new wording, new evidence, a changed confidence, or to be abandoned.
+- [praxis-refine-practice](skills/praxis-refine-practice/SKILL.md): Revise an existing practice in `.praxis/domains/practices/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a practice needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-refine-principle](skills/praxis-refine-principle/SKILL.md): Revise an existing principle in `.praxis/domains/principles/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a principle needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-refine-rule](skills/praxis-refine-rule/SKILL.md): Revise an existing rule in `.praxis/domains/rules/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a rule needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-refine-script](skills/praxis-refine-script/SKILL.md): Modify an existing script in `.praxis/factory/scripts/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a script's behavior needs fixing or extending.
+- [praxis-refine-skill](skills/praxis-refine-skill/SKILL.md): Process for iteratively improving skills
+- [praxis-refine-tool](skills/praxis-refine-tool/SKILL.md): Modify an existing tool in `.praxis/factory/tools/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a tool's behavior needs fixing or extending.
+- [praxis-refine-value](skills/praxis-refine-value/SKILL.md): Revise an existing value in `.praxis/domains/values/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a value needs new wording, new rationale, a changed confidence, or to be abandoned.
+- [praxis-restructure-a-live-document](skills/praxis-restructure-a-live-document/SKILL.md): Rewrite a live document that grew by dated entries into one organized by subject and stating what holds now, without losing a decision - the by-hand steps around the `restructure` scripts (the homes file, the rewrite, the sample comparison, the verbatim commit). Use for each step of Pattern "Restructure a Live Document Around Its Current State".
+- [praxis-write-a-project-document](skills/praxis-write-a-project-document/SKILL.md): Write a prose document about a repository (an overview, a list of branches, a design, a to-do list) from sources read in the session, check every statement against its source, and commit it. Use when the owner asks for a document that describes or compares parts of a repository.

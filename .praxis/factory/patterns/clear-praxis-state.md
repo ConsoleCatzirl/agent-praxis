@@ -1,6 +1,7 @@
 # Pattern: Clear Praxis State
 
 Pattern created: 2026-11-16T23:37:00
+Pattern modified: 2026-11-24T17:15:25-08:00
 
 Status: Hypothesized
 
@@ -15,6 +16,10 @@ Read the Status of each state domain item to determine the progress of the curre
 ## Origin
 
 Initial implementation.
+
+## Context
+
+At the end of a run, as the last step of `praxis-flow-report`, or when the user asks to start fresh or to abandon the run.
 
 ## Purpose
 

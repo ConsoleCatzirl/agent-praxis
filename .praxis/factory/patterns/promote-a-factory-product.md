@@ -9,7 +9,7 @@ Confidence: Low
 
 ## Description
 
-Move a factory product to a new stage and confidence when its evidence meets the factory lifecycle: review it, get the owner's approval, then let `promote.py` write every record and, for a skill entering or leaving Stable, its link.
+Move a factory product to a new stage and confidence when its evidence meets the factory lifecycle: review it and record the evidence, then let `promote.py` write every record and, for a skill entering or leaving Stable, its link.
 
 ## Origin
 
@@ -21,7 +21,7 @@ A product's evidence matches a row of the table in `praxis-promote-factory`, or 
 
 ## Procedure
 
-Match the product's evidence to a move the factory lifecycle allows; for Stable, review it; get the owner's approval; write the move everywhere it is recorded, installing or uninstalling a skill when its confidence crosses a threshold of the install lifecycle; check.
+Match the product's evidence to a move the factory lifecycle allows; for Stable, review it; make the move without asking; write the move everywhere it is recorded, installing or uninstalling a skill when its confidence crosses an install threshold (the install path in its row, a symlink at its factory path); check.
 
 1. Skill: `praxis-promote-factory` (a promotion, demotion or retirement of a factory product)
 

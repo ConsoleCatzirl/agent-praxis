@@ -13,7 +13,7 @@ Change an existing intention (a guiding purpose or indefinite goal) without brea
 Praxis Template
 
 ## Purpose
-Revise a intention one reason at a time, so that every change is justified, the confidence and stage follow `.praxis/lifecycles/assertion-lifecycle.md` and `.praxis/lifecycles/confidence-lifecycle.md`, and nothing is left disagreeing with it.
+Revise a intention one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
 
 ## When to Use
 When an Analysis, introspection, self-reflection, or the user shows that a intention is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating a intention; use `praxis-create-intention`.
@@ -22,7 +22,7 @@ When an Analysis, introspection, self-reflection, or the user shows that a inten
 The skill classifies the reason for the change, applies the smallest edit that addresses it, adjusts the confidence and stage only as the lifecycle allows, re-checks alignment with the other items, and commits. A stage move is made with `praxis-promote-assertion`, which holds the evidence required for each move (Proposed to Asserted, Asserted to Questioned, Questioned back to Asserted or Proposed, and any move to Abandoned).
 
 ## Requirements
-- An existing intention in `.praxis/domains/intentions.md`.
+- An existing intention in [.praxis/domains/intentions.md](../../../domains/intentions.md).
 - A stated reason for the change, with its source: user statement, Analysis, introspection, or an observed contradiction.
 - The owner's request for the change, or the agent's case-by-case judgement that it may be made now (`CLAUDE.md`, "Domain and Tracking Changes").
 
@@ -30,9 +30,9 @@ The skill classifies the reason for the change, applies the smallest edit that a
 The intention's name and the reason for the change, with any evidence.
 
 ## Procedure
-1. Read the following files if they are not already in context: `.praxis/domains/intentions/${item-name}.md`, `.praxis/domains/intentions/README.md`, `.praxis/templates/intention-template.md`, `.praxis/lifecycles/assertion-lifecycle.md`, and `.praxis/lifecycles/confidence-lifecycle.md`.
+1. Read the following files if they are not already in context: `.praxis/domains/intentions/${item-name}.md`, [.praxis/domains/intentions/README.md](../../../domains/intentions/README.md), [.praxis/templates/intention-template.md](../../../templates/intention-template.md), [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
 2. Classify the reason, and handle it as follows:
-   - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the intention, not its phrasing, counts as a minor revision, and content that reverses it as a major revision (`.praxis/glossary.md`, "Major revision").
+   - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the intention, not its phrasing, counts as a minor revision, and content that reverses it as a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision").
    - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and write the evidence for it in the file.
    - **Stage change**: use `praxis-promote-assertion` and return here for the file and table updates.
    - **Abandonment**: an Abandoned intention stays in git history; follow the lifecycle's Cleared stage, judged case by case like any change (step 3).
@@ -41,15 +41,15 @@ The intention's name and the reason for the change, with any evidence.
 5. If the change was a major revision of an item at Medium or higher, lower its confidence to what the lifecycle allows for a revised item (Low or Medium) unless the user directs otherwise.
 6. Re-check Domain Alignment: every referenced item must still exist, and re-read the items that mention this intention in their own alignment. Update any that no longer agree, and record a new contradiction as a contradiction, not as a silent edit.
 7. No confidence table covers this domain; make sure the Status and Confidence in the file are the only record.
-8. If the name changed, update the link in `.praxis/domains/intentions.md`.
+8. If the name changed, update the link in [.praxis/domains/intentions.md](../../../domains/intentions.md).
 9. Propagate the change when it altered what the intention says or what it is called (not for a pure typo). Do this by search, not by memory:
    1. State the change in one sentence, with who decided it and when.
-   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`flow.md`, `CLAUDE.md`, `README.md`, `glossary.md`, `lifecycles/`, `templates/`, `domains/`, `factory/`, `tracking/`; leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
+   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
    3. Keep one definition: this intention. Every other document says it in one line or points here.
    4. Change each other document with an exact replacement that fails if the old text is not there, so a stale or already-changed document is noticed and not skipped.
    5. Search again for the old wording; the result is empty except where history is kept on purpose. List what remains and why.
    6. Walk a case through the changed text: take a real instance (this run's own state files, or a past case) and follow the new wording step by step. Fix what the walk finds.
-   7. Run the `checks` script of the workspace (not on this branch: do the step by hand): it must exit 0 (hygiene, tmplcheck and statuscheck are among its checks).
+   7. Check that the list entry, template sections, statuses and alignment references still hold, and that no check that passed before now fails.
 10. Commit the file and the propagation edits as one logical change per concern with `git`, giving the reason and who decided it in the message. Record in the Outcome which documents were changed and which were left on purpose.
 
 ## Output
@@ -57,7 +57,7 @@ A revised intention file, with its list entry and neighbors consistent, and a co
 
 ## Success Criteria
 - The change matches the stated reason and nothing more.
-- Status and Confidence are a legal move in `.praxis/lifecycles/assertion-lifecycle.md`.
+- Status and Confidence are a legal move in [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md).
 - `grep -rn` finds no reference to a name that no longer exists, and a search for the old wording finds only history.
 - A walked case follows the new wording without a gap.
 - The `modified` timestamp changed and `created` did not.
@@ -115,3 +115,7 @@ A `grep -rn` of the name finds references in other items, Plans, or skills whose
 
 Solution:
 Update the references in the same commit when they are mechanical; otherwise create a Task for each, and say so in the Outcome.
+
+## Notes
+
+None yet.

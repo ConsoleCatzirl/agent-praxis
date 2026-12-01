@@ -1,6 +1,8 @@
 ---
 name: praxis-flow-report
 description: Conversationally summarize Plans, Predictions, Analysis, and Learnings for this action
+confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Report
@@ -28,7 +30,7 @@ The most recent run of the Praxis Flow
 
 Summarize all current Plans, Outcomes, Analyses, and any other changes that happened during this flow iteration.
 
-## Outputs
+## Output
 
 Conversational summary
 
@@ -44,3 +46,6 @@ Summary provided to the user
 
 ## Troubleshooting
 
+## Notes
+
+None yet.

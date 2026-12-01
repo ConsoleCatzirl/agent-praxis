@@ -1,6 +1,8 @@
 ---
 name: praxis-flow-decompose
 description: Decompose user prompt into tasks
+confidence: Low
+complexity: Qualitative
 ---
 
 # Skill: Praxis Decompose
@@ -24,7 +26,7 @@ When a user submits a prompt, before any action is taken.
 
 Coherent user prompt
 
-## Input
+## Inputs
 
 Coherent user prompt
 
@@ -32,9 +34,9 @@ Coherent user prompt
 
 1. Read the following files if they aren't already in context:
   - `.praxis/state/README.md`
-  - `.praxis/factory/README.md`
+  - [.praxis/factory/README.md](../../README.md)
 2. Identify all Tasks contained in the user prompt, asking the user for any needed clarity.
-3. Create an item in `.praxis/state/tasks/` for each Identified Task using the template `.praxis/template/task-template.md`.
+3. Create an item in `.praxis/state/tasks/` for each Identified Task using the template [.praxis/templates/task-template.md](../../../templates/task-template.md).
 
 ## Output
 
@@ -52,3 +54,6 @@ All Tasks inferred from the user prompt are written to state.
 
 ## Troubleshooting
 
+## Notes
+
+None yet.
