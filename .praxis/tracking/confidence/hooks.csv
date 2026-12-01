@@ -1,1 +1,1 @@
-hook,confidence,lifecycle,run-count,source,install
+hook,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version

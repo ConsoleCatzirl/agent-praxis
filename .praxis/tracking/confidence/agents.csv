@@ -1,1 +1,1 @@
-agent,model,effort,complexity,confidence,lifecycle,run-count,source,install
+agent,model,effort,complexity,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version
