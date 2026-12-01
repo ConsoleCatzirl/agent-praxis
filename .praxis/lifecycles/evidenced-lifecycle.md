@@ -3,7 +3,6 @@
 This document defines the lifecycle stages for evidenced-based items held in [.praxis/domains/](../domains/).
 Every item progresses through stages based on the evidence supporting and/or contradicting it.
 
-
 ## Stages
 
 - Hypothesized
@@ -33,8 +32,8 @@ An item is formed from observation or inference. It has not yet been confirmed b
 
 Allowed confidence levels for this Stage:
 
-- `Low`
-- `Medium`
+- Low
+- Medium
 
 ### Entry Paths
 
@@ -63,8 +62,8 @@ The item is supported by multiple independent observations. It is plausible but 
 
 Allowed confidence levels for this Stage:
 
-- `Medium`
-- `High`
+- Medium
+- High
 
 ### Entry Paths
 
@@ -93,9 +92,9 @@ The item has been confirmed repeatedly with no significant contradictions. It is
 
 Allowed confidence levels for this Stage:
 
-- `Medium`
-- `High`
-- `Complete`
+- Medium
+- High
+- Complete
 
 ### Entry Paths
 
@@ -124,8 +123,8 @@ Contradicting evidence has appeared. The item is under review — it may be revi
 
 Allowed confidence levels for this Stage:
 
-- `Low`
-- `Medium`
+- Low
+- Medium
 
 ### Entry Paths
 
@@ -154,7 +153,7 @@ The item has been discarded as no longer supported (abandoned) based on new evid
 
 Allowed confidence levels for this Stage:
 
-- `None`
+- None
 
 ### Entry Paths
 
@@ -171,4 +170,3 @@ Grammar describing the allowed transitions out of this stage for each confidence
 ```
 None -> Cleared
 ```
-

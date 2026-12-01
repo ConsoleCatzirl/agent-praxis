@@ -34,8 +34,8 @@ The item is informative, but not required.
 
 Allowed confidence levels for this Stage:
 
-- `Low`
-- `Medium`
+- Low
+- Medium
 
 ### Entry Paths
 
@@ -66,8 +66,8 @@ Exceptions required documented rationale.
 
 Allowed confidence levels for this Stage:
 
-- `High`
-- `Complete`
+- High
+- Complete
 
 ### Entry Paths
 
@@ -97,8 +97,8 @@ The item is informative, but not enforced.
 
 Allowed confidence levels for this Stage:
 
-- `Low`
-- `Medium`
+- Low
+- Medium
 
 ### Entry Paths
 
@@ -128,7 +128,7 @@ The item or it's rationale remains useful for arbitrary synthesis.
 
 Allowed confidence levels for this Stage:
 
-- `None`
+- None
 
 ### Entry Paths
 
@@ -145,4 +145,3 @@ Grammar describing the allowed transitions out of this stage for each confidence
 ```
 None -> Cleared
 ```
-

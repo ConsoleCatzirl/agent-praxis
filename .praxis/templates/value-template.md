@@ -29,7 +29,7 @@ Confidence: [ Confidence Level ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:

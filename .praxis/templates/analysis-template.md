@@ -14,7 +14,7 @@ Surprises:
 Unfulfilled:
 - [ list of unfulfilled intended outcomes ]
 
-Result: [ Result Type ]
+Result: [ Result Types, comma-separated: every type that applies ]
 
 Domain Misalignment:
 [ Any domain misalignment caused by unanticipated outcomes ]

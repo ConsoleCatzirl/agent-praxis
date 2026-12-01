@@ -1,7 +1,7 @@
 ---
 description: template for entries in `.praxis/domains/rules/`.
 ---
-# Rule: [Name]
+# Rule: [ X V Y ]
 
 Rule created: [ ISO-8601 with seconds and timezone ]
 Rule modified: [ ISO-8601 with seconds and timezone ]
@@ -12,7 +12,7 @@ Confidence: [ Confidence Level ]
 
 ## Description
 
-[ Statement in the form: P [ MUST | SHOULD ] [ NOT ] Q ]
+[ Statement in the form: P [ MUST | SHOULD ] [ NOT ] Q; the name is the short form `X V Y`, V being MUST, MUST NOT, SHOULD or SHOULD NOT ]
 
 ## Protection
 
@@ -28,7 +28,9 @@ Confidence: [ Confidence Level ]
 
 ## Exceptions
 
-[ Any context where this rule does not apply ]
+- [ X MAY Y if/when Z ]
+
+[ or `None.` ]
 
 ## Conditions for Revision
 
@@ -36,7 +38,7 @@ Confidence: [ Confidence Level ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:

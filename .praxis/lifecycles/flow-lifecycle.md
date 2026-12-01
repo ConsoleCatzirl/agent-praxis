@@ -81,7 +81,7 @@ Grammar defining the skills that modify Praxis State for the Flow, and the skill
 
 ## Phase 4: End
 
-Report what happened to the user, then remove state related to Plans and Tasks that have been completed, analyzed, and recorded. `Done` ends the grammar and is not a Phase: the iteration is over and control is with the user.
+Report what happened to the user, then remove state related to Plans and Tasks that have been completed, analyzed, and recorded. `Done` ends the grammar and is not a Phase: the iteration is over and control is with the user. `praxis-flow-clear-state` is the last tool call of `praxis-flow-report`, after `praxis-flow-verify-state` confirms the iteration is complete.
 
 ### Phase State
 

@@ -24,6 +24,10 @@ Approved -> Actualized
 [ Analyzed | Bypassed ] -> Cleared
 ```
 
+## Stage Promotion
+
+Promotion through Flow State stages happens as each stage's named `praxis-flow-` skills progress through a flow iteration.
+
 ## Stage 1: Created
 
 Anticipated outcomes are documented in `.praxis/state/predictions/`
@@ -35,14 +39,14 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-predict`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
-`Approved`:
+`Rejected`:
 - `praxis-flow-discern`
 
-`Rejected`:
+`Approved`:
 - `praxis-flow-discern`
 
 ## Stage 2: Rejected
@@ -57,7 +61,7 @@ Source stages and the skills that transition into this stage:
 `Created`:
 - `praxis-flow-discern`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -75,7 +79,7 @@ Source stages and the skills that transition into this stage:
 `Created`:
 - `praxis-flow-discern`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -93,7 +97,7 @@ Source stages and the skills that transition into this stage:
 `Approved`:
 - `praxis-flow-act`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -114,7 +118,7 @@ Source stages and the skills that transition into this stage:
 `Actualized`:
 - `praxis-flow-analyze`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -132,7 +136,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-decompose`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 

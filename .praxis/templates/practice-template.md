@@ -29,9 +29,12 @@ Confidence: [ Confidence Level ]
 
 ## Domain Alignment
 
-Aligned
-- [ List of aligned domain items ]
+Reinforcing:
+- [ Names of Domain Items ]
 
-Unaligned
-- [ List of unaligned domain items ]
+Ambiguous:
+- [ Names of Domain Items ]
+
+Contradictory:
+- [ Names of Domain Items ]
 

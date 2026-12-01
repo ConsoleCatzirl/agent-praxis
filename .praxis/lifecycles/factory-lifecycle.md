@@ -25,8 +25,8 @@ Retired -> [ Unstable | Cleared ]
 
 Allowed confidence levels for this Stage:
 
-- `Low`
-- `Medium`
+- Low
+- Medium
 
 ### Entry Paths
 
@@ -53,9 +53,9 @@ None -> [ Retired | Cleared ]
 
 Allowed confidence levels for this Stage:
 
-- `Medium`
-- `High`
-- `Complete`
+- Medium
+- High
+- Complete
 
 ### Entry Paths
 
@@ -86,7 +86,7 @@ A fall of confidence from Low to None is a retirement: the product moves from Un
 
 Allowed confidence levels for this Stage:
  
-- `Any`
+- Any
 
 ### Entry Paths
 
