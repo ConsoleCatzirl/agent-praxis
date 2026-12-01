@@ -5,11 +5,11 @@ A Plan is a list of Tasks to perform during Act
 
 ## Stages
 
-- `Proposed`
-- `Approved`
-- `Rejected`
-- `Completed`
-- `Bypassed`
+- Proposed
+- Approved
+- Rejected
+- Completed
+- Bypassed
 
 ## Stage Flow
 

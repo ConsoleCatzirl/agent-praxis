@@ -6,11 +6,11 @@ Every item progresses through stages based on the evidence supporting and/or con
 
 ## Stages
 
-- `Hypothesized`
-- `Evidenced`
-- `Established`
-- `Challenged`
-- `Debunked`
+- Hypothesized
+- Evidenced
+- Established
+- Challenged
+- Debunked
 
 ## Stage Flow
 
@@ -25,11 +25,11 @@ Challenged -> [ Evidenced | Established | Debunked ]
 Debunked -> Cleared
 ```
 
-## Stage 1: `Hypothesized`
+## Stage 1: Hypothesized
 
 An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need a major revision.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 
@@ -55,11 +55,11 @@ Medium -> Evidenced
 None -> Debunked
 ```
 
-## Stage 2: `Evidenced`
+## Stage 2: Evidenced
 
 The item is supported by multiple independent observations. It is plausible but not yet consistently confirmed. The item may need refinement, or may be under review after refinement.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 
@@ -89,7 +89,7 @@ Grammar describing the allowed transitions out of this stage for each confidence
 
 The item has been confirmed repeatedly with no significant contradictions. It is treated as reliable for anticipation and decision-making.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 
@@ -120,7 +120,7 @@ Grammar describing the allowed transitions out of this stage for each confidence
 
 Contradicting evidence has appeared. The item is under review — it may be revised, or the contradiction may be explained away.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 
@@ -150,7 +150,7 @@ None -> Debunked
 
 The item has been discarded as no longer supported (abandoned) based on new evidence or user request.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 

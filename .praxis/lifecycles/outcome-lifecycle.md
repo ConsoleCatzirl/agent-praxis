@@ -5,9 +5,9 @@ An Outcome is the list of effects and results from performing a Plan.
 
 ## Stages
 
-- `Actualized`
-- `Analyzed`
-- `Bypassed`
+- Actualized
+- Analyzed
+- Bypassed
 
 ## Stage Flow
 

@@ -4,10 +4,10 @@ This document defines the assertion-based lifecycle stages.
 
 ## Stages
 
-- `Proposed`
-- `Asserted`
-- `Questioned`
-- `Abandoned`
+- Proposed
+- Asserted
+- Questioned
+- Abandoned
 
 ## Stage Flow
 
@@ -25,7 +25,7 @@ Abandoned -> Cleared
 
 Stage promotion happens through the skill `praxis-promote-${item-or-product}` for that domain item or factory product.
 
-## Stage 1: `Proposed`
+## Stage 1: Proposed
 
 An item has been identified, but it's importance or validity is in question.
 The item is informative, but not required.
@@ -56,13 +56,13 @@ High -> Asserted
 None -> Abandoned
 ```
 
-## Stage 2: `Asserted`
+## Stage 2: Asserted
 
 The item is asserted and enforced.
 Violations trigger immediate notification and remediation.
 Exceptions required documented rationale.
 
-### Confidence
+### Confidence Levels
 
 Allowed confidence levels for this Stage:
 
@@ -88,7 +88,7 @@ Medium -> Questioned
 None -> Abandoned
 ```
 
-## Stage 3: `Questioned`
+## Stage 3: Questioned
 
 The item is under review for correctness, importance, and fitness.
 The item is informative, but not enforced.
@@ -119,7 +119,7 @@ High -> Asserted
 None -> Abandoned
 ```
 
-## Stage 4: `Abandoned`
+## Stage 4: Abandoned
 
 The item is deemed incorrect, unimportant, or unfit, with stated rationale.
 The item or it's rationale remains useful for arbitrary synthesis.

@@ -5,12 +5,12 @@ Predictions are anticipations of task outcomes made during the Plan phase.
 
 ## Stages
 
-- `Created`
-- `Approved`
-- `Rejected`
-- `Actualized`
-- `Analyzed`
-- `Bypassed`
+- Created
+- Approved
+- Rejected
+- Actualized
+- Analyzed
+- Bypassed
 
 ## Stage Flow
 
@@ -108,7 +108,10 @@ Anticipated and Actualized outcomes (or rejection reason) have been compared and
 
 Source stages and the skills that transition into this stage:
 
-`[ Rejected | Analyzed]`:
+`Rejected`:
+- `praxis-flow-analyze`
+
+`Actualized`:
 - `praxis-flow-analyze`
 
 ### Exit Skills 

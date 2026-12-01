@@ -2,27 +2,26 @@
 description: template for `.praxis/lifecycles/confidence-lifecycle.md`.
 ---
 
-# Confidence Lifecycle
+# Confidence Level Lifecycle
 
-## Stages
+## Levels
 
-- [ List of Stages ]
+- [ List of Levels ]
 
-## Stage Flow
+## Level Flow
 
-[ State-Machine Grammar, fenced as a code block. Each line has a stage or set of stages, followed by `->`, and then another stage or set of stages. Each line only has one `->`. ]
+[ State-Machine Grammar, fenced as a code block. Each line has a level or set of levels, followed by `->`, and then another level or set of levels. Each line only has one `->`. ]
 
-## Stage N: [ Stage ]
+## Level N: [ Level ]
 
-[ Brief description of what it means to be in this stage ]
+[ Brief description of what it means to be at this level ]
 
 **Entry Levels:**
 
-[ Previous Level ]\:
+[ Previous Level ]\: (when the entry comes from a level, else no label)
 - [ trigger actions, e.g. create/refine/promote skills ]
 
 **Exit Levels:**
 
 [ Target Level ]\:
 - [ trigger actions, e.g. promotion skills ]
-

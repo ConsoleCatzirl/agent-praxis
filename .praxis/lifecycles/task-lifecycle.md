@@ -4,10 +4,10 @@ Tasks are created by `praxis-flow-decompose` in the Plan phase of the Praxis Flo
 
 ## Stages
 
-- `Identified`
-- `Approved`
-- `Rejected`
-- `Completed`
+- Identified
+- Approved
+- Rejected
+- Completed
 
 ## Stage Flow
 
@@ -35,10 +35,12 @@ Target stages and the skills that transition out of this stage:
 
 `Approved`:
 - `praxis-flow-plan`
+- `praxis-flow-discern`
 
 `Rejected`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
+- `praxis-flow-discern`
 
 ## Stage 1: Approved
 
@@ -86,6 +88,8 @@ Tasks will not be performed.
 Source stages and the skills that transition into this stage:
 
 `Identified`:
+- `praxis-flow-plan`
+- `praxis-flow-predict`
 - `praxis-flow-discern`
 
 ### Exit Skills 

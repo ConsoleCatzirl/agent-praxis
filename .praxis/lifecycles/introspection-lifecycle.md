@@ -4,7 +4,7 @@ An introspection's item in `.praxis/tracking/introspections/` holds its scope ma
 
 ## Stages
 
-- `Recorded`
+- Recorded
 
 ## Stage Flow
 

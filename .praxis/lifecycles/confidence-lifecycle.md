@@ -23,7 +23,7 @@ Complete -> [ Medium | High ]
 None -> [ Low ]
 ```
 
-## Level 1: `None`
+## Level 1: None
 
 Do not trust. Do not use. Considered harmful.
 
@@ -32,17 +32,17 @@ Correlation with multiple harmful outcomes.
 Strong correlation with detrimental outcomes.
 Heavily contradicted by other domain items.
 
-**Entry Paths:**
+**Entry Levels:**
 
 `[ Low | Medium ]`:
 - Harmful Outcomes from two independent Plans
 
-**Exit Paths:**
+**Exit Levels:**
 
 `Low`:
 - Reframe item or redesign product
 
-## Level 2: `Low`
+## Level 2: Low
 
 Low confidence in benefit or usefulness.
 
@@ -51,7 +51,7 @@ May be directly contradicted by evidence.
 May have numerous contradictiory domain items.
 May have limited evidence.
 
-**Entry Paths:**
+**Entry Levels:**
 
 `New`:
 - Subject newly created by the agent.
@@ -60,7 +60,7 @@ May have limited evidence.
 - Subject has resulted in harmful outcomes
 - Subject has resulted in detrimental outcomes 3 revisions in a row.
 
-**Exit Paths:**
+**Exit Levels:**
 
 `None`:
 - Harmful outcomes
@@ -71,7 +71,7 @@ May have limited evidence.
 - repeated use without detrimental or harmful outcomes
 - user request
 
-## Level 3: `Medium`
+## Level 3: Medium
 
 New or refined items with minimal information.
 `Medium` confidence in accurate or helpful outcomes.
@@ -79,7 +79,7 @@ May correlate with accurate outcomes, occassional detrimental outcomes.
 Potential ambiguity or contradiction with other domain items.
 No correlated harmful outcomes.
 
-**Entry Paths:**
+**Entry Levels:**
 
 `New`:
 - Subject newly created by the user.
@@ -90,7 +90,7 @@ No correlated harmful outcomes.
 `[ High | Complete ]`:
 - Subject has caused detrimental outcomes
 
-**Exit Paths:**
+**Exit Levels:**
 
 `None`:
 - Repeated harmful outcomes
@@ -101,7 +101,7 @@ No correlated harmful outcomes.
 `High`:
 - Repeated use without any detrimental or harmful outcomes
 
-## Level 4: `High`
+## Level 4: High
 
 Suitable for use without extra verification.
 
@@ -109,11 +109,11 @@ Strong correlation with accurate outcomes.
 Correlation with multiple helpful outcomes.
 Low ambiguity with other domain items.
 
-**Entry Paths:**
+**Entry Levels:**
 - repeated use without any unanticipated outcomes
 - User request or direct statement
 
-**Exit Paths:**
+**Exit Levels:**
 
 `Low`:
 - Any harmful outcomes
@@ -126,7 +126,7 @@ Low ambiguity with other domain items.
 `Complete`:
 - Numerous uses without any unanticipated outcomes
 
-## Level 5: `Complete`
+## Level 5: Complete
 
 Complete Confidence. Exhaustively verified with no known failure modes. Behavior is fully predictable. Reserved for items with extensive, consistent track records. Fewer confidence updates required.
 
@@ -136,11 +136,11 @@ Minimal correlation with detrimental outcomes.
 Highly reinforced and reinforcing.
 Minimal contradictory domain items.
 
-**Entry Paths:**
+**Entry Levels:**
 
 - numerous uses without any unanticipated outcomes
 
-**Exit Paths:**
+**Exit Levels:**
 
 `Medium`:
 - Any harmful outcomes

@@ -4,9 +4,9 @@ Analyses are created, processed, and then cleared.
 
 ## Stages
 
-- `Created`
-- `Processed`
-- `Bypassed`
+- Created
+- Processed
+- Bypassed
 
 ## Stage Flow
 
@@ -22,7 +22,7 @@ Processed -> Cleared
 
 Promotion through Flow State stages happens as each stage's named `praxis-flow-` skills progress through a flow iteration.
 
-## Stage 1: `Created`
+## Stage 1: Created
 
 An analysis has been recorded.
 
@@ -40,7 +40,7 @@ Target stages and the skills that transition out of this stage:
 `Processed`:
 - `praxis-flow-learn`
 
-## Stage 2: `Processed`
+## Stage 2: Processed
 
 Analysis updates have been applied.
 
@@ -48,7 +48,10 @@ Analysis updates have been applied.
 
 Source stages and the skills that transition into this stage:
 
-`[ Created | Bypassed ]`:
+`Created`:
+- `praxis-flow-learn`
+
+`Bypassed`:
 - `praxis-flow-learn`
 
 ### Exit Skills
@@ -58,7 +61,7 @@ Target stages and the skills that transition out of this stage:
 `Cleared`:
 - `praxis-flow-clear-state`
 
-## Stage 3: `Bypassed`
+## Stage 3: Bypassed
 
 A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
 

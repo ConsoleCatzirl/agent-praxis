@@ -4,9 +4,9 @@ Medium confidence belongs to both Unstable and Stable, with hysteresis: the stag
 
 ## Stages
 
-- `Unstable`
-- `Stable`
-- `Retired`
+- Unstable
+- Stable
+- Retired
 
 ## Stage Flow
 
@@ -19,7 +19,7 @@ Stable -> [ Unstable | Retired ]
 Retired -> [ Unstable | Cleared ]
 ```
 
-## Stage 1: `Unstable`
+## Stage 1: Unstable
 
 ### Confidence Levels
 
@@ -47,7 +47,7 @@ High -> Stable
 None -> [ Retired | Cleared ]
 ```
 
-## Stage 2: `Stable`
+## Stage 2: Stable
 
 ### Confidence Levels
 

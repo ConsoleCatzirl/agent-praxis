@@ -2,7 +2,7 @@
 
 ## Stages
 
-- `Tracked`
+- Tracked
 
 ## Stage Flow
 
