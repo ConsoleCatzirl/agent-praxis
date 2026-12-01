@@ -21,7 +21,7 @@ Find every structural defect in scope, fix the mechanical ones when the Plan all
 When the user asks for a structural assessment; as part of `praxis-flow-introspect` (its step 8, Cohesion and conformance, is the narrow form of this skill); after a restructure, a rename, or a carry-over. Run it as a Pattern (Assess Structure) inside a Plan.
 
 ## How it Works
-The sweeping checks are scripts; this skill runs them, reads what they report, and does the parts that need judgement: whether a reported defect is real, what its correct form is, and whether content belongs in another file. Each step is labelled with its complexity level (`.praxis/state/README.md`), so steps below Qualitative can move to scripts.
+The sweeping checks are scripts; this skill runs them, reads what they report, and does the parts that need judgement: whether a reported defect is real, what its correct form is, and whether content belongs in another file. Each step is labelled with its complexity level ([.praxis/factory/README.md](../../README.md)), so steps below Qualitative can move to scripts.
 
 ## Requirements
 `.praxis/` is a git repository (Environment: Praxis Is a Nested Git Repository). The scripts in [.praxis/factory/scripts/](../../scripts/) run with `python3 -I` from the project root.

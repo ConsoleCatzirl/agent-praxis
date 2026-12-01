@@ -71,6 +71,9 @@ When the same idea appears in several files, one of them owns it and the others 
 | The stages of an item and the moves between them | its lifecycle in [.praxis/lifecycles/](lifecycles/) |
 | The shape of a file | its template in [.praxis/templates/](templates/) |
 | The layout of a directory | that directory's `README.md` |
+| The complexity levels | [.praxis/factory/README.md](factory/README.md) |
+| The result types of an Analysis | [.praxis/state/analyses/README.md](state/analyses/README.md) |
+| The confidence levels | [.praxis/tracking/confidence/README.md](tracking/confidence/README.md); the moves between them are in [.praxis/lifecycles/confidence-lifecycle.md](lifecycles/confidence-lifecycle.md) |
 | How a step is carried out | the skill in [.praxis/factory/skills/](factory/skills/) |
 | Agent behavior in a project | the project's root `CLAUDE.md`, which points to the files above |
 
@@ -82,7 +85,7 @@ When the same idea appears in several files, one of them owns it and the others 
 
 [.praxis/lifecycles/](lifecycles/): the stages of every item, and the phases of the Flow itself ([.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md)). [.praxis/lifecycles/README.md](lifecycles/README.md) lists them by what they govern: domain items, factory products, state items, and tracking items.
 
-`state/`: the current run. Tasks, Plans, Predictions, Outcomes and Analyses, each with its list and directory; `state/README.md` defines the complexity levels and the result types. State is cleared at the end of every run, so git history is the record of past runs.
+`state/`: the current run. Tasks, Plans, Predictions, Outcomes and Analyses, each with its list and directory; [.praxis/factory/README.md](factory/README.md) defines the complexity levels and [.praxis/state/analyses/README.md](state/analyses/README.md) the result types. State is cleared at the end of every run, so git history is the record of past runs.
 
 [.praxis/templates/](templates/): one template per kind of file, including the templates for new lifecycles ([.praxis/templates/state-lifecycle-template.md](templates/state-lifecycle-template.md) for state items, [.praxis/templates/domain-lifecycle-template.md](templates/domain-lifecycle-template.md) for domain items and factory products, [.praxis/templates/confidence-lifecycle-template.md](templates/confidence-lifecycle-template.md) for the confidence lifecycle).
 

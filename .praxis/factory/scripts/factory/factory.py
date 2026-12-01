@@ -5,7 +5,7 @@ Usage (run as `python3 -I`): factory.py [--root ROOT] [--dry-run] COMMAND ...
       Scaffold a new product (TYPE: skill, script, agent, habit, hook, tool) from its template: both timestamps from the clock, Status
       Unstable, Confidence Low, the sections of the template with the purpose and the origin written and "To be written." elsewhere (a skill
       also gets `references/README.md`, an agent a definition stub), then list it and track it through `add-item.py --register`.
-      Refuses a name that exists, is listed or is tracked, and a complexity that is not a level of `state/README.md`. A skill takes its
+      Refuses a name that exists, is listed or is tracked, and a complexity that is not a level of `factory/README.md`. A skill takes its
       frontmatter description from --description (default: the purpose).
   touch TYPE NAME
       Set the modified timestamp of a product's README (or a Pattern's file) to now. A skill has none, and says so.

@@ -7,7 +7,7 @@ Confidence: Low
 
 ## Description
 
-The share of Analyses whose Result agrees with their own Surprises and Unfulfilled lines by the definitions of `.praxis/state/README.md`.
+The share of Analyses whose Result agrees with their own Surprises and Unfulfilled lines by the definitions of [.praxis/state/analyses/README.md](../../state/analyses/README.md).
 
 ## Metric
 

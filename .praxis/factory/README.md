@@ -22,17 +22,15 @@ All factory product types use the factory lifecycle at [.praxis/lifecycles/facto
 
 ## Factory Products and Complexity Levels
 
-Factory products should be right-sized to their complexity levels.
+Tasks, Plans, and factory products are categorized into one of these Complexity levels, a quality of the implementation and not of the end state. Factory products should be right-sized to their level. A Plan's level is the highest of the skills its steps name.
 
-**Regex**:
-For anything larger than simple substitutions, prioritize `sed` scripts calling `.sed` files, combined with `grep -E`, `find`, `head`, `tail`, `cut`, `sort`, and `tr` (not an exhaustive list). Python can use `pythonsed` for consuming `.sed` files. Perl or Raku can be used with extreme caution for complex cases (beware the potential of ambiguous statements in the grammar).
-
-**Mechanical**:
-Shell scripts with compound conditional statements, process substitution, and process redirection can be powerful.
-Alternatively, Python scripts and/or libraries can easily be consumed by structural Python scripts.
-
-**Structural**:
-Prioritize Python for scripts that require data structures. Use `numpy` and/or `pandas` for advanced cases.
-
-**Qualitative**:
-Create a skill when qualitative assessment is required.
+1. **Trivial**: Descriptions, explanations, Q&A, request for conversation.
+   No factory product is needed.
+2. **Regex**: Can be completed using globs, pcre, sed, or awk.
+   For anything larger than simple substitutions, prioritize `sed` scripts calling `.sed` files, combined with `grep -E`, `find`, `head`, `tail`, `cut`, `sort`, and `tr` (not an exhaustive list). Python can use `pythonsed` for consuming `.sed` files. Perl or Raku can be used with extreme caution for complex cases (beware the potential of ambiguous statements in the grammar).
+3. **Mechanical**: Compound statements; lists of commands; glue code.
+   Shell scripts with compound conditional statements, process substitution, and process redirection can be powerful. Alternatively, Python scripts and/or libraries can easily be consumed by structural Python scripts.
+4. **Structural**: Requires the use of data structures.
+   Prioritize Python for scripts that require data structures. Use `numpy` and/or `pandas` for advanced cases.
+5. **Qualitative**: Requires qualitative assessment or judgement.
+   Create a skill when qualitative assessment is required.

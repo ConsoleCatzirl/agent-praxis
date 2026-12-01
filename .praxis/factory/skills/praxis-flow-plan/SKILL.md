@@ -33,7 +33,7 @@ Tasks in `.praxis/state/tasks.md`
 ## Procedure
 
 1. Read each Task in `.praxis/state/tasks/${task}.md`.
-2. For any Identified Trivial Tasks (`.praxis/state/README.md`, "Complexity Levels"; a Task asking for falsifiable synthesis or analysis is never Trivial, even when the answer is only conversation), run `python3 -I .praxis/factory/scripts/state/state.py bypass "<Plan Name>" "<Task>"...`: it creates a Bypassed Plan listing them at Trivial, its Bypassed Prediction and Bypassed Outcome, and marks the Tasks Approved, then Completed. Then complete the Tasks (the answer, the explanation) and write what was done into the Outcome.
+2. For any Identified Trivial Tasks (`.praxis/factory/README.md`, "Factory Products and Complexity Levels"; a Task asking for falsifiable synthesis or analysis is never Trivial, even when the answer is only conversation), run `python3 -I .praxis/factory/scripts/state/state.py bypass "<Plan Name>" "<Task>"...`: it creates a Bypassed Plan listing them at Trivial, its Bypassed Prediction and Bypassed Outcome, and marks the Tasks Approved, then Completed. Then complete the Tasks (the answer, the explanation) and write what was done into the Outcome.
 3. Read the following files if they are not already in context:
    - `.praxis/{domains,factory}/*md`
 4. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.

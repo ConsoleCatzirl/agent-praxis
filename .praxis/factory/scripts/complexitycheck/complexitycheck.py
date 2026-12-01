@@ -1,7 +1,7 @@
 """complexitycheck.py: check complexity levels, habits, and which skills implement which Patterns, without judgement.
 
 Usage (run as `python3 -I`): complexitycheck.py [--root ROOT] [--verbose]
-The rules (`state/README.md`, "Complexity Levels"; the rules Every Habit Step MUST Name a Factory Product Other Than a Skill or
+The rules (`factory/README.md`, "Factory Products and Complexity Levels"; the rules Every Habit Step MUST Name a Factory Product Other Than a Skill or
 Agent, and Every Pattern MUST Be Implemented by at Least One Skill):
 - Each product declares its level: a skill in the `complexity:` of its `SKILL.md` frontmatter; a script, agent, hook, tool or
   habit in the `Complexity:` of its README. A product with none is reported, not assumed.

@@ -8,7 +8,7 @@ parent, and its commits are those after the previous `Clear state`. For each run
 - the Plans by status, the Plans revised (a Rejected Plan with a note beginning `Revise:`), and the revision chains
   whose first Plan was not revised (First-Pass Plan Approval);
 - the Analysis Results, the Surprises, and the Analyses whose Result agrees with their own Surprises and Unfulfilled
-  lines by the definitions of `state/README.md` (Result Consistency);
+  lines by the definitions of `state/analyses/README.md` (Result Consistency);
 - the items missing a field their template requires;
 - the rows of `tracking/confidence/*.csv` changed in the run, and the lines added to `tracking/signals/*.md` (Tracking Freshness);
 - the Flow stages with a commit of their own, and the commits that fold several stages (Stage Commits);
@@ -91,12 +91,12 @@ TYPES = ("Accurate", "Helpful", "Inaccurate", "Incomplete", "Harmful")
 
 
 def types(result):
-    """The Result types an Analysis lists, comma-separated (`state/README.md`, "List of Result Types")."""
+    """The Result types an Analysis lists, comma-separated (`state/analyses/README.md`, "Result Types")."""
     return [t.split()[0] for t in result.split(",") if t.strip()] if result else []
 
 
 def consistent(result, surprises, unfulfilled):
-    """By `state/README.md`: Accurate alone, with neither Surprises nor Unfulfilled; otherwise Incomplete is listed
+    """By `state/analyses/README.md`: Accurate alone, with neither Surprises nor Unfulfilled; otherwise Incomplete is listed
     exactly when something is Unfulfilled, and Helpful, Inaccurate or Harmful exactly when there are Surprises."""
     ts, s, u = set(types(result)), bool(surprises), bool(unfulfilled)
     if not ts or not ts <= set(TYPES):
