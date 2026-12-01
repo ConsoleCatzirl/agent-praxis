@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-predict
 description: Predict anticipated outcomes for the current Plan
-confidence: Low
+confidence: High
 complexity: Qualitative
 ---
 
@@ -32,9 +32,9 @@ One or more Proposed Plans
 
 ## Procedure
 
-As each Plan is created or revised:
-1. Assess the Plan's procedure and list the expected outcomes and side-effects.
-2. Create the Prediction in `.praxis/state/predictions`.
+1. Start as each Plan is created or revised, and do the steps below for each.
+2. Assess the Plan's procedure and list the expected outcomes and side-effects.
+3. Create the Prediction with `python3 -I .praxis/factory/scripts/state/state.py` `new prediction "<Plan Name>"` (in `.praxis/state/predictions/`) and write them into it; Discern changes its status with `set prediction`.
 
 ## Output
 

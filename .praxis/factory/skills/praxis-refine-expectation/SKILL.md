@@ -3,6 +3,8 @@ name: praxis-refine-expectation
 description: Revise an existing expectation in `.praxis/domains/expectations/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when a expectation needs new wording, new evidence, a changed confidence, or to be abandoned.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Propagate a Rule Through Documents
 ---
 
 # Skill: Praxis Refine Expectation
@@ -41,17 +43,17 @@ The expectation's name and the reason for the change, with any evidence.
 4. Edit the file. Update the `modified` timestamp with `date -Iseconds`, leave `created` alone, and keep every template heading.
 5. If the change was a major revision of an item at Medium or higher, lower its confidence to what the lifecycle allows for a revised item (Low or Medium) unless the user directs otherwise.
 6. Re-check Domain Alignment: every referenced item must still exist, and re-read the items that mention this expectation in their own alignment. Update any that no longer agree, and record a new contradiction as a contradiction, not as a silent edit.
-7. Update the item's row in [.praxis/tracking/confidence/expectations.csv](../../../tracking/confidence/expectations.csv) (confidence,lifecycle,details,name) so it matches the file. When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
+7. Update the item's row in [.praxis/tracking/confidence/expectations.csv](../../../tracking/confidence/expectations.csv) (confidence,lifecycle,details,name) so it matches the file. When the confidence or stage changes, `python3 -I .praxis/factory/scripts/promote/promote.py` writes the file and the row together and refuses a move the lifecycles do not give.
 8. If the name changed, update the link in [.praxis/domains/expectations.md](../../../domains/expectations.md).
 9. Propagate the change when it altered what the expectation says or what it is called (not for a pure typo). Do this by search, not by memory:
    1. State the change in one sentence, with who decided it and when.
-   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
+   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` ([.praxis/lifecycles/flow-lifecycle.md](../../../lifecycles/flow-lifecycle.md), `CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
    3. Keep one definition: this expectation. Every other document says it in one line or points here.
    4. Change each other document with an exact replacement that fails if the old text is not there, so a stale or already-changed document is noticed and not skipped.
    5. Search again for the old wording; the result is empty except where history is kept on purpose. List what remains and why.
    6. Walk a case through the changed text: take a real instance (this run's own state files, or a past case) and follow the new wording step by step. Fix what the walk finds.
-   7. Check that the list entry, template sections, statuses and alignment references still hold, and that no check that passed before now fails.
-10. Commit the file, the confidence row and the propagation edits as one logical change per concern with `git`, giving the reason and who decided it in the message. Record in the Outcome which documents were changed and which were left on purpose.
+   7. Run `python3 -I .praxis/factory/scripts/checks/checks.py`: it must exit 0 (hygiene, tmplcheck and statuscheck are among its checks).
+10. Commit the file, the confidence row and the propagation edits as one logical change per concern with `git -C .praxis`, giving the reason and who decided it in the message. Record in the Outcome which documents were changed and which were left on purpose.
 
 ## Output
 A revised expectation file, with its list entry, confidence row and neighbors consistent, and a commit.

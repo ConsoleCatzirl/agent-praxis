@@ -1,7 +1,7 @@
 # Pattern: Assess Structure
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-21T00:16:10-08:00
+Pattern modified: 2026-11-24T13:28:01-08:00
 
 Status: Hypothesized
 
@@ -13,7 +13,7 @@ Check that links and paths resolve, files follow their templates, lifecycles are
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,7 +23,9 @@ When the user asks for this assessment, inside introspection, or after a restruc
 
 Run the mechanical checks of cohesion, links, references, templates, lifecycles and file locations, then read what they flag: decide which file owns each piece of content, confirm or drop each finding, and triage every finding.
 
-1. Skill: `praxis-assess-structure` (a structural assessment of `.praxis/` and the projects)
+## Implementing Skills
+
+- praxis-assess-structure: a structural assessment of `.praxis/` and the projects
 
 ## Conditions for Revision
 
@@ -31,12 +33,12 @@ Its skill or scripts change how they run, or an assessment misses a defect of it
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Introspect
 
 ## Domain Alignment
 

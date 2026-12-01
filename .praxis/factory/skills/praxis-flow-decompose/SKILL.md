@@ -1,8 +1,10 @@
 ---
 name: praxis-flow-decompose
 description: Decompose user prompt into tasks
-confidence: Low
+confidence: High
 complexity: Qualitative
+implements:
+  - Propose a Design in Conversation, Then Run It as a Flow Task
 ---
 
 # Skill: Praxis Decompose
@@ -33,10 +35,10 @@ Coherent user prompt
 ## Procedure
 
 1. Read the following files if they aren't already in context:
-  - `.praxis/state/README.md`
-  - [.praxis/factory/README.md](../../README.md)
+   - `.praxis/state/README.md`
+   - [.praxis/factory/README.md](../../../.praxis/factory/README.md)
 2. Identify all Tasks contained in the user prompt, asking the user for any needed clarity.
-3. Create an item in `.praxis/state/tasks/` for each Identified Task using the template [.praxis/templates/task-template.md](../../../templates/task-template.md).
+3. Create each Identified Task with `python3 -I .praxis/factory/scripts/state/state.py` `new task "<name>"` (it builds the file in `.praxis/state/tasks/` from [.praxis/templates/task-template.md](../../../.praxis/templates/task-template.md), sets the status from the lifecycle, and lists it), and write the criteria, purpose, and notes into the file.
 
 ## Output
 

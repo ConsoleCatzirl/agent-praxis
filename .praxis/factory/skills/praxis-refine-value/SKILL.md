@@ -3,6 +3,8 @@ name: praxis-refine-value
 description: Revise an existing value in `.praxis/domains/values/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a value needs new wording, new rationale, a changed confidence, or to be abandoned.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Propagate a Rule Through Documents
 ---
 
 # Skill: Praxis Refine Value
@@ -44,13 +46,13 @@ The value's name and the reason for the change, with any evidence.
 8. If the name changed, update the link in [.praxis/domains/values.md](../../../domains/values.md).
 9. Propagate the change when it altered what the value says or what it is called (not for a pure typo). Do this by search, not by memory:
    1. State the change in one sentence, with who decided it and when.
-   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` (`CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
+   2. Search the current tree for the old wording and its neighbors (inflections, synonyms, field names, the routes and callers that reach it, and the prose that states it, not only its syntax) across `.praxis/` ([.praxis/lifecycles/flow-lifecycle.md](../../../lifecycles/flow-lifecycle.md), `CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave `state/` and git history alone, since they record what was true then). List each document and line. If the change is part of a Plan, run this search before the Plan is reviewed and name every line in the Plan; say in the Prediction that the list shows the places found, not that it is complete.
    3. Keep one definition: this value. Every other document says it in one line or points here.
    4. Change each other document with an exact replacement that fails if the old text is not there, so a stale or already-changed document is noticed and not skipped.
    5. Search again for the old wording; the result is empty except where history is kept on purpose. List what remains and why.
    6. Walk a case through the changed text: take a real instance (this run's own state files, or a past case) and follow the new wording step by step. Fix what the walk finds.
-   7. Check that the list entry, template sections, statuses and alignment references still hold, and that no check that passed before now fails.
-10. Commit the file and the propagation edits as one logical change per concern with `git`, giving the reason and who decided it in the message. Record in the Outcome which documents were changed and which were left on purpose.
+   7. Run `python3 -I .praxis/factory/scripts/checks/checks.py`: it must exit 0 (hygiene, tmplcheck and statuscheck are among its checks).
+10. Commit the file and the propagation edits as one logical change per concern with `git -C .praxis`, giving the reason and who decided it in the message. Record in the Outcome which documents were changed and which were left on purpose.
 
 ## Output
 A revised value file, with its list entry and neighbors consistent, and a commit.

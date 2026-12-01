@@ -1,7 +1,7 @@
 # Pattern: Self-Reflect
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-21T01:10:20-08:00
+Pattern modified: 2026-11-22T13:47:19-08:00
 
 Status: Hypothesized
 
@@ -13,7 +13,7 @@ Assess the agent's recent behavior, or a focus the owner names, over a bounded w
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,7 +23,9 @@ The owner asks the agent to reflect, or a surprise, correction, or harmful outco
 
 Fix a window and a focus; compare what was predicted with what happened; check the agent's behaviour against the domains and the Flow, and the rationale behind it; check the confidence of the products used; triage each finding into fix now, propose, or note; report briefly, leading with what went wrong.
 
-1. Skill: `praxis-flow-self-review` (an ad-hoc assessment of recent behaviour)
+## Implementing Skills
+
+- praxis-flow-self-review: an ad-hoc assessment of recent behaviour
 
 ## Conditions for Revision
 
@@ -31,12 +33,12 @@ Fix a window and a focus; compare what was predicted with what happened; check t
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Introspect
 
 ## Domain Alignment
 

@@ -42,10 +42,10 @@ The item, the proposed move, and the evidence (state files, commits, or user sta
 ## Procedure
 1. Read the item, [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md) if they are not already in context.
 2. Match the evidence to a row of the table. If no row matches, stop: the item does not move.
-3. Check the move: the stage move is an edge of the Stage Flow in [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), the confidence move is a path in [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and the new stage allows the new confidence. If any check fails, stop.
-4. For a move into Asserted, Abandoned, or Cleared, judge case by case whether the owner's word is needed (`CLAUDE.md`, "Domain and Tracking Changes"). Present a contradiction between Asserted items as thesis, antithesis, and a proposed synthesis ([.praxis/glossary.md](../../../glossary.md)) before abandoning either.
-5. Record the evidence in the item (through `praxis-refine-<domain>`), then write the new Status, Confidence and `modified` time into the item. For Cleared, remove the file with `git rm` and delete its entry in `.praxis/domains/${domain}.md`.
-6. Commit as one logical change; for Cleared, git history is the record.
+3. Dry-run the move with `python3 -I .praxis/factory/scripts/promote/promote.py` `--dry-run <kind> "<name>" --status <stage> --confidence <level>`: it refuses a stage move the lifecycle does not give, a confidence move the confidence lifecycle does not give, and a confidence the stage does not allow.
+4. For a move into Asserted, Abandoned, or Cleared, judge case by case whether the owner's word is needed (`CLAUDE.md`). Present a contradiction between Asserted items as thesis, antithesis, and a proposed synthesis ([.praxis/glossary.md](../../../glossary.md)) before abandoning either.
+5. Record the evidence in the item (through `praxis-refine-<domain>`), then run the move without `--dry-run`: it writes Status, Confidence and the `modified` time. For Cleared, which the script refuses, remove the file with `git rm` and delete its entry in `.praxis/domains/${domain}.md`.
+6. Commit as one logical change with `git -C .praxis`; for Cleared, git history is the record.
 
 ## Output
 An item at its new stage and confidence, with its evidence recorded, and a commit.

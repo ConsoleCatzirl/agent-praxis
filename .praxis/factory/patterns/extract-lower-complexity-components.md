@@ -1,11 +1,11 @@
 # Pattern: Extract Lower-Complexity Components
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-22T11:20:59-08:00
+Pattern modified: 2026-11-22T13:47:19-08:00
 
 Status: Hypothesized
 
-Confidence: Low
+Confidence: Medium
 
 ## Description
 
@@ -13,7 +13,7 @@ Move a part of a factory product that needs a lower complexity level than its pr
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,7 +23,9 @@ A Plan names a product with a part below its level, or a search over the factory
 
 Rate the steps of the products in scope; record each part that needs a lower level than its product gives it as a candidate; for each candidate chosen, create the product at the part's level, have the original run it and declare its level again, and check the levels. With no candidate chosen, the search alone is the result.
 
-1. Skill: `praxis-find-lower-complexity-components` (the search, and the choice of what to extract)
+## Implementing Skills
+
+- praxis-find-lower-complexity-components: the search, and the choice of what to extract
 
 ## Conditions for Revision
 
@@ -31,12 +33,13 @@ An extraction leaves the original product harder to follow or to run than before
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Create a Praxis Component
+- Pattern: Refine a Praxis Component
 
 ## Domain Alignment
 

@@ -3,6 +3,8 @@ name: praxis-interview-owner
 description: Put the open questions of a document to the owner in batches of choice prompts, record each answer in the document, and keep its open-question list in step. Use when a document has more open questions than one prompt holds and the answers are the owner's to give.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Interview the Owner Through Choice Prompts
 ---
 
 # Skill: Praxis Interview Owner
@@ -78,3 +80,7 @@ The document holds a question as open that the owner answered.
 
 Solution:
 Re-read the conversation, write the answer into the document, and save after every batch from then on.
+
+## Notes
+
+None yet.

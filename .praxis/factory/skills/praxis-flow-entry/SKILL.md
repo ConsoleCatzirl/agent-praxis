@@ -1,7 +1,7 @@
 ---
 name: praxis-flow-entry
 description: Prompt entry-point for determing current Flow stage
-confidence: Low
+confidence: High
 complexity: Qualitative
 ---
 
@@ -27,19 +27,9 @@ User prompt and current state
 
 ## Procedure
 
-First match of:
-- If all current live state is empty, continue to `praxis-flow-decompose`.
-- If all current live state is in its final status state and there are no uncommitted changes to `.praxis/`, then clear the state using `praxis-flow-clear-state` and continue to `praxis-flow-decompose`.
-- If the only defined state are Tasks, continue to `praxis-flow-plan`.
-- If the only defined state are Tasks and Plans, continue to `praxis-flow-predict`.
-- If the only defined state are Tasks, Plans, and Predictions, and at least one Prediction or Plan is neither Approved nor Rejected, then continue to `praxis-flow-discern`.
-- If at least one Plan is Approved and all other Plans are either Approved or Rejected, continue to `praxis-flow-act`.
-- If all Plans are Rejected, continue to `praxis-flow-analyze`.
-- If all Plans have actualized Outcomes, continue to `praxis-flow-analyze`.
-- If all actualized Plans and Outcomes have associated Analyses, continue to `praxis-flow-learn`.
-- If all Analyses are Processed, continue to `praxis-flow-record`.
-
-Any other cases should be evaluated case-by-case.
+1. Read the Tasks' statuses with `python3 -I .praxis/factory/scripts/state/state.py list task`. If the prompt brings a new request (not an answer to a question the Flow asked, nor a request to continue) while some Tasks are neither Completed nor Rejected, continue to `praxis-flow-decompose` for the new request; `praxis-flow-plan` then plans or rejects every open Task, old and new.
+2. Otherwise run `python3 -I .praxis/factory/scripts/state/state.py next` and continue with the skill it prints. It decides the other cases from the statuses of the state items and whether `.praxis/` has uncommitted changes (the cases are listed in its docstring): empty state (Decompose); all items in a stage that is cleared with nothing uncommitted (Record, then Report, which clears the state, so that a run re-entered after Learn is still recorded and reported; a new request is decomposed after that); only Tasks, or a Task in no Plan, such as one Learn wrote for an issue in the automation's output (Plan); a Plan waiting for Predict or Discern; an Approved Plan and none waiting (Act); all Plans Rejected, or an Outcome with no Analysis (Analyze); Analyses not all Processed (Learn); all Processed (Record).
+3. If it prints `none`, evaluate the state case by case, and say in the next stage's record which stage was chosen and why.
 
 ## Output
 None

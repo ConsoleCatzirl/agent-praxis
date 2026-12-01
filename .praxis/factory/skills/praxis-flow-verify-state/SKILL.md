@@ -1,8 +1,10 @@
 ---
 name: praxis-flow-verify-state
 description: Verify current praxis state
-confidence: Low
+confidence: High
 complexity: Structural
+implements:
+  - Verify Praxis State
 ---
 
 # Skill: Praxis Verify State
@@ -12,9 +14,6 @@ Determine the state of the current flow iteration.
 ## Origin
 Praxis Template
 
-## Description
-Read the contents of `.praxis/state/` and report on its state.
-
 ## Purpose
 Verify understanding of the current iteration state.
 
@@ -22,7 +21,7 @@ Verify understanding of the current iteration state.
 Iteration state needs to be confirmed.
 
 ## How it Works
-The skill reads the status of every state item, checks each against the stages its lifecycle allows at the end of a run, and checks that `.praxis/` has nothing uncommitted. It changes nothing.
+Run `state.py check complete`, which reads every state item against its lifecycle, and check that `.praxis/` has nothing uncommitted.
 
 ## Requirements
 None
@@ -32,17 +31,10 @@ None
 
 ## Procedure
 
-1. Read the Status of each state domain item, and if there aren't any then report that state is cleared.
-2. If any of the following verifications fail, stop and provide a summary of in-progress Tasks and Plans.
-3. Verify every Task is Completed or Rejected.
-4. Verify every Plan is Completed or Bypassed.
-5. Verify every Plan has a Prediction.
-6. Verify every Prediction is Analyzed or Bypassed.
-7. Verify every Prediction has an Outcome and an Analysis.
-8. Verify every Outcome is Analyzed or Bypassed.
-9. Verify every Analysis is Processed or Bypassed.
-10. Verify all changes to `.praxis/` are committed.
-11. Report that the current iteration is verified complete.
+1. Run `python3 -I .praxis/factory/scripts/state/state.py check complete`. It prints `ok: no state items` when the state is cleared, `ok` when every item is in a stage its lifecycle clears from and every Plan has its Prediction and, unless it was Rejected, its Outcome and Analysis; otherwise one line per finding.
+2. Run `git -C .praxis status --porcelain` and check that it prints nothing: every change to `.praxis/` is committed.
+3. If either step reports anything, stop and summarize the in-progress Tasks and Plans from its findings and from `state.py list task` and `state.py list plan`.
+4. Report that the current iteration is verified complete, or that state is cleared.
 
 ## Output
 Current state of Tasks and Plans.

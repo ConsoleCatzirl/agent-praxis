@@ -1,7 +1,7 @@
 # Pattern: Track Confidence
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-20T22:07:39-08:00
+Pattern modified: 2026-11-22T13:47:19-08:00
 
 Status: Hypothesized
 
@@ -13,7 +13,7 @@ Add the subject of a new belief, expectation, or pattern to its confidence table
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,12 +23,14 @@ Whenever a subject of confidence (a belief, expectation, pattern, skill, script,
 
 When a belief, expectation, Pattern or factory product is created, give it its row in its confidence table at the level its entry path allows, and check that the rows and the items agree.
 
-1. Skill: `praxis-create-belief` (a belief)
-2. Skill: `praxis-create-expectation` (an expectation)
-3. Skill: `praxis-create-pattern` (a Pattern)
-4. Skill: `praxis-create-skill` (a skill)
-5. Skill: `praxis-create-script` (a script)
-6. Skill: `praxis-create-habit` (a habit)
+## Implementing Skills
+
+- praxis-create-belief: a belief
+- praxis-create-expectation: an expectation
+- praxis-create-pattern: a Pattern
+- praxis-create-skill: a skill
+- praxis-create-script: a script
+- praxis-create-habit: a habit
 
 ## Conditions for Revision
 
@@ -36,12 +38,12 @@ The confidence lifecycle or the tracking tables change.
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Add Domain Entry
 
 ## Domain Alignment
 

@@ -3,6 +3,8 @@ name: praxis-refine-tool
 description: Modify an existing tool in `.praxis/factory/tools/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a tool's behavior needs fixing or extending.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Refine a Praxis Component
 ---
 
 # Skill: Praxis Refine Tool
@@ -37,12 +39,12 @@ The tool's name and the reason for the change.
    - **Interface change** (arguments, output, exit codes): treat as a behavior change and find every caller with `grep -rn` in `.praxis/` first.
 4. If another factory product must change too, create a Task and a Plan for that change instead of editing it here.
 5. Make the change, then re-run the tool's recorded tests. Report any test that fails; do not weaken a test to make it pass.
-6. Update the README ([.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md); refresh `modified`, Status, Confidence): purpose, interface or behavior, tests, and conditions for revision.
-7. Update the row in [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) (`tool,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
+6. Update the README ([.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md); set `modified` with `python3 -I .praxis/factory/scripts/factory/factory.py touch tool ${tool}`; Status and Confidence move only through `promote.py`): purpose, interface or behavior, tests, and conditions for revision.
+7. Update the row in [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) (`tool,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`): When the confidence or stage changes, `python3 -I .praxis/factory/scripts/promote/promote.py` writes the file and the row together and refuses a move the lifecycles do not give.
    - A major revision of a tool at High lowers it to Medium (a minor or patch revision changes no confidence); it stays Stable, since the stage changes only when confidence leaves Medium (factory lifecycle).
    - An Unstable tool stays Unstable; lower its confidence one level if the change was a fix for a harmful outcome (see [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md)).
-   - Leave the plan and revision counts to Learn, which writes them from history: this change, once committed, raises its version by its kind, and only a major revision resets its current count.
-8. Stage the change and run the checks that Pattern: Refine a Praxis Component requires before a commit (the checks above and the tests of any staged script); on a failure, fix the cause and check again, and do not commit until it passes. Then commit the change, the README, and the tracking row as one logical change with `git`, giving the reason in the message. The commit carries the trailer of its kind: `Revision: breaking` for a major revision, `Revision: feature` for a minor one, and `Revision: fix` or none for a patch ([.praxis/glossary.md](../../../glossary.md), "Major revision").
+   - Leave the plan and revision counts to `plan-counts.py` (Learn writes them from history): this change, once committed, raises its version by its kind, and only a major revision resets its current count.
+8. Stage the change and run `python3 -I .praxis/factory/scripts/pre-commit-checks/pre-commit-checks.py` (the checks and the staged scripts' tests that Pattern: Refine a Praxis Component requires before a commit); on a failure, fix the cause and run it again, and do not commit until it passes. Then commit the change, the README, and the tracking row as one logical change with `git -C .praxis`, giving the reason in the message. The commit carries the trailer of its kind: `Revision: breaking` for a major revision, `Revision: feature` for a minor one, and `Revision: fix` or none for a patch ([.praxis/glossary.md](../../../glossary.md), "Major revision").
 
 ## Output
 A modified tool, retested, with an updated README and confidence row, and a commit.

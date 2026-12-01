@@ -1,7 +1,7 @@
 # Pattern: Assess Epistemics
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-21T00:16:10-08:00
+Pattern modified: 2026-11-24T13:28:01-08:00
 
 Status: Hypothesized
 
@@ -13,7 +13,7 @@ Check that each domain item is in the domain its content fits, find ambiguities 
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,7 +23,9 @@ When the user asks for this assessment, inside introspection, or after a restruc
 
 Run the mechanical checks of domain fit and of the alignment graph, then read what they flag and the pairs of items that overlap: decide whether each item sits in the domain its content fits, record each ambiguity and contradiction, compare the projects' commitments with the domains, read each factory product against the items it names, and triage every finding.
 
-1. Skill: `praxis-assess-epistemics` (an epistemic assessment of the domains and the factory)
+## Implementing Skills
+
+- praxis-assess-epistemics: an epistemic assessment of the domains and the factory
 
 ## Conditions for Revision
 
@@ -31,12 +33,12 @@ Its skill or scripts change how they run, or an assessment misses a defect of it
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Assess Semantics
 
 ## Domain Alignment
 

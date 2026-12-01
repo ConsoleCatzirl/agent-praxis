@@ -11,15 +11,13 @@ Status: [ Lifecycle Stage ]
 
 Confidence: [ Confidence Level ]
 
-Complexity: [ Complexity Level ]
-
 ## Description
 
 [ Detailed description of this pattern ]
 
 ## Origin
 
-[ What lead to creating this pattern? ]
+Praxis Template.
 
 ## Context
 
@@ -27,7 +25,11 @@ Complexity: [ Complexity Level ]
 
 ## Procedure
 
-1. [ orderned list of factory products ]
+[ General prose: what is done, in general, in this kind of situation, and in what order. No paths and no product names: the implementing skills say how. ]
+
+## Implementing Skills
+
+- [ skill name ]: [ the situation it implements this Pattern for ]
 
 ## Conditions for Revision
 
@@ -35,16 +37,16 @@ Complexity: [ Complexity Level ]
 
 ## Evidence Notes
 
-[ Summary of evidence supporting this pattern, or a note of lack of evidence ]
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- [ List of patterns with correlating condifence ]
+- [ List of patterns with correlating confidence ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:

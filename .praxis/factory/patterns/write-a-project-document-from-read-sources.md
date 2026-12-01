@@ -1,7 +1,7 @@
 # Pattern: Write a Project Document From Read Sources
 
-Pattern created: 2026-11-24T19:09:56-08:00
-Pattern modified: 2026-11-24T19:09:56-08:00
+Pattern created: 2026-11-24T12:45:19-08:00
+Pattern modified: 2026-11-24T12:45:19-08:00
 
 Status: Hypothesized
 
@@ -13,7 +13,7 @@ Write a document that describes, explains, or compares parts of a repository (an
 
 ## Origin
 
-Taken from the workspace's Pattern of the same name, without its run evidence; no recorded use on this branch.
+Praxis Template.
 
 ## Context
 
@@ -23,7 +23,9 @@ When a Task asks for a new prose document about the repository, its branches, or
 
 Read the sources and write down each fact with where it came from; outline the document from those facts and the Task's criteria; write it in plain language, pointing to a source for detail instead of copying it, and marking as unknown what no source gave; then check every name, count, path, and list in it by running the command that produces it again, fix mismatches in the document, and commit it as one logical change.
 
-1. Skill: `praxis-write-a-project-document` (a document about a repository written from files and git)
+## Implementing Skills
+
+- praxis-write-a-project-document: a document about a repository written from files and git
 
 ## Conditions for Revision
 
@@ -31,12 +33,12 @@ A document written this way is later found to state something no source gave, a 
 
 ## Evidence Notes
 
-None yet: taken from the workspace's Pattern, without its evidence.
+None yet.
 
 ## Confidence Alignment
 
 Correlated confidence levels:
-- none known
+- Pattern: Restructure a Live Document Around Its Current State
 
 ## Domain Alignment
 

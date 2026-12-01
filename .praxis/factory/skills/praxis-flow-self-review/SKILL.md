@@ -3,6 +3,8 @@ name: praxis-flow-self-review
 description: Ad-hoc self-assessment of the agent's recent behavior against the domains, the Flow, and recent Outcomes, at a depth between praxis-flow-learn and praxis-flow-introspect. Use when the user asks the agent to reflect, or after a surprise, correction, or harmful outcome that should not wait for the next learn or introspection.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Self-Reflect
 ---
 
 # Skill: Praxis Flow Self-Review
@@ -28,7 +30,7 @@ Something to reflect on: state in `.praxis/state/`, a recent conversation, or co
 
 ## Inputs
 - The window: by default the current run and the last three `Clear state` commits of `.praxis/`; narrowed or widened by the user.
-- State items in the window: Tasks, Plans, Predictions, Outcomes, Analyses (`.praxis/state/`, and earlier runs via `git show <commit>~1:state/...`).
+- State items in the window: Tasks, Plans, Predictions, Outcomes, Analyses (`.praxis/state/`, and earlier runs via `git -C .praxis show <commit>~1:state/...`).
 - The domain items and factory products those items name.
 - Optionally a focus from the user (a decision, a behavior, a feeling that something went wrong).
 
@@ -42,11 +44,11 @@ Something to reflect on: state in `.praxis/state/`, a recent conversation, or co
 7. For each finding, write: what happened, the evidence (state file, commit, or conversation turn), the domain item or Flow rule it bears on, and its strength (Weak, Moderate, or Strong). A single observation is Weak.
 8. Triage each finding as:
    - **Fix now**: a mistake in the current work that can be corrected immediately; do it and say so.
-   - **Propose**: a tracking change, a domain change, or a factory refinement (`praxis-refine-*`) for the user's consent, or for `praxis-flow-learn` to include in its review.
+   - **Propose**: a tracking change, a domain change, or a factory refinement (`praxis-refine-*`), made at once for a factory product and proposed for a domain or tracking change that needs the owner, or for `praxis-flow-learn` to include in its review.
    - **Note only**: too weak to act on.
 9. Report the result to the user briefly, leading with what the agent got wrong or is unsure of. If the reflection happens inside a Plan, record it as that Plan's Outcome.
 
-10. Check the facts of the steps above by reading the run history (recent runs, and the owner's prompts and side questions since the window's start) and by checking conformance.
+10. Check the facts of the steps above with the habit [.praxis/factory/habits/read-the-run-history/README.md](../../habits/read-the-run-history/README.md) (recent runs, and the owner's prompts and side questions since the window's start) and the script [.praxis/factory/scripts/checks/checks.py](../../scripts/checks/checks.py) (conformance).
 
 ## Output
 A short self-assessment: the window, the findings with evidence and strength, and the triage. Written to the Outcome when run inside a Plan, otherwise given to the user. No domain item is changed.

@@ -3,6 +3,8 @@ name: praxis-write-a-project-document
 description: Write a prose document about a repository (an overview, a list of branches, a design, a to-do list) from sources read in the session, check every statement against its source, and commit it. Use when the owner asks for a document that describes or compares parts of a repository.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Write a Project Document From Read Sources
 ---
 
 # Skill: Praxis Write a Project Document
@@ -22,7 +24,7 @@ The skill reads the sources first, writes down what each source says as a list o
 ## Requirements
 - A Task with criteria naming the document, its location, and what it must cover.
 - Read access to every source, and for another git branch, `git show` and `git ls-tree` so that no checkout changes.
-- The repository the document belongs to is known (the workspace repository or a template clone are different repositories).
+- The repository the document belongs to is known (the project repository or a template clone are different repositories).
 
 ## Inputs
 The Task and its criteria; the sources to read (files, branches, directories).
@@ -31,9 +33,9 @@ The Task and its criteria; the sources to read (files, branches, directories).
 1. Read the Task's criteria and name the repository and the path the document goes to. If the criteria leave the location or the audience open, take the stated default from the Task's Notes, else ask the owner one question (Practice: Ask Clarifying Questions Frequently).
 2. Read the sources, filtering output to what is needed (Practice: Filter Command Output to What Is Needed). For a file, read it; for a branch, use `git ls-tree`, `git show`, and `git log` instead of a checkout. Write each fact down with its source (a path and a line, or the command).
 3. Outline the document from the facts and the criteria: one section per criterion, in the order a reader needs. A fact that the sources do not give is marked unknown in the outline, never filled from memory (Practice: Ground Each Premise in a Read or a Trial, Not Memory).
-4. Write the document at its path in plain language, defining each term the first time and pointing to `.praxis/glossary.md` for Praxis terms instead of restating them (Practice: Use Plain Language and Defined Terms). Give a file over about 150 lines a table of contents (Practice: Give a Long File a Table of Contents). Do not copy a long passage from a source; point to it.
+4. Write the document at its path in plain language, defining each term the first time and pointing to [.praxis/glossary.md](../../../glossary.md) for Praxis terms instead of restating them (Practice: Use Plain Language and Defined Terms). Give a file over about 150 lines a table of contents (Practice: Give a Long File a Table of Contents). Do not copy a long passage from a source; point to it.
 5. Check the document against its sources: for each name, count, path, and branch in it, run the command that gives it again and compare; a script (`grep`, `git ls-tree`, `test -e`) is better than reading by eye (Practice: Verify Generated Output Before Committing). Fix every mismatch in the document, not in the source, and run the checks again until none fails.
-6. Check every link and path in the document resolves from where the document lives, and run the repository's own checks if it has them (for the workspace, the `checks` script of the workspace (not on this branch: do the step by hand) only when `.praxis/` changed).
+6. Check every link and path in the document resolves from where the document lives, and run the repository's own checks if it has them (for the project, `python3 -I .praxis/factory/scripts/checks/checks.py` only when `.praxis/` changed).
 7. Leave the commit to `praxis-flow-record`, which commits what Act changed in the outer repository by path; name the document's path in the Outcome so Record can find it. If this skill is run outside the Flow, commit the document alone by path with `git add <path>`.
 8. If a step fails and cannot be fixed (a source is missing, a command is unavailable), stop, record what was done and what remains in the Outcome, and do not publish an unchecked document as finished.
 
@@ -80,3 +82,7 @@ More than about 300 lines for an overview.
 
 Solution:
 Point to the source for detail and keep the document to what it adds: the relations and the reasons.
+
+## Notes
+
+None yet.

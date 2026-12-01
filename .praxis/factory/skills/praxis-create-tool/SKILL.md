@@ -3,6 +3,8 @@ name: praxis-create-tool
 description: Create a new tool in `.praxis/factory/tools/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs a tool that does not exist.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Create a Praxis Component
 ---
 
 # Skill: Praxis Create Tool
@@ -34,17 +36,16 @@ The purpose of the tool, a short name (lowercase, hyphenated, prefixed `praxis-`
 2. Check that no tool of that name or purpose is listed in [.praxis/factory/tools.md](../../tools.md). If one is, stop and refine it instead.
 3. State the purpose in one sentence and choose the complexity level.
 4. Check [.praxis/factory/](../../) for existing products to reuse before writing anything new.
-5. Create the directory `.praxis/factory/tools/${tool}/`.
+5. Scaffold it with `python3 -I .praxis/factory/scripts/factory/factory.py create tool ${tool} --purpose "<one sentence>" --complexity <level> --origin "<the Task or Plan>"` (`--dry-run` first when unsure): it writes the README from the template with both timestamps, Status `Unstable` and Confidence `Low`, lists the tool and adds its tracking row at `Unstable`, `Low`, `0`. A tool whose files already exist is listed and tracked with `python3 -I .praxis/factory/scripts/add-item/add-item.py --register tool ${tool}` instead.
 6. Define the interface first: the tool name, a description the agent can choose it by, the JSON input schema (types, required fields, defaults), the output content, and the error shape.
 7. Reuse existing factory scripts for the work and wrap them; write a new script with `praxis-create-script` only for what no script does.
 8. Implement the MCP server code at `.praxis/factory/tools/${tool}/` (one server per directory; stdio transport unless the user asks otherwise). The tool validates its arguments against its schema, does one thing, and is idempotent when it writes.
-9. Test it with valid, invalid, and empty input, through a client or an MCP tool-call request, and record the commands and results.
-10. Write `.praxis/factory/tools/${tool}/README.md` from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md): the interface (schema and output), the scripts it wraps, how to start the server, tests, and conditions for revision.
-11. Register the tool: add the tool to [.praxis/factory/tools.md](../../tools.md) in alphabetical order, linking to its README, and a row to [.praxis/tracking/confidence/tools.csv](../../../tracking/confidence/tools.csv) (`tool,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`) at `Unstable`, `Low` plan counts `0` and version `1.0.0`, with `source` set to `.praxis/factory/tools/${tool}` and `install` empty.
-12. Commit the tool, its README, the list, and the table row as one logical change with `git`.
+9. Test it with valid, invalid, and empty input, through a client or `tools/call` request, and record the commands and results.
+10. Fill in `.praxis/factory/tools/${tool}/README.md`: the interface (schema and output), the scripts it wraps, tests, conditions for revision, and a `## Registration` section with one fenced `json` block `{"server": {...}}` that `factory.py register` merges under `mcpServers` in `.claude/settings.json`.
+11. Commit the tool, its README, the list, and the table row as one logical change with `git -C .praxis`.
 
 ## Output
-A new tool under `.praxis/factory/tools/${tool}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The tool stays under [.praxis/factory/tools/](../../tools/). Registering the server with the harness (an MCP server entry in `.mcp.json` or settings, and a permission entry) is a separate step, taken when the tool's evidence meets the factory lifecycle (no approval); use the `update-config` skill.
+A new tool under `.praxis/factory/tools/${tool}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), a list entry, a tracking row at Unstable and Low, and a commit. The tool stays under [.praxis/factory/tools/](../../tools/). Registering the server with the harness (an MCP server entry in `.mcp.json` or settings, and a permission entry) is a separate step, taken when the tool's evidence meets the factory lifecycle; use the `update-config` skill.
 
 ## Success Criteria
 - The tool does what its README says, shown by the recorded test or trial.

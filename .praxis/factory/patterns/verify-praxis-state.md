@@ -1,13 +1,11 @@
 # Pattern: Verify Praxis State
 
 Pattern created: 2026-11-16T23:03:00
-Pattern modified: 2026-11-24T17:15:25-08:00
+Pattern modified: 2026-11-22T13:47:19-08:00
 
 Status: Hypothesized
 
 Confidence: Medium
-
-Complexity: Structural
 
 ## Description
 
@@ -15,25 +13,24 @@ Read the Status of each state domain item to determine the progress of the curre
 
 ## Origin
 
-Initial implementation.
+Praxis Template.
 
 ## Context
-
-Before the state is cleared, and whenever the progress of the current run needs to be confirmed.
-
-## Purpose
 
 Verify state domain items before continuing this praxis-flow iteration.
 
 ## Procedure
 
-1. Skill: `praxis-flow-verify-state`
+Read the status of every state item against its lifecycle and check that every Plan has its Prediction, Outcome and Analysis and that everything is committed; report the run verified complete, the state cleared, or what is still in progress.
 
+## Implementing Skills
+
+- praxis-flow-verify-state: before clearing, and whenever the state of a run must be confirmed
 
 ## Conditions for Revision
 
-- Frequent verification failures at the same step.
-- Changes to state lifecycles.
+* Frequent verification failures at the same step.
+* Changes to state lifecycles.
 
 ## Evidence Notes
 
@@ -46,7 +43,7 @@ Correlated confidence levels:
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 
 Ambiguous:
 

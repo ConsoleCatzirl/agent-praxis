@@ -1,8 +1,10 @@
 ---
 name: praxis-flow-plan
 description: Create a Plan for a list of Tasks
-confidence: Low
+confidence: High
 complexity: Qualitative
+implements:
+  - Propose a Design in Conversation, Then Run It as a Flow Task
 ---
 
 # Skill: Praxis Plan
@@ -31,30 +33,25 @@ Tasks in `.praxis/state/tasks.md`
 ## Procedure
 
 1. Read each Task in `.praxis/state/tasks/${task}.md`.
-2. For any Identified Trivial Tasks:
-  1. Create a Bypassed Plan listing all of the Identified Trivial Tasks
-  2. Create a Bypassed Prediction for the Bypassed Plan
-  3. Promote the Identified Trivial Tasks to Approved.
-  4. Complete the Identified Trivial Tasks.
-  5. Create a Bypassed Outcome for the Identified Trivial Tasks and mark them Completed
-3. Read the following files if the are not already in context:
-  - `.praxis/{domains,factory}/*md`
-2. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.
-4. For any Identified Tasks:
-  1. Review the Task for any major violations with domain items, if any are found then mark the Task Rejected with a Note naming the reason, otherwise mark it Approved.
-5. Create a Bypassed Plan for any Approved Trivial Tasks.
-6. For any other Approved Tasks, current or pre-existing, group the Tasks based on dependency and similarity.
-7. For each group of Tasks, create a Plan to complete those Tasks:
-  1. A Rejected Plan covering the same Tasks can be informative.
-  2. The Procedure for a Plan is an ordered list of Patterns from the factory.
-  3. The Procedure for a Pattern is an ordered list of factory products, including other Patterns.
-  4. Identify appropriate existing Patterns to complete the Tasks for this Plan, prioritizing based on confidence.
-  5. If no existing Pattern can address a current Task:
-    1. If an existing Pattern can address the Task with minimal change to the Pattern, preserving the original purpose for the Pattern, add that minimal change to the Plan.
-    2. If no existing Pattern is appropriate for modification, create a new Pattern to address the issue:
-      1. If existing factory products can be combined into a Pattern to address this Task, create that pattern in the factory and use it in this Plan.
-      2. If new factory products need to be created to address the Task, create a new Task for creating the factory products in a new Plan this Plan will depend on.
-  6. Create the Plan from [.praxis/templates/plan-template.md](../../../templates/plan-template.md) and add an entry to `.praxis/state/plans.md`.
+2. For any Identified Trivial Tasks (`.praxis/state/README.md`, "Complexity Levels"; a Task asking for falsifiable synthesis or analysis is never Trivial, even when the answer is only conversation), run `python3 -I .praxis/factory/scripts/state/state.py bypass "<Plan Name>" "<Task>"...`: it creates a Bypassed Plan listing them at Trivial, its Bypassed Prediction and Bypassed Outcome, and marks the Tasks Approved, then Completed. Then complete the Tasks (the answer, the explanation) and write what was done into the Outcome.
+3. Read the following files if they are not already in context:
+   - `.praxis/{domains,factory}/*md`
+4. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.
+5. For every Identified Task, new or left from an earlier prompt (every Task in `.praxis/state/tasks/` that is not Completed or Rejected goes into a Plan of this run or is Rejected with a Note naming the reason; none is set aside):
+   1. Review the Task for any major violations with domain items, if any are found then mark the Task Rejected with a Note naming the reason, otherwise mark it Approved.
+6. Create a Bypassed Plan for any Approved Trivial Tasks.
+7. For any other Approved Tasks, current or pre-existing, group the Tasks based on dependency and similarity.
+8. For each group of Tasks, create a Plan to complete those Tasks:
+   1. A Rejected Plan covering the same Tasks can be informative; a revision cites the Rejected Plan it revises in its Notes.
+   2. The Procedure for a Plan is an ordered list of steps, each naming a Pattern and the skill that implements it chosen for this situation: `N. Pattern: <name> — Skill: <skill> (<what it does here>)`. The Plan's Complexity is the highest level of those skills.
+   3. A Pattern is general prose; its Implementing Skills list the skills that carry it out, each for a situation, and a skill's steps may name habits, scripts and other products.
+   4. Identify appropriate existing Patterns to complete the Tasks for this Plan, prioritizing based on confidence, and for each the implementing skill that fits the situation.
+   5. If no existing Pattern can address a current Task:
+      1. If an existing Pattern can address the Task with minimal change to the Pattern, preserving the original purpose for the Pattern, add that minimal change to the Plan.
+      2. If a Pattern fits but none of its skills fits the situation, write a new implementing skill ([.praxis/factory/skills/praxis-create-skill/SKILL.md](../../../.praxis/factory/skills/praxis-create-skill/SKILL.md)) in a Plan this Plan depends on.
+      3. If no existing Pattern is appropriate for modification, create a new Pattern ([.praxis/factory/skills/praxis-create-pattern/SKILL.md](../../../.praxis/factory/skills/praxis-create-pattern/SKILL.md)) with at least one implementing skill, existing or new; a new skill is created in a Plan this Plan depends on.
+   6. Create the Plan with `python3 -I .praxis/factory/scripts/state/state.py` `new plan "<name>" [--status Bypassed]` (from [.praxis/templates/plan-template.md](../../../.praxis/templates/plan-template.md); it adds the entry to `.praxis/state/plans.md`), and set statuses with `set plan "<name>" <status>`; the script refuses transitions the lifecycle does not give.
+   7. Before the Plan is committed, run `python3 -I .praxis/factory/scripts/plancheck/plancheck.py` and resolve what it reports (paths that do not resolve, edit anchors that do not occur exactly once, counts to confirm by a command), and run `python3 -I .praxis/factory/scripts/complexitycheck/complexitycheck.py` and resolve what it reports (a step whose skill does not implement the Pattern it names, a skill that does not exist, a Complexity that is not the highest of the Plan's skills). A finding that a skill does not exist, for a skill that a Plan this one depends on creates, is expected until that Plan is acted on: say so in this Plan's Notes instead of resolving it.
 
 ## Output
 
