@@ -24,7 +24,7 @@ This template holds the working plumbing (the flow, skills, lifecycles, template
 - **Domain Item**: an entry in one of the categories under [.praxis/domains/](.praxis/domains/).
 - **Factory Product**: automation created in one of the categories under [.praxis/factory/](.praxis/factory/).
 
-`.praxis/state/README.md` describes the state types, [.praxis/domains/README.md](.praxis/domains/README.md) the domain items, and [.praxis/factory/README.md](.praxis/factory/README.md) the factory products. Other terms belong in [`.praxis/glossary.md`](.praxis/glossary.md), which is empty in the template.
+`.praxis/state/README.md` describes the state types, [.praxis/domains/README.md](.praxis/domains/README.md) the domain items, and [.praxis/factory/README.md](.praxis/factory/README.md) the factory products. Other terms belong in [`.praxis/glossary.md`](.praxis/glossary.md), which defines the terms the Flow uses.
 
 ## Nested READMEs
 
@@ -46,7 +46,7 @@ Every user prompt goes through the Flow, which is described in [`.praxis/README.
 3. **Reflect**: compare actualized results with anticipated results, and adjust domain items and factory products as needed.
 4. **End**: report back to the user, then remove state after iteration completion.
 
-Additionally, **Self-Review** can check internal consistency, and **Introspection** can look for self improvements.
+Additionally, **Self-Review** can check internal consistency, and **Introspection** can look for self-improvements.
 
 ## Directory Structure
 
@@ -63,7 +63,7 @@ Everything related to the Praxis Flow can be found in `.praxis/`:
 │   ├── practices/
 │   ├── principles/
 │   ├── rules/
-│   ├── values/
+│   └── values/
 ├── factory/
 │   ├── agents/
 │   ├── habits/
@@ -71,19 +71,19 @@ Everything related to the Praxis Flow can be found in `.praxis/`:
 │   ├── patterns/
 │   ├── scripts/
 │   ├── skills/
-│   ├── tools/
+│   └── tools/
 ├── lifecycles/
 ├── state/
 │   ├── analyses/
 │   ├── outcomes/
 │   ├── plans/
 │   ├── predictions/
-│   ├── tasks/
+│   └── tasks/
 ├── templates/
 ├── tracking/
 │   ├── confidence/
 │   ├── introspections/
-│   ├── signals/
+│   └── signals/
 └── glossary.md
 ```
 
