@@ -95,9 +95,9 @@ When the same idea appears in several files, one of them owns it and the others 
 
 | Phase | Reads | Writes |
 |-------|-------|--------|
-| Plan | [.praxis/domains/](domains/), [.praxis/factory/](factory/) | `state/tasks/`, `state/plans/`, `state/predictions/` |
-| Act | the Plan's skills in [.praxis/factory/skills/](factory/skills/) | `state/outcomes/`, and the project itself |
-| Reflect | `state/`, [.praxis/tracking/](tracking/) | `state/analyses/`, [.praxis/tracking/](tracking/), and [.praxis/domains/](domains/) or [.praxis/factory/](factory/) when a change is made |
+| Plan | [.praxis/domains/](domains/), [.praxis/factory/](factory/) | [.praxis/state/tasks/](state/tasks/), [.praxis/state/plans/](state/plans/), [.praxis/state/predictions/](state/predictions/) |
+| Act | the Plan's skills in [.praxis/factory/skills/](factory/skills/) | [.praxis/state/outcomes/](state/outcomes/), and the project itself |
+| Reflect | [.praxis/state/](state/), [.praxis/tracking/](tracking/) | [.praxis/state/analyses/](state/analyses/), [.praxis/tracking/](tracking/), and [.praxis/domains/](domains/) or [.praxis/factory/](factory/) when a change is made |
 | End | `state/` | clears `state/` |
 
 Every phase commits what it changed under `.praxis/` when it ends.

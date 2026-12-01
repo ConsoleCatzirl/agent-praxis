@@ -20,7 +20,7 @@ Part of the template's script set.
 ## Interface
 
 A library, loaded with `importlib` (`python3 -I` cannot import by name): `History(root)`, with `root` the `.praxis` directory.
-- `at(commit)`: the prefix of `.praxis` paths in that commit's tree: `.praxis/` when the commit has a file named "flow.md" (the Flow's file until 2026-11-30), [.praxis/factory/](../../), [.praxis/domains/](../../../domains/), `state/` or [.praxis/lifecycles/](../../../lifecycles/) there (another file of the project under `.praxis/`, such as templates, does not count), else none; none when `.praxis` is itself the repository, and `.praxis/` for a commit that does not exist.
+- `at(commit)`: the prefix of `.praxis` paths in that commit's tree: `.praxis/` when the commit has a file named "flow.md" (the Flow's file until 2026-11-30), [.praxis/factory/](../../), [.praxis/domains/](../../../domains/), [.praxis/state/](../../../state/) or [.praxis/lifecycles/](../../../lifecycles/) there (another file of the project under `.praxis/`, such as templates, does not count), else none; none when `.praxis` is itself the repository, and `.praxis/` for a commit that does not exist.
 - `show(commit, path)`: the text of a path relative to `.praxis` at a commit, or an empty string.
 - `ls(commit, *paths)`: the files under those paths at a commit, as paths relative to `.praxis`.
 - `pathspecs(*paths)`: pathspecs naming those paths in both layouts, for `git log --` and `git show <commit> --`.
