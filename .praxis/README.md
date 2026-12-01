@@ -4,9 +4,7 @@ Learning from our actions.
 
 A self-improving agent framework built on the axioms that learning comes from action, reflection, and honest self-knowledge.
 
-The flow is not strictly linear, some conditions may cause flow to return to earlier phases before proceeding.
-
-One framing is as a state machine; another is a flow chart.
+The Flow is not strictly linear: some conditions return it to an earlier phase before it proceeds. It can be read as a state machine or as a flow chart.
 
 ## Praxis Flow Phases
 
@@ -17,7 +15,6 @@ There are multiple Phases, each with its own skill flow:
 3. `Reflect`
 4. `End`
 
-The Phases are not strictly linear.
 The lifecycle of a Praxis Flow iteration follows [.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md).
 Use `praxis-flow-entry` for entry or re-entry.
 

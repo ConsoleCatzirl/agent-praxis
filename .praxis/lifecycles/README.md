@@ -8,7 +8,6 @@ A lifecycle is the state machine of one kind of item: its stages, and the moves 
 - **Domain**: domain items and factory products, from [.praxis/templates/domain-lifecycle-template.md](../templates/domain-lifecycle-template.md). Each stage names the confidence levels it allows, and the grammar of the moves into and out of it for each level (Entry Paths and Exit Paths).
 - **Confidence**: the levels of confidence of a subject, from [.praxis/templates/confidence-lifecycle-template.md](../templates/confidence-lifecycle-template.md). Each level names the triggers that move a subject into it and out of it (Entry Levels and Exit Levels).
 
-The confidence levels that stage promotion in the domain lifecycles depends on are in [.praxis/lifecycles/confidence-lifecycle.md](confidence-lifecycle.md).
 
 ## Implicit Stages
 
@@ -50,6 +49,11 @@ Cover the items in `.praxis/state/`, in the State family.
 Cover items in [.praxis/tracking/](../tracking/) that persist across runs, in the State family.
 
 * [.praxis/lifecycles/forecast-lifecycle.md](forecast-lifecycle.md): an expectation about Signals, Identified until its first score and then Tracked
-
 * [.praxis/lifecycles/signal-lifecycle.md](signal-lifecycle.md): a metric, Tracked until it is cleared
 * [.praxis/lifecycles/introspection-lifecycle.md](introspection-lifecycle.md): an introspection's record, Recorded until it is cleared
+
+## Confidence Lifecycle
+
+Covers the confidence levels that stage promotion in the domain lifecycles depends on, in the Confidence family.
+
+* [.praxis/lifecycles/confidence-lifecycle.md](confidence-lifecycle.md): the levels None to Complete and the triggers between them

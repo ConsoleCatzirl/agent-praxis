@@ -47,4 +47,3 @@ which are created from `.praxis/templates/${type}-template.md`.
 ## State Item Lifecycles
 
 Each state type has its own lifecycle defined at `.praxis/lifecycles/${type}-lifecycle.md`.
-
