@@ -32,17 +32,18 @@ Created Predicton
 ## Procedure
 
 As each Prediction is created:
-1. Review the lists of domain items.
-2. For any items relevant to the Prediction or its Plan, review the details for that item.
-3. Assess the expected outcomes from the Prediction for violations with the relevant domain items.
-4. If any expected outcomes would be harmful, reject the Plan outright.
-5. If any expected outcomes would be detrimental, send the Plan back `praxis-flow-plan` for revision.
-6. If any Tasks for the Plan would not be completed by the expected outcomes, send the Plan back `praxis-flow-plan` for revision.
-7. If there aren't any expected harmful or detrimental outcomes, and all listed Tasks would be completed, approve the Plan.
+1. Tell the user, in plain conversation, the Plan and Prediction you are about to evaluate: what the Plan will do and what its Prediction expects, so the user sees what is being judged. Give the verdict and its reasons the same way when you reach it.
+2. Review the lists of domain items.
+3. For any items relevant to the Prediction or its Plan, review the details for that item.
+4. Assess the expected outcomes from the Prediction for violations with the relevant domain items, and write the Prediction Assessment in the Prediction, since Predict only anticipates: the items the Plan could affect, how the expected outcomes align with them, and any follow-up changes that should happen.
+5. If any expected outcomes would be harmful, reject the Plan outright.
+6. If any expected outcomes would be detrimental, send the Plan back `praxis-flow-plan` for revision.
+7. If any Tasks for the Plan would not be completed by the expected outcomes, send the Plan back `praxis-flow-plan` for revision.
+8. If there aren't any expected harmful or detrimental outcomes, and all listed Tasks would be completed, approve the Plan.
 
 ## Output
 
-Prediction Assessment and the reason for approval or rejection.
+A conversational summary of the Plan and Prediction under review; the Prediction Assessment and the reason for approval or rejection.
 
 ## Success Criteria
 
