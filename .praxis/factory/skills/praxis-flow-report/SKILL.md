@@ -33,7 +33,7 @@ The most recent run of the Praxis Flow
 1. Run `python3 -I .praxis/factory/scripts/state/state.py check reflect`. If it reports any finding, stop: a Task is in no Plan and not Rejected, or a Plan has no Outcome and is not Rejected. Return to `praxis-flow-entry` and finish Plan and Act for them first.
 2. Summarize all current Plans, Outcomes, Analyses, and any other changes that happened during this flow iteration.
 3. Give the summary to the user.
-4. As the last tool call, run the Pattern [.praxis/factory/patterns/clear-praxis-state.md](../../../.praxis/factory/patterns/clear-praxis-state.md): `praxis-flow-verify-state`, then `praxis-flow-clear-state` with the summary as the commit body (its script's `--body`). If verification fails, or the script refuses, stop and report what is incomplete instead of clearing.
+4. As the last tool call, run the Pattern [.praxis/factory/patterns/clear-praxis-state.md](../../patterns/clear-praxis-state.md): `praxis-flow-verify-state`, then `praxis-flow-clear-state` with the summary as the commit body (its script's `--body`). If verification fails, or the script refuses, stop and report what is incomplete instead of clearing.
 
 ## Output
 

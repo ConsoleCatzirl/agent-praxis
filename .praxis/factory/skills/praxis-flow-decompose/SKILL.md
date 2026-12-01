@@ -36,9 +36,9 @@ Coherent user prompt
 
 1. Read the following files if they aren't already in context:
    - `.praxis/state/README.md`
-   - [.praxis/factory/README.md](../../../.praxis/factory/README.md)
+   - [.praxis/factory/README.md](../../README.md)
 2. Identify all Tasks contained in the user prompt, asking the user for any needed clarity.
-3. Create each Identified Task with `python3 -I .praxis/factory/scripts/state/state.py` `new task "<name>"` (it builds the file in `.praxis/state/tasks/` from [.praxis/templates/task-template.md](../../../.praxis/templates/task-template.md), sets the status from the lifecycle, and lists it), and write the criteria, purpose, and notes into the file.
+3. Create each Identified Task with `python3 -I .praxis/factory/scripts/state/state.py` `new task "<name>"` (it builds the file in `.praxis/state/tasks/` from [.praxis/templates/task-template.md](../../../templates/task-template.md), sets the status from the lifecycle, and lists it), and write the criteria, purpose, and notes into the file.
 4. Tell the user, in plain conversation, the Tasks you identified: each one's name and what it asks, and anything you set aside or read in a particular way (an ambiguous phrase, a name taken to mean another), so a misreading is corrected before `praxis-flow-plan`.
 
 ## Output

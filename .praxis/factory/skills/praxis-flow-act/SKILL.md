@@ -35,7 +35,7 @@ Approved or Bypassed Plan
 2. Review the Approved Plans to determine an appropriate order (a Plan after the Plans it depends on).
 3. For each Approved Plan, in that order, perform the Plan's procedure.
 4. As each Approved Plan completes:
-   1. Create its Outcome with `python3 -I .praxis/factory/scripts/state/state.py` `new outcome "<Plan Name>" --field "Plan=<Plan Name>"` (from [.praxis/templates/outcome-template.md](../../../.praxis/templates/outcome-template.md), in `.praxis/state/outcomes/`) and write the results into it.
+   1. Create its Outcome with `python3 -I .praxis/factory/scripts/state/state.py` `new outcome "<Plan Name>" --field "Plan=<Plan Name>"` (from [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md), in `.praxis/state/outcomes/`) and write the results into it.
    2. Run `python3 -I .praxis/factory/scripts/state/state.py act "<Plan Name>"`: it marks the Prediction Actualized, the Plan's Tasks Completed and the Plan Completed, and refuses, writing nothing, until the Outcome's text is written or when a move is not in a lifecycle.
    3. Summarize the Outcome.
 5. If a step fails, the Plan has to stop partway, or the user redirects after approval:

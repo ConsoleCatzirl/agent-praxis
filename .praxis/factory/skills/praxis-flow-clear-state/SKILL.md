@@ -21,7 +21,7 @@ Remove previous state in preparation for the next Flow iteration
 After recording and reporting a Flow iteration, and occassionally abandoning state to start fresh.
 
 ## How it Works
-The script [.praxis/factory/scripts/praxis-flow-clear-state/praxis-flow-clear-state.py](../../../.praxis/factory/scripts/praxis-flow-clear-state/praxis-flow-clear-state.py) does the whole procedure: it refuses unless the run is complete (`state.py check complete`) and `.praxis/` has no uncommitted change, removes every Task, Plan, Prediction, Outcome, and Analysis (keeping the README and list files), and commits `Clear state` with the run's summary as the body. The skill is the entry point the Flow names; it is Structural by the script it runs.
+The script [.praxis/factory/scripts/praxis-flow-clear-state/praxis-flow-clear-state.py](../../scripts/praxis-flow-clear-state/praxis-flow-clear-state.py) does the whole procedure: it refuses unless the run is complete (`state.py check complete`) and `.praxis/` has no uncommitted change, removes every Task, Plan, Prediction, Outcome, and Analysis (keeping the README and list files), and commits `Clear state` with the run's summary as the body. The skill is the entry point the Flow names; it is Structural by the script it runs.
 
 ## Requirements
 State has been recorded and reported
