@@ -21,7 +21,7 @@ Part of the template's script set.
 
 `python3 -I .praxis/factory/scripts/links/links.py <file.md>...`
 - Skips links with a scheme (`https:` and the like) and text inside backticks; resolves a path from the linking file's directory; computes GitHub-style anchors (lowercase, punctuation dropped, spaces to hyphens, `-1` for repeats).
-- Every target resolves from the directory of the file that holds it, as a GitHub or Gitea viewer resolves it, so the list files link relative to themselves (a link from `domains/rules.md` to a file in the folder named rules; 2026-11-30, the owner; before this a target that started with `.praxis/` was read from the directory that holds `.praxis/`, which a viewer does not do). A path that goes through a symlink is reported: a viewer shows the symlink, not the directory behind it, so an installed skill is linked at its install path.
+- Every target resolves from the directory of the file that holds it, as a GitHub or Gitea viewer resolves it, so the list files link relative to themselves (a link from [.praxis/domains/rules.md](../../../domains/rules.md) to a file in the folder named rules; 2026-11-30, the owner; before this a target that started with `.praxis/` was read from the directory that holds `.praxis/`, which a viewer does not do). A path that goes through a symlink is reported: a viewer shows the symlink, not the directory behind it, so an installed skill is linked at its install path.
 - Prints each missing file or bad anchor and `link problems N`. Read only.
 
 ## Files
