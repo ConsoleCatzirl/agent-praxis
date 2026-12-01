@@ -36,6 +36,7 @@ None
   - **Regex**: prioritize `.sed` scripts, combined with `grep`, `find`, `head`, `tail`, `cut`, `tr`, `sort`, etc.; Python solutions can use `pythonsed` to re-use `.sed` scripts.
   - **Mechanical**: Prioritize shell scripts with compound statemens, process redirection, and process substitution for glue code, and Python for shared libraries.
   - **Structural**: Prioritize Python for the use of data structures, using `numpy` and `pandas` for advanced cases.
+3. Register the script: add it to `.praxis/factory/scripts.md` in alphabetical order, linking to its README, and a row to `.praxis/tracking/confidence/scripts.csv` (`script,complexity,confidence,lifecycle,run-count,source,install`) at `Unstable`, `Low` and run count `0`, with `source` set to `.praxis/factory/scripts/${script}` and `install` empty.
 
 ## Output
 Empty state

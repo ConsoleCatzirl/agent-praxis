@@ -39,7 +39,7 @@ The hook's name and the reason for the change.
 4. If another factory product must change too, create a Task and a Plan for that change instead of editing it here.
 5. Make the change, then re-run the hook's recorded tests. Report any test that fails; do not weaken a test to make it pass.
 6. Update the README (`.praxis/templates/factory-product-template.md`; refresh `modified`, Status, Confidence): purpose, interface or behavior, tests, and conditions for revision.
-7. Update the row in `.praxis/tracking/confidence/hooks.csv` (`hook,confidence,lifecycle,…,current-plan-count,total-plan-count,version`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
+7. Update the row in `.praxis/tracking/confidence/hooks.csv` (`hook,confidence,lifecycle,run-count,source,install`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
    - A major revision of a hook at High lowers it to Medium (a minor or patch revision changes no confidence); it stays Stable, since the stage changes only when confidence leaves Medium (factory lifecycle).
    - An Unstable hook stays Unstable; lower its confidence one level if the change was a fix for a harmful outcome (see `.praxis/lifecycles/confidence-lifecycle.md`).
    - Leave the plan and revision counts to Learn, which writes them from history: this change, once committed, raises its version by its kind, and only a major revision resets its current count.
