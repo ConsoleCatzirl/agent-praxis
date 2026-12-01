@@ -19,14 +19,12 @@ Columns: `confidence`, `lifecycle`, `details`, `name`
 `name`: the name of this expectation.
 
 [Patterns](./confidence/patterns.csv)
-Columns: `confidence`, `lifecycle`, `complexity`, `details`, `name`, `source`, `install`
+Columns: `confidence`, `lifecycle`, `complexity`, `details`, `name`
 `confidence`: confidence level for this pattern.
 `lifecycle`: lifecycle state for this pattern.
 `complexity`: highest complexity level of any factory product used by this pattern
 `details`: file name with details for this pattern.
 `name`: the name of this belief.
-`source`: where this pattern lives (see Source and Install below)
-`install`: where this pattern is installed (see Source and Install below); always empty, since a pattern is not installed
 
 ### Factory Products
 
@@ -93,7 +91,7 @@ Columns: `tool`, `confidence`, `lifecycle`, `run-count`, `source`, `install`
 
 ### Source and Install
 
-Every factory product table has a `source` column and an `install` column, which say where each product lives and where it is installed. `source` is the path of the product inside `.praxis/factory/`: its directory (`.praxis/factory/skills/<name>`, `.praxis/factory/agents/<name>`, `.praxis/factory/scripts/<name>`, `.praxis/factory/hooks/<name>`, `.praxis/factory/habits/<name>` or `.praxis/factory/tools/<name>`) or, for a Pattern, its file (`.praxis/factory/patterns/<name>.md`). It names the product's own path, never a directory that holds many products, and it is the same whether the product is installed or not; a tool the agent tool provides itself has a README under `.praxis/factory/tools/<name>` that describes it. `install` is empty while the product is uninstalled, and otherwise the path of the product at its install location (`.claude/skills/<name>` for a skill, `.claude/agents/<name>.md` for an agent, the settings file that registers a hook or a tool). When a product is installed its files live at the install path, and its `source` path is a symlink to them. When a product is installed and uninstalled is given by `praxis-promote-factory`: High confidence installs a skill (Medium for a `praxis-flow-*` skill), an agent is installed from Low, and a product is uninstalled only at None or when Retired. A Pattern, a habit and a script are not installed, so their `install` stays empty.
+Every factory product table has a `source` column and an `install` column, which say where each product lives and where it is installed. `source` is the path of the product inside `.praxis/factory/`: its directory (`.praxis/factory/skills/<name>`, `.praxis/factory/agents/<name>`, `.praxis/factory/scripts/<name>`, `.praxis/factory/hooks/<name>`, `.praxis/factory/habits/<name>` or `.praxis/factory/tools/<name>`) It names the product's own path, never a directory that holds many products, and it is the same whether the product is installed or not; a tool the agent tool provides itself has a README under `.praxis/factory/tools/<name>` that describes it. `install` is empty while the product is uninstalled, and otherwise the path of the product at its install location (`.claude/skills/<name>` for a skill, `.claude/agents/<name>.md` for an agent, the settings file that registers a hook or a tool). When a product is installed its files live at the install path, and its `source` path is a symlink to them. When a product is installed and uninstalled is given by `praxis-promote-factory`: High confidence installs a skill (Medium for a `praxis-flow-*` skill), an agent is installed from Low, and a product is uninstalled only at None or when Retired. A habit and a script are not installed, so their `install` stays empty; a Pattern's table has neither column, since a Pattern is read by path and is never installed.
 
 ### Praxis Stage Delegation
 
