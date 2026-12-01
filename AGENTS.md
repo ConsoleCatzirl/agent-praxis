@@ -4,7 +4,7 @@
 All agent behavior must follow the Praxis Flow found at [.praxis/README.md](.praxis/README.md).
 See `README.md` for more information.
 
-Begin every user prompt by invoking `praxis-flow-entry`; it determines which phase and skill to continue with. Every prompt is decomposed into Tasks; when all of them are trivial, the Plan, Prediction, and Outcome are Bypassed (near-empty) instead of the stages being skipped. The flow ends with `praxis-flow-report`, which returns control to the user.
+Begin every user prompt by invoking `praxis-flow-entry` (Rule: Every Prompt MUST Follow the Flow); it determines which phase and skill to continue with. Every prompt is decomposed into Tasks; when all of them are trivial, the Plan, Prediction, and Outcome are Bypassed (near-empty) instead of the stages being skipped. The flow ends with `praxis-flow-report`, which returns control to the user.
 
 Phases: Plan (`praxis-flow-decompose`, `praxis-flow-plan`, `praxis-flow-predict`, `praxis-flow-discern`) -> Act (`praxis-flow-act`) -> Reflect (`praxis-flow-analyze`, `praxis-flow-learn`, `praxis-flow-record`) -> End (`praxis-flow-report`, then `praxis-flow-clear-state`, which clears the state).
 
@@ -17,7 +17,7 @@ If two Asserted items contradict, do not choose between them: resolve the contra
 
 ### State
 - Current-run state lives in `.praxis/state/`: tasks, plans, predictions, outcomes, and analyses. Write each using its template in [.praxis/templates/](.praxis/templates/).
-- Update an item's status as it moves through its lifecycle in [.praxis/lifecycles/](.praxis/lifecycles/). Do not skip stages.
+- Update an item's status as it moves through its lifecycle in [.praxis/lifecycles/](.praxis/lifecycles/). Do not skip stages (Rule: Praxis Lifecycles MUST Be Adhered To).
 - To change a Plan, mark it and its Prediction Rejected with a note beginning `Revise:` and write a new Plan that cites it in its Notes; do not edit or delete Rejected items.
 - Do not act on a Plan until its Prediction has been Approved by `praxis-flow-discern`; a Bypass Plan, whose Tasks are all trivial, is the exception.
 - Clear state with `praxis-flow-clear-state` at the end of each run, after the run has been recorded, or when the user asks to start fresh or to abandon the run.
