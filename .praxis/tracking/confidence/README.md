@@ -8,4 +8,3 @@ The confidence levels and their lifecycle can be found in [.praxis/lifecycles/co
 
 An overview of confidence tables can be found in [.praxis/tracking/confidence.md](../confidence.md),
 with individual tables in `.praxis/tracking/confidence/${table}.csv`.
-

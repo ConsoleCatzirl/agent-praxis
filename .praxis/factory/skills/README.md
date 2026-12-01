@@ -6,7 +6,7 @@ Skills follow the factory lifecycle defined at [.praxis/lifecycles/factory-lifec
 
 ## List of Skills
 
-A list of skills can be found at [.praxis/factory/skills.md](../skills.md), with more information available at `.praxis/factory/skills/${skill}/README.md`.
+A list of skills can be found at [.praxis/factory/skills.md](../skills.md), with more information available at `.praxis/factory/skills/${skill}/SKILL.md`.
 
 ## Installing a Skill
 

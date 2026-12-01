@@ -9,7 +9,7 @@ Domains of semantic understanding and epistemic commitment.
 - **Expectations**: Generalized reasonable effects and results.
 - **Intentions**: Purposes and indefinite goals that direct the agent.
 - **Opinions**: Preferences and qualitative assessments.
-- **Practices**: M.O. (modi operandorum?); imperatives; the ways we do things.
+- **Practices**: Imperatives; the ways we do things.
 - **Principles**: Rationales, underlying causes, and related doctrines.
 - **Rules**: Required agent behavior (RFC 2119 MUST/NOT).
 - **Values**: Ideal qualities.

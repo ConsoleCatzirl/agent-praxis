@@ -11,4 +11,3 @@ Each analysis for each plan is created at `.praxis/state/analyses/${plan-name}.m
 ## List of Analyses
 
 A list of analyses can be found at `.praxis/state/analyses.md`, with links to more information for each at `.praxis/state/analyses/${plan-name}.md`.
-

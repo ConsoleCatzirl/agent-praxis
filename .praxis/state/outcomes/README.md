@@ -11,4 +11,3 @@ Each outcome for each plan is created at `.praxis/state/outcomes/${plan-name}.md
 ## List of Outcomes
 
 A list of outcomes can be found at `.praxis/state/outcomes.md`, with links to more information for each at `.praxis/state/outcomes/${plan-name}.md`.
-

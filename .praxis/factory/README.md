@@ -1,10 +1,10 @@
 # Praxis Factory
 
-Create scripts, skills, hooks, tools, agents, and patterns to connect them; track their confidence; create trusted automation.
+Create agents, habits, hooks, patterns, scripts, skills, and tools to connect them; track their confidence; create trusted automation.
 
 ## List of Factory Product Types
 
-- **Agent**: Custom agent definitions.
+- **Agents**: Custom agent definitions.
 - **Habits**: Repeatable sequences of scripts, hooks, tools or other habits.
 - **Hooks**: Custom hook definitions.
 - **Patterns**: Pattern definitions, connecting other products together.
@@ -28,7 +28,7 @@ Factory products should be right-sized to their complexity levels.
 For anything larger than simple substitutions, prioritize `sed` scripts calling `.sed` files, combined with `grep -E`, `find`, `head`, `tail`, `cut`, `sort`, and `tr` (not an exhaustive list). Python can use `pythonsed` for consuming `.sed` files. Perl or Raku can be used with extreme caution for complex cases (beware the potential of ambiguous statements in the grammar).
 
 **Mechanical**:
-Shell scripts with compound conditional statements, process substition, and process redirection can be powerful.
+Shell scripts with compound conditional statements, process substitution, and process redirection can be powerful.
 Alternatively, Python scripts and/or libraries can easily be consumed by structural Python scripts.
 
 **Structural**:

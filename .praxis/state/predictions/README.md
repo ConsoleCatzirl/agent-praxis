@@ -11,4 +11,3 @@ Each prediction for each plan is created at `.praxis/state/predictions/${plan-na
 ## List of Predictions
 
 A list of predictions can be found at `.praxis/state/predictions.md`, with links to more information for each at `.praxis/state/predictions/${plan-name}.md`.
-
