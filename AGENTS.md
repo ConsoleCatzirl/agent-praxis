@@ -29,7 +29,7 @@ If two Asserted items contradict, do not choose between them: resolve the contra
 
 ### Skills and the Factory
 - Praxis skills live in `.praxis/factory/skills/<name>/SKILL.md`; the directory name, the `name` in the frontmatter, and the name used in other files are the same. A skill is installed by moving it to `.claude/skills/<name>/` and leaving a symlink to it at `.praxis/factory/skills/<name>`, with the install path recorded in the `install` column of its row in `.praxis/tracking/confidence/skills.csv`, when its confidence reaches the level `praxis-promote-factory` gives.
-- New factory products (agents, habits, hooks, patterns, scripts, skills, tools) are created with `praxis-create-<type>` and start Unstable at Low confidence. Do not promote them without user approval, per `.praxis/lifecycles/factory-lifecycle.md` and `praxis-promote-factory`.
+- New factory products (agents, habits, hooks, patterns, scripts, skills, tools) are created with `praxis-create-<type>`, which lists and tracks them, and start Unstable at Low confidence; creating, listing and tracking one needs no approval. Promoting one, which includes installing it and registering a hook or tool with the harness, follows `.praxis/lifecycles/factory-lifecycle.md` and `praxis-promote-factory`, which asks the user to approve the move.
 
 ### Commits
 - Every stage commits what it changed under `.praxis/` when it ends, one commit per logical change.

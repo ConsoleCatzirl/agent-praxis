@@ -19,7 +19,7 @@ Add a hook that is right-sized to its purpose, recorded in the factory list and 
 When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new hook is the right size of solution. Check `.praxis/factory/hooks.md` first; if a hook exists that nearly fits, use `praxis-refine-hook` instead. A hook here is an agent hook: a Claude Code hook the harness runs on an event. A git hook, or a check run by path, is a script: use `praxis-create-script`.
 
 ## How it Works
-The skill states the hook's purpose and complexity, builds it, tests it, documents it in its README, lists it in `.praxis/factory/hooks.md`, and adds its row to `.praxis/tracking/confidence/hooks.csv` at Unstable and Low (the factory lifecycle's New to Unstable). It does not promote or register it.
+The skill states the hook's purpose and complexity, builds it, tests it, documents it in its README, lists it in `.praxis/factory/hooks.md`, and adds its row to `.praxis/tracking/confidence/hooks.csv` at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; it does not promote it, or register it with the harness.
 
 ## Requirements
 - A Task or Plan that needs the hook, and the user's consent where the Plan requires it.
@@ -50,7 +50,7 @@ A new hook under `.praxis/factory/hooks/${hook}/` with a README (from `.praxis/t
 - The hook does what its README says, shown by the recorded test or trial.
 - The list entry, README, and tracking row all exist and agree on the name.
 - The complexity level is stated and is the smallest that works.
-- Nothing is registered, linked, or promoted without the user's approval.
+- Nothing is promoted, or registered with the harness, without the user's approval.
 
 ## Domain Alignment
 

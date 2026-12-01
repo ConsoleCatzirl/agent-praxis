@@ -19,7 +19,7 @@ Add a agent that is right-sized to its purpose, recorded in the factory list and
 When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new agent is the right size of solution. Check `.praxis/factory/agents.md` first; if a agent exists that nearly fits, use `praxis-refine-agent` instead.
 
 ## How it Works
-The skill states the agent's purpose and complexity, builds it, tests it, documents it in its README, lists it in `.praxis/factory/agents.md`, and adds its row to `.praxis/tracking/confidence/agents.csv` at Unstable and Low (the factory lifecycle's New to Unstable). It does not promote or register it.
+The skill states the agent's purpose and complexity, builds it, tests it, documents it in its README, lists it in `.praxis/factory/agents.md`, and adds its row to `.praxis/tracking/confidence/agents.csv` at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; it does not promote it.
 
 ## Requirements
 - A Task or Plan that needs the agent, and the user's consent where the Plan requires it.
@@ -51,7 +51,7 @@ A new agent installed at `.claude/agents/${agent}.md`, with its factory path a s
 - The agent does what its README says, shown by the recorded test or trial.
 - The list entry, README, and tracking row all exist and agree on the name.
 - The complexity level is stated and is the smallest that works.
-- It is installed under the standing exception for agents; nothing else is registered or promoted without the user's approval.
+- It is installed under the standing exception for agents; nothing else is promoted without the user's approval.
 
 ## Domain Alignment
 

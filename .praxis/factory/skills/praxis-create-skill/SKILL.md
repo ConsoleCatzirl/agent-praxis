@@ -13,7 +13,7 @@ Create a new skill in the factory.
 Praxis Template
 
 ## Purpose
-Add a skill that is needed, correctly named, written from the template, tracked at Unstable and Low, and never linked into use before it has earned confidence.
+Add a skill that is needed, correctly named, written from the template, tracked at Unstable and Low, and not installed before it has earned confidence (installing is promotion).
 
 ## When to Use
 When `praxis-flow-plan` finds that a Task needs qualitative judgment and no existing skill or Pattern covers it. If the procedure is mechanical, structural, or a regex, create a script with `praxis-create-script` instead, and let a skill call the script (see "Factory Products and Complexity Levels" in `.praxis/factory/README.md`). It is also how a Pattern is implemented: every Pattern has at least one skill that carries out its general prose with specific steps for a situation (Rule: Every Pattern MUST Be Implemented by at Least One Skill). A skill's steps may name any factory product, habits especially, and may be prose. Such a skill may need no judgement, and then declares a level below Qualitative.
