@@ -31,7 +31,7 @@ The sweeping checks are scripts; this skill runs them, reads what they report, a
 ## Procedure
 1. **Scope** (Mechanical). List the files in scope; state the count per area. If the Plan narrows the scope, say what was left out.
 2. **Cohesion** (Structural). Check by reading that lists match their directories, statuses and confidences are valid, alignment references resolve, tracking rows match items, skill names equal their directories.
-3. **Links** (Mechanical). Check every link in every Markdown file in scope: its target exists. A link whose target starts with `.praxis/` is the list-file convention and resolves from the project root.
+3. **Links** (Mechanical). Check every link in every Markdown file in scope: its target exists, resolves from the file that holds it as a GitHub or Gitea viewer resolves it (a list file links relative to itself), and goes through no symlink.
 4. **References** (Mechanical). Check that backticked paths and `praxis-*` skill names name files and skills that exist, and list the skills that other skills call that are not linked.
 5. **Templates** (Structural). For each kind of file that has a template (domain items, Patterns, Signals, skills, product READMEs, state items, lifecycles, domain lists and domain READMEs), read two files of that kind against the template and record what differs: missing or extra sections, wrong headings, empty placeholders.
 6. **Lifecycles** (Structural). Check that each Stages list equals its Stage Flow, that status phrases in skills name real stages, that every stage is reachable from New and able to reach Cleared, that each stage's Exit Paths give the same targets as the Stage Flow, and that skills named in Entry and Exit Paths exist.
@@ -78,7 +78,7 @@ Identifying:
 One script reports 0 findings and another reports many for the same files (as the cohesion and link checks did on 2026-11-21).
 
 Solution:
-Each script checks something narrower than the Rule. Read the conflicting finding, decide which convention is in force (for example the `.praxis/`-prefixed links of the list files), and record the convention question as needing consent; do not silence one script to match the other.
+Each script checks something narrower than the Rule. Read the conflicting finding, decide which convention is in force (for example the form of the links of the list files), and record the convention question; do not silence one script to match the other.
 
 ### Issue: A fix would touch a domain item
 

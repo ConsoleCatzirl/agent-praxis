@@ -4,4 +4,4 @@
 
 A full list of principles in alphabetical order, with links to files with additional information.
 
-- [Principle](.praxis/domains/principles/short-name.md)
+- [Principle](principles/short-name.md)

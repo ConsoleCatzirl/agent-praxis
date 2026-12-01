@@ -4,4 +4,4 @@
 
 A full list of tools in alphabetical order, with links to files with additional information.
 
-- [Tool](.praxis/domains/tools/short-name.md)
+- [Tool](tools/short-name/README.md)
