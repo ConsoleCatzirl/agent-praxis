@@ -31,9 +31,7 @@ Part of the template's script set.
 
 `python3 -I .praxis/factory/scripts/checks/test_checks.py` (6 tests with fake checks: all clean, above baseline with the check's output, at baseline, a check that crashes, `--only` and an unknown name, `--update-baseline`).
 
-## Baseline
-
-`baseline.csv` records the counts this tree starts with: `refcheck` 32 (the skills named by the agent instructions are not installed until `install.py` moves them into the skills directory of `.claude`, which does not exist yet) and `layoutcheck` 1 (it expects `.praxis/` to be ignored by an outer repository, as in a nested `.praxis` repository; where `.praxis/` is a directory of the project's own repository the finding stays). Lower them when the cause is gone; `checks.py --update-baseline` rewrites the file.
+**Baseline.** `baseline.csv` records the counts this tree starts with: `refcheck` 32 (the skills named by the agent instructions are not installed until `install.py` moves them into the skills directory of `.claude`, which does not exist yet) and `layoutcheck` 1 (it expects `.praxis/` to be ignored by an outer repository, as in a nested `.praxis` repository; where `.praxis/` is a directory of the project's own repository the finding stays). Lower them when the cause is gone; `checks.py --update-baseline` rewrites the file.
 
 ## Conditions for Revision
 
