@@ -8,8 +8,6 @@ Type: [ task category ]
 
 Status: [ Lifecycle Stage ]
 
-Complexity [ Complexity Level ]
-
 Criteria:
 - [ acceptance criteria ]
 

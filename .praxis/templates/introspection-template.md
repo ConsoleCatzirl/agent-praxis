@@ -4,7 +4,7 @@ description: template for items in `.praxis/tracking/introspections/`.
 
 # Introspection: [ ISO-8601 with seconds and timezone ]
 
-**Scope:** [ commit sha of `.praxis` the inspection begins reading from ] .. [ current commit sha of `.praxis` when the introspection began ]
+**Scope:** [ commit sha of `.praxis` the introspection begins reading from ] .. [ current commit sha of `.praxis` when the introspection began ]
 
 **Blind Spots:** [ the number, by kind, and the number of the owner's prompts compared ]
 
@@ -18,4 +18,4 @@ description: template for items in `.praxis/tracking/introspections/`.
 
 ## Notes
 
-[ anything else about this introspection ]
+[ anything else about this introspection; its forecasts are items in `.praxis/tracking/forecasts/` ]

@@ -17,7 +17,7 @@ Confidence: [ Confidence Level ]
 
 ## Basis
 
-[ What reasoning or rationale supports this expectation. ]
+[ What reasoning or rationale supports this environmental condition. ]
 
 ## Bounds
 
@@ -25,11 +25,11 @@ Confidence: [ Confidence Level ]
 
 ## Conditions for Revision
 
-[ What would cause this expectation to be challenged. ]
+[ What would cause this environmental condition to be challenged. ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:
@@ -40,5 +40,5 @@ Contradictory:
 
 ## Evidence Notes
 
-[ Summary of evidence supporting or contradicting this expectation, or note a of lack of evidence ]
+[ Summary of evidence supporting or contradicting this environmental condition, or note a of lack of evidence ]
 

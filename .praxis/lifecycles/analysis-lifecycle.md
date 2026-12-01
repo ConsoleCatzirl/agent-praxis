@@ -10,7 +10,7 @@ Analyses are created, processed, and then cleared.
 
 ## Stage Flow
 
-State-machine grammar for transitions through this lifecycle's stages:
+State-machine grammar for this lifecycle:
 
 ```
 New -> [ Created | Bypassed ]
@@ -33,7 +33,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-analyze`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 

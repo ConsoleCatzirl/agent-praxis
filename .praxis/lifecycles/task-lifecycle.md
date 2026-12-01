@@ -14,9 +14,13 @@ Tasks are created by `praxis-flow-decompose` in the Plan phase of the Praxis Flo
 ```
 New -> Identified
 Identified -> [ Approved | Rejected ]
-Approved -> Completed
+Approved -> [ Completed | Rejected ]
 [ Completed | Rejected ] -> Cleared
 ```
+
+## Stage Promotion
+
+Promotion through Flow State stages happens as each stage's named `praxis-flow-` skills progress through a flow iteration.
 
 ## Stage 0: Identified
 
@@ -29,7 +33,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-decompose`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -40,7 +44,6 @@ Target stages and the skills that transition out of this stage:
 `Rejected`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
-- `praxis-flow-discern`
 
 ## Stage 1: Approved
 
@@ -54,12 +57,15 @@ Source stages and the skills that transition into this stage:
 - `praxis-flow-plan`
 - `praxis-flow-discern`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
 `Completed`:
 - `praxis-flow-act`
+
+`Rejected`:
+- `praxis-flow-discern`
 
 ## Stage 2: Completed
 
@@ -72,7 +78,7 @@ Source stages and the skills that transition into this stage:
 `Approved`:
 - `praxis-flow-act`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -90,9 +96,11 @@ Source stages and the skills that transition into this stage:
 `Identified`:
 - `praxis-flow-plan`
 - `praxis-flow-predict`
+
+`Approved`:
 - `praxis-flow-discern`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 

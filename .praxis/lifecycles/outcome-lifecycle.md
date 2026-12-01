@@ -17,6 +17,10 @@ Actualized -> Analyzed
 [ Analyzed | Bypassed ] -> Cleared
 ```
 
+## Stage Promotion
+
+Promotion through Flow State stages happens as each stage's named `praxis-flow-` skills progress through a flow iteration.
+
 ## Stage 1: Actualized
 
 The Outcome has been Actualized and documented in `.praxis/state/outcomes.md`
@@ -28,7 +32,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-act`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -46,7 +50,7 @@ Source stages and the skills that transition into this stage:
 `Actualized`:
 - `praxis-flow-analyze`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -64,7 +68,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-decompose`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 

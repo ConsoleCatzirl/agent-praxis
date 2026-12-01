@@ -21,7 +21,7 @@ Confidence: [ Confidence Level ]
 
 ## Bounds
 
-[ Specific contexts or conditions that would cause this Belief to no longer apply. ]
+[ Specific contexts or conditions that would cause this Opinion to no longer apply. ]
 
 ## Conditions for Revision
 
@@ -29,7 +29,7 @@ Confidence: [ Confidence Level ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:

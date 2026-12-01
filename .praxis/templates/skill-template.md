@@ -4,7 +4,9 @@ description: template for skills in `.praxis/factory/skills/`.
 name: skill-name
 description: One sentence description of what this skill does (required for discloseContext discovery).
 confidence: None | Low | Medium | High | Complete
-complexity: Trivial | Regex | Mechanical | Structural | Qualitative
+complexity: Trivial | Regex | Mechanical | Structural | Qualitative (the highest level its steps need: `.praxis/state/README.md`)
+implements:
+  - [ Name of a Pattern this skill implements; leave out the `implements:` block if none ]
 ---
 
 # Skill: [name]
@@ -28,7 +30,10 @@ complexity: Trivial | Regex | Mechanical | Structural | Qualitative
 [ Any inputs this skill accepts. ]
 
 ## Procedure
-[ Step-by-step description of how to perform this skill. ]
+1. [ The first step, as one numbered item: what to do, and the files it reads or writes by path. ]
+2. [ The next step. The whole Procedure is one ordered list, numbered 1, 2, 3 ... without gaps or repeats. ]
+   1. [ A sub-step is nested and numbered the same way; a note or a list of cases under a step is indented under it. ]
+3. [ The last step, or what to do when a step fails. No text stands outside the list (`tmplcheck.py` checks it). ]
 
 ## Output
 [ What this skill produces ]

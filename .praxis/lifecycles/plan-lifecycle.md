@@ -20,6 +20,10 @@ Approved -> Completed
 [ Rejected | Completed | Bypassed ] -> Cleared
 ```
 
+## Stage Promotion
+
+Promotion through Flow State stages happens as each stage's named `praxis-flow-` skills progress through a flow iteration.
+
 ## Stage 1: Proposed
 
 A list of Plans are written that complete all Task criteria.
@@ -31,7 +35,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-plan`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -53,7 +57,7 @@ Source stages and the skills that transition into this stage:
 `Proposed`:
 - `praxis-flow-discern`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -71,7 +75,7 @@ Source stages and the skills that transition into this stage:
 `Approved`:
 - `praxis-flow-act`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -87,10 +91,10 @@ Plan will not be performed.
 Source stages and the skills that transition into this stage:
 
 `Proposed`:
-- `praxis-flow-predict`
 - `praxis-flow-discern`
+- `praxis-flow-predict`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
@@ -108,7 +112,7 @@ Source stages and the skills that transition into this stage:
 `New`:
 - `praxis-flow-plan`
 
-### Exit Skills 
+### Exit Skills
 
 Target stages and the skills that transition out of this stage:
 
