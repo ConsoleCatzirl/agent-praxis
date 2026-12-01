@@ -4,4 +4,3 @@
 
 A full list of environmental conditions in alphabetical order, with links to files for additional information.
 
-- [Environmental Condition](environment/short-name.md)
