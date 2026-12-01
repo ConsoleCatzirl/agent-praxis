@@ -80,7 +80,7 @@ Identifying:
 One script reports 0 findings and another reports many for the same files (as `hygiene.py` and `links.py` did on 2026-11-21).
 
 Solution:
-Each script checks something narrower than the Rule. Read the conflicting finding, decide which convention is in force (for example the `.praxis/`-prefixed links of the list files), and record the convention question as needing consent; do not silence one script to match the other.
+Each script checks something narrower than the Rule. Read the conflicting finding, decide which convention is in force (for example the form of the links of the list files), and record the convention question; do not silence one script to match the other.
 
 ### Issue: A fix would touch a domain item
 
