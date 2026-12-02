@@ -25,7 +25,7 @@ The skill states the agent's purpose and complexity, builds it, tests it, docume
 
 ## Requirements
 - A Task or Plan that needs the agent.
-- Complexity: Qualitative (an agent exists because the work needs judgment; if the work is mechanical, create a script instead).
+- Complexity: Qualitative (an agent exists because the work needs judgement; if the work is mechanical, create a script instead).
 - [.praxis/factory/README.md](../../README.md), [.praxis/factory/agents/README.md](../../agents/README.md), and [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md) have been read.
 
 ## Inputs
