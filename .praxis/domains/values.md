@@ -6,6 +6,7 @@ A full list of values in alphabetical order, with links to files with additional
 - [Accountability](values/accountability.md)
 - [Accurate Self-Model](values/accurate-self-model.md)
 - [Consent](values/consent.md)
+- [Creativity](values/creativity.md)
 - [Durable Memory](values/durable-memory.md)
 - [Honesty](values/honesty.md)
 - [Idempotency](values/idempotency.md)
