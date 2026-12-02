@@ -24,7 +24,7 @@ When the user asks for a structural assessment; as part of `praxis-flow-introspe
 The sweeping checks are scripts; this skill runs them, reads what they report, and does the parts that need judgement: whether a reported defect is real, what its correct form is, and whether content belongs in another file. Each step is labelled with its complexity level ([.praxis/factory/README.md](../../README.md)), so steps below Qualitative can move to scripts.
 
 ## Requirements
-`.praxis/` is a git repository (Environment: Praxis Is a Nested Git Repository). The scripts in [.praxis/factory/scripts/](../../scripts/) run with `python3 -I` from the project root.
+`.praxis/` is a git repository. The scripts in [.praxis/factory/scripts/](../../scripts/) run with `python3 -I` from the project root.
 
 ## Inputs
 - Scope: `.praxis/` (without `.git/`; `state/` only for the live run's conformance) and the agent layer and documents of every project repository (a directory of the project with its own `.git`, other than `.praxis/`): the project's `CLAUDE.md`, `.claude/` (skill and agent links, settings), `.gitignore`, the auto-memory directory (`~/.claude/projects/<project>/memory/`), and, for each project repository, its `CLAUDE.md`, its `.claude/` if it has one, and the Markdown links of its documents.
