@@ -1,6 +1,6 @@
 # Pattern: Clear Praxis State
 
-Pattern created: 2026-11-16T23:37:00
+Pattern created: 2026-11-16T23:37:00-08:00
 Pattern modified: 2026-11-22T13:47:19-08:00
 
 Status: Hypothesized
