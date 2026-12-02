@@ -39,10 +39,13 @@ None
 3. Register the script: add it to [.praxis/factory/scripts.md](../../scripts.md) in alphabetical order, linking to its README, and a row to [.praxis/tracking/confidence/scripts.csv](../../../tracking/confidence/scripts.csv) (`script,complexity,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`) at `Unstable`, `Low`, plan counts `0`, and version `1.0.0`, with `source` set to `.praxis/factory/scripts/${script}` and `install` empty.
 
 ## Output
-Empty state
+A new script under `.praxis/factory/scripts/${script}/` with a README (from [.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md)), its list entry in [.praxis/factory/scripts.md](../../scripts.md), and a tracking row at Unstable and Low.
 
 ## Success Criteria
-No live iteration-specific state
+- The script does what its README says, shown by a recorded test or run.
+- The list entry, README, and tracking row all exist and agree on the name.
+- The complexity level is stated and is the smallest that works.
+- The tracking row is at `Unstable`, `Low`, plan counts `0`, and version `1.0.0`, with `source` set to the script's path and `install` empty.
 
 ## Domain Alignment
 

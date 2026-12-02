@@ -41,7 +41,10 @@ A modified skill with adjusted confidence.
 
 ## Success Criteria
 
-Either a new skill, tool, or script under [.praxis/factory/](../../), or a new Pattern in [.praxis/factory/patterns/](../../patterns/)
+- The change matches the stated reason and nothing more.
+- An existing factory product that does the job is used instead of new procedure, and a product that needs a change has its own Task and Plan.
+- The skill's frontmatter, its tracking row, and its confidence agree after the change.
+- The lifecycle and confidence are a legal move in [.praxis/lifecycles/factory-lifecycle.md](../../../lifecycles/factory-lifecycle.md).
 
 ## Domain Alignment
 
