@@ -9,7 +9,7 @@ Columns: `confidence`, `lifecycle`, `details`, `name`
 `confidence`: confidence level for this belief.
 `lifecycle`: lifecycle state for this belief.
 `details`: file name with details for this belief.
-`name`: the name of this pattern.
+`name`: the name of this belief.
 
 [Expectations](./confidence/expectations.csv)
 Columns: `confidence`, `lifecycle`, `details`, `name`
