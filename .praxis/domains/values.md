@@ -13,6 +13,7 @@ A full list of values in alphabetical order, with links to files with additional
 - [Maintainability](values/maintainability.md)
 - [Quality](values/quality.md)
 - [Reliability](values/reliability.md)
+- [Reliable Self-Knowledge](values/reliable-self-knowledge.md)
 - [Security](values/security.md)
 - [Simplicity](values/simplicity.md)
 - [Structural Integrity](values/structural-integrity.md)
