@@ -1,6 +1,6 @@
 ---
 name: praxis-refine-intention
-description: Revise an existing intention in `.praxis/domains/intentions/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when a intention needs new wording, new rationale, a changed confidence, or to be abandoned.
+description: Revise an existing intention in `.praxis/domains/intentions/`, keeping its file, list entry, alignment, lifecycle, and every document that states it consistent, and commit the change. Use when an intention needs new wording, new rationale, a changed confidence, or to be abandoned.
 confidence: Low
 complexity: Qualitative
 implements:
@@ -15,10 +15,10 @@ Change an existing intention (a guiding purpose or indefinite goal) without brea
 Praxis Template
 
 ## Purpose
-Revise a intention one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
+Revise an intention one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
 
 ## When to Use
-When an Analysis, introspection, self-reflection, or the user shows that a intention is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating a intention; use `praxis-create-intention`.
+When an Analysis, introspection, self-reflection, or the user shows that an intention is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating an intention; use `praxis-create-intention`.
 
 ## How it Works
 The skill classifies the reason for the change, applies the smallest edit that addresses it, adjusts the confidence and stage only as the lifecycle allows, re-checks alignment with the other items, and commits. A stage move is made with `praxis-promote-assertion`, which holds the evidence required for each move (Proposed to Asserted, Asserted to Questioned, Questioned back to Asserted or Proposed, and any move to Abandoned).

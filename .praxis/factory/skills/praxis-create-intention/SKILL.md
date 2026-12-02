@@ -1,6 +1,6 @@
 ---
 name: praxis-create-intention
-description: Create a new intention in `.praxis/domains/intentions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a intention is to be added to the `intentions` domain.
+description: Create a new intention in `.praxis/domains/intentions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an intention is to be added to the `intentions` domain.
 confidence: Low
 complexity: Qualitative
 implements:
@@ -15,10 +15,10 @@ Create a new intention (a guiding purpose or indefinite goal) in the `intentions
 Praxis Template
 
 ## Purpose
-Add a intention so that its file, its list entry, its alignment agree, and so that it starts at the confidence and stage its origin supports.
+Add an intention so that its file, its list entry, its alignment agree, and so that it starts at the confidence and stage its origin supports.
 
 ## When to Use
-When the user asks for a intention, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing intention; use `praxis-refine-intention`.
+When the user asks for an intention, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing intention; use `praxis-refine-intention`.
 
 ## How it Works
 The skill checks that the name is new, picks the starting stage and confidence from the assertion lifecycle's entry paths, writes the item from [.praxis/templates/intention-template.md](../../../templates/intention-template.md), aligns it with the items that already exist, and records it in the domain list. It then commits the result as one logical change.
@@ -98,7 +98,7 @@ Identifying:
 The content has nothing to put under a heading.
 
 Solution:
-Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a intention or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
+Do not delete the heading. Write that nothing applies and why, or reconsider whether this is an intention or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
 ## Notes
 

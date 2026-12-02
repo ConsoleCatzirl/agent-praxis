@@ -27,9 +27,9 @@ State the change once, with who decided it; search every live document for the o
 
 - praxis-refine-belief: a change to a belief
 - praxis-refine-environment: a change to a environment
-- praxis-refine-expectation: a change to a expectation
-- praxis-refine-intention: a change to a intention
-- praxis-refine-opinion: a change to a opinion
+- praxis-refine-expectation: a change to an expectation
+- praxis-refine-intention: a change to an intention
+- praxis-refine-opinion: a change to an opinion
 - praxis-refine-practice: a change to a practice
 - praxis-refine-principle: a change to a principle
 - praxis-refine-rule: a change to a rule

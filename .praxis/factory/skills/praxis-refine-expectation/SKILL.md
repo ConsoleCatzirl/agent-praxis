@@ -1,6 +1,6 @@
 ---
 name: praxis-refine-expectation
-description: Revise an existing expectation in `.praxis/domains/expectations/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when a expectation needs new wording, new evidence, a changed confidence, or to be abandoned.
+description: Revise an existing expectation in `.praxis/domains/expectations/`, keeping its file, list entry, alignment, confidence row, lifecycle, and every document that states it consistent, and commit the change. Use when an expectation needs new wording, new evidence, a changed confidence, or to be abandoned.
 confidence: Low
 complexity: Qualitative
 implements:
@@ -15,10 +15,10 @@ Change an existing expectation (a generalized, reasonable effect or result to an
 Praxis Template
 
 ## Purpose
-Revise a expectation one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
+Revise an expectation one reason at a time, so that every change is justified, the confidence and stage follow [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md) and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and nothing is left disagreeing with it.
 
 ## When to Use
-When an Analysis, introspection, self-reflection, or the user shows that a expectation is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating a expectation; use `praxis-create-expectation`.
+When an Analysis, introspection, self-reflection, or the user shows that an expectation is wrong, unclear, out of date, in conflict with another item, or ready for a different confidence. Not for creating an expectation; use `praxis-create-expectation`.
 
 ## How it Works
 The skill classifies the reason for the change, applies the smallest edit that addresses it, adjusts the confidence and stage only as the lifecycle allows, re-checks alignment with the other items, and commits. A stage move is made with `praxis-promote-evidenced`, which holds the evidence required for each move (Hypothesized to Evidenced, Evidenced to Established, any move to Challenged, and any move to Debunked).
