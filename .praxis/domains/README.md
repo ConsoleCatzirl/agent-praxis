@@ -16,11 +16,11 @@ Domains of semantic understanding and epistemic commitment.
 
 ## Naming
 
-The name of an item says what kind of commitment it holds, by its grammatical form, and what it must say, by its content; each domain's README states its own scheme in a `## Naming` section:
+The name of an item says what kind of commitment it holds, by its grammatical form, and what it must say, by its content; each domain's README states its own scheme, with its examples, in a `## Naming` section; in brief:
 
 - Belief: a generic present-tense indicative clause. Environment: a present-tense indicative clause about a particular thing. Expectation: a clause with a futurate or tendency verb.
 - Intention: a gerund phrase. Opinion: an evaluative or comparative clause. Value: an abstract noun.
-- Practice: an imperative. Principle: a nominalization. Rule: `X MUST Y` or `X SHOULD Y`.
+- Practice: an imperative. Principle: a noun phrase naming a doctrine. Rule: `X MUST Y` or `X SHOULD Y`.
 
 Items that express one idea at a different commitment share a stem, so that the link between them shows in their names: the value "Accurate Anticipation", the intention "Predicting Outcomes Accurately", the principle "Anticipation Before Action" and the practice "State Falsifiable Anticipated Outcomes".
 
