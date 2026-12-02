@@ -98,7 +98,7 @@ The recorded effects and results of performing a Plan, in `.praxis/state/outcome
 
 ### Pattern
 
-A lightweight, generalized prose procedure: what is done, in general, in a kind of situation. A Pattern is carried out by at least one skill (Rule: Every Pattern MUST Be Carried Out by at Least One Skill). A Plan's procedure is an ordered list of Patterns. Patterns follow the evidence-based lifecycle and live in [.praxis/factory/patterns/](factory/patterns/).
+A lightweight, generalized prose procedure: what is done, in general, in a kind of situation. A Pattern is implemented by at least one skill (Rule: Every Pattern MUST Be Implemented by at Least One Skill). A Plan's procedure is an ordered list of Patterns. Patterns follow the evidence-based lifecycle and live in [.praxis/factory/patterns/](factory/patterns/).
 
 ### Phase
 
