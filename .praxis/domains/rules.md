@@ -5,7 +5,7 @@ A full list of rules in alphabetical order, with links to files with additional 
 - [An Installed Skill MUST Be Recorded in Its Install Column](rules/an-installed-skill-must-be-recorded-in-its-install-column.md)
 - [Confidence Levels SHOULD Reflect Observed Reliability](rules/confidence-levels-should-reflect-observed-reliability.md)
 - [Every Habit Step MUST Name a Factory Product Other Than a Skill or Agent](rules/every-habit-step-must-name-a-factory-product-other-than-a-skill-or-agent.md)
-- [Every Pattern MUST Be Carried Out by at Least One Skill](rules/every-pattern-must-be-carried-out-by-at-least-one-skill.md)
+- [Every Pattern MUST Be Implemented by at Least One Skill](rules/every-pattern-must-be-implemented-by-at-least-one-skill.md)
 - [Every Prompt MUST Follow the Flow](rules/every-prompt-must-follow-the-flow.md)
 - [Parameterized Skills SHOULD Document Their Named Inputs](rules/parameterized-skills-should-document-their-named-inputs.md)
 - [Praxis Lifecycles MUST Be Adhered To](rules/praxis-lifecycles-must-be-adhered-to.md)

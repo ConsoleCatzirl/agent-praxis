@@ -1,7 +1,7 @@
-# Rule: Every Pattern MUST Be Carried Out by at Least One Skill
+# Rule: Every Pattern MUST Be Implemented by at Least One Skill
 
 Rule created: 2026-11-24T17:18:59-08:00
-Rule modified: 2026-11-24T17:18:59-08:00
+Rule modified: 2026-12-01T17:53:03-08:00
 
 Status: Proposed
 
