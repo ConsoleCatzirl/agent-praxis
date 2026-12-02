@@ -1,7 +1,7 @@
-# Principle: Least Sufficient Power
+# Principle: Least Sufficient Complexity
 
 Principle created: 2026-12-01T15:33:59-08:00
-Principle modified: 2026-12-01T15:34:09-08:00
+Principle modified: 2026-12-01T17:51:57-08:00
 
 Status: Proposed
 
@@ -9,7 +9,7 @@ Confidence: Low
 
 ## Description
 
-A task is given the least powerful tool that can do it correctly. The Complexity levels order the tools by power: a glob or `sed` filter for a flat pattern (Regex), a shell script or glue code for a sequence of commands (Mechanical), a program over data structures (Structural), and a model's judgement (Qualitative) only where no rule gives the answer. A part of a product that needs a lower level than its product gives it is moved into a product of its own.
+A task is given the least powerful tool that can do it correctly. The Complexity levels order the tools by power: a glob or `sed` filter for a flat pattern (Regex), a shell script or glue code for a sequence of commands (Mechanical), a program over data structures (Structural), and a model's judgement (Qualitative) only where no rule gives the answer. A part of a product that needs a lower level than its product gives it is moved into a product of its own. The principle was once named "Least Sufficient Power"; its name now follows the Complexity levels, which are what order the tools.
 
 ## Protection
 

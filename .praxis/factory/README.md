@@ -22,7 +22,7 @@ All factory product types use the factory lifecycle at [.praxis/lifecycles/facto
 
 ## Factory Products and Complexity Levels
 
-Tasks, Plans, and factory products are categorized into one of these Complexity levels, a quality of the implementation and not of the end state. Factory products should be right-sized to their level: each gets the least powerful tool that does the work ([Principle: Least Sufficient Power](../domains/principles/least-sufficient-power.md), carried out by [Practice: Right-Size a Task to the Least Powerful Machine That Does It](../domains/practices/right-size-a-task-to-the-least-powerful-machine-that-does-it.md)). A Plan's level is the highest of the skills its steps name.
+Tasks, Plans, and factory products are categorized into one of these Complexity levels, a quality of the implementation and not of the end state. Factory products should be right-sized to their level: each gets the least powerful tool that does the work ([Principle: Least Sufficient Complexity](../domains/principles/least-sufficient-complexity.md), carried out by [Practice: Right-Size a Task to the Least Powerful Machine That Does It](../domains/practices/right-size-a-task-to-the-least-powerful-machine-that-does-it.md)). A Plan's level is the highest of the skills its steps name.
 
 1. **Trivial**: Descriptions, explanations, Q&A, request for conversation.
    No factory product is needed.

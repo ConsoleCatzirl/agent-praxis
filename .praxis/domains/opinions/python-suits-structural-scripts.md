@@ -13,7 +13,7 @@ A script that needs data structures is better written in Python, with the standa
 
 ## Basis
 
-Principle: Least Sufficient Power: Python is the least powerful tool that gives a script data structures without the cost of a larger program, and the scripts of this factory are Python programs that use the standard library alone (a search of the scripts for `numpy` and `pandas` finds none). The preference is the guidance that the factory README gives for the Structural level.
+Principle: Least Sufficient Complexity: Python is the least powerful tool that gives a script data structures without the cost of a larger program, and the scripts of this factory are Python programs that use the standard library alone (a search of the scripts for `numpy` and `pandas` finds none). The preference is the guidance that the factory README gives for the Structural level.
 
 ## Bounds
 
@@ -26,7 +26,7 @@ A project finds a language other than Python gives its scripts better data struc
 ## Domain Alignment
 
 Reinforcing:
-- Principle: Least Sufficient Power
+- Principle: Least Sufficient Complexity
 - Value: Maintainability
 
 Ambiguous:

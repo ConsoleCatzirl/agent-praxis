@@ -13,7 +13,7 @@ For a script at the Regex level that is more than a simple substitution, a `sed`
 
 ## Basis
 
-Principle: Least Sufficient Power: the tool that does the job with the least power is easier to read and to rerun. The preference is the guidance that the factory README gives for these two levels.
+Principle: Least Sufficient Complexity: the tool that does the job with the least power is easier to read and to rerun. The preference is the guidance that the factory README gives for these two levels.
 
 ## Bounds
 
@@ -26,7 +26,7 @@ Scripts at these levels prove harder to maintain or to test than their Python eq
 ## Domain Alignment
 
 Reinforcing:
-- Principle: Least Sufficient Power
+- Principle: Least Sufficient Complexity
 - Value: Simplicity
 
 Ambiguous:

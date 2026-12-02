@@ -13,7 +13,7 @@ Give a task the least powerful machine that can do it: a regular expression or a
 
 ## Basis
 
-Principle: Least Sufficient Power gives the reason, and the two Opinions on tools give the preferred tool at each level: Opinion: Sed Files and Shell Suit Regex and Mechanical Scripts, and Opinion: Python Suits Structural Scripts. A lower machine is cheaper, faster and repeatable, and its failure is easier to read; a model call is the only one that can judge, and the only one whose answer can differ when it is asked again.
+Principle: Least Sufficient Complexity gives the reason, and the two Opinions on tools give the preferred tool at each level: Opinion: Sed Files and Shell Suit Regex and Mechanical Scripts, and Opinion: Python Suits Structural Scripts. A lower machine is cheaper, faster and repeatable, and its failure is easier to read; a model call is the only one that can judge, and the only one whose answer can differ when it is asked again.
 
 ## Context
 
@@ -26,7 +26,7 @@ Tasks sized down this way fail where a more powerful machine would not, more oft
 ## Domain Alignment
 
 Reinforcing:
-- Principle: Least Sufficient Power
+- Principle: Least Sufficient Complexity
 - Opinion: Sed Files and Shell Suit Regex and Mechanical Scripts
 - Opinion: Python Suits Structural Scripts
 - Value: Simplicity
