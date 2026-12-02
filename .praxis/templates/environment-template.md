@@ -13,7 +13,7 @@ Confidence: [ Confidence Level ]
 
 ## Statement
 
-[ P in/contains/posseses Q ]
+[ P in/contains/possesses Q ]
 
 ## Basis
 

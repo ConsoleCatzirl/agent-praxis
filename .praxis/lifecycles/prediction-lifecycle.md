@@ -127,7 +127,7 @@ Target stages and the skills that transition out of this stage:
 
 ## Stage 6: Bypassed
 
-A Plan for all Trivial complexity Tasks, bypassing planning prediction, and disernment
+A Plan for all Trivial complexity Tasks, bypassing planning prediction, and discernment
 
 ### Entry Skills
 

@@ -34,7 +34,7 @@ A full list of skills in alphabetical order, with links to files with additional
 - [praxis-flow-clear-state](skills/praxis-flow-clear-state/SKILL.md): Clear previous praxis state
 - [praxis-flow-decompose](skills/praxis-flow-decompose/SKILL.md): Decompose user prompt into tasks
 - [praxis-flow-discern](skills/praxis-flow-discern/SKILL.md): Determine whether or not to act on a Plan: read its Prediction against the domains and give a verdict of Approve, Revise, or Reject, with reasons. Use after a Prediction is Created and before its Plan is performed.
-- [praxis-flow-entry](skills/praxis-flow-entry/SKILL.md): Prompt entry-point for determing current Flow stage
+- [praxis-flow-entry](skills/praxis-flow-entry/SKILL.md): Prompt entry-point for determining current Flow stage
 - [praxis-flow-introspect](skills/praxis-flow-introspect/SKILL.md): Analyze the whole history of tracking, domains, factory products, and past runs for new Patterns, skill candidates, Signals, contradictions, blind spots, and domain updates that praxis-flow-learn cannot see; score the forecasts of earlier introspections against their Signals and write new ones. Use when the user asks for introspection, or after many Flow runs have been recorded.
 - [praxis-flow-learn](skills/praxis-flow-learn/SKILL.md): Learn from our outcome analysis
 - [praxis-flow-plan](skills/praxis-flow-plan/SKILL.md): Create a Plan for a list of Tasks

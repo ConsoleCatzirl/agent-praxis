@@ -35,7 +35,7 @@ None
 2. Identify the complexity level of the script.
 3. Identify an ideal implementation for the script:
   - **Regex**: prioritize `.sed` scripts, combined with `grep`, `find`, `head`, `tail`, `cut`, `tr`, `sort`, etc.; Python solutions can use `pythonsed` to re-use `.sed` scripts.
-  - **Mechanical**: Prioritize shell scripts with compound statemens, process redirection, and process substitution for glue code, and Python for shared libraries.
+  - **Mechanical**: Prioritize shell scripts with compound statements, process redirection, and process substitution for glue code, and Python for shared libraries.
   - **Structural**: Prioritize Python for the use of data structures, using `numpy` and `pandas` for advanced cases.
 
 4. Scaffold it with `python3 -I .praxis/factory/scripts/factory/factory.py create script ${script} --purpose "<one sentence>" --complexity <level> --origin "<the Task or Plan>"` (`--dry-run` first when unsure): it writes the README from the template with both timestamps, Status `Unstable` and Confidence `Low`, lists the script and adds its tracking row at `Unstable`, `Low`, `0`. A script whose files already exist is listed and tracked with `python3 -I .praxis/factory/scripts/add-item/add-item.py --register script ${script}` instead. Then implement the script in its directory with a test that runs it on representative and empty input, and fill in the README's Interface, Files, Tests, Conditions for Revision and Domain Alignment.
