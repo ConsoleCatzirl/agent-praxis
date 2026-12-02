@@ -4,6 +4,10 @@
 
 Skills follow the factory lifecycle defined at [.praxis/lifecycles/factory-lifecycle.md](../../lifecycles/factory-lifecycle.md).
 
+## Naming
+
+A skill's name is `praxis-<verb>-<object>` in kebab case (`praxis-create-rule`, `praxis-refine-skill`), and the Flow's steps are `praxis-flow-<step>` (`praxis-flow-plan`). The directory name, the `name` in the frontmatter, and the name used in other files are the same. A skill that carries out a Pattern may repeat the Pattern's name with its article; no other skill has an article.
+
 ## List of Skills
 
 A list of skills can be found at [.praxis/factory/skills.md](../skills.md), with more information available at `.praxis/factory/skills/${skill}/SKILL.md`.
