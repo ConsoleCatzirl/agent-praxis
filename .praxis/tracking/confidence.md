@@ -24,7 +24,7 @@ Columns: `confidence`, `lifecycle`, `complexity`, `details`, `name`
 `lifecycle`: lifecycle state for this pattern.
 `complexity`: highest complexity level of any factory product used by this pattern
 `details`: file name with details for this pattern.
-`name`: the name of this belief.
+`name`: the name of this pattern.
 
 ### Factory Products
 
@@ -82,7 +82,7 @@ Columns: `hook`, `confidence`, `lifecycle`, `source`, `install`, `current-plan-c
 
 [Tools](./confidence/tools.csv)
 Columns: `tool`, `confidence`, `lifecycle`, `source`, `install`, `current-plan-count`, `total-plan-count`, `version`
-`tool`: the factory skill being tracked
+`tool`: the factory tool being tracked
 `confidence`: the confidence level for this tool
 `lifecycle`: lifecycle state for this tool.
 `current-plan-count`: the Plans that used the product since its last major (breaking) revision or its creation; `total-plan-count`: the Plans that used it over all its revisions; `version`: its semver MAJOR.MINOR.PATCH, 1.0.0 at creation (a major revision changes how the product is used, a minor one what it does, a patch fixes it)
@@ -91,14 +91,14 @@ Columns: `tool`, `confidence`, `lifecycle`, `source`, `install`, `current-plan-c
 
 ### Source and Install
 
-Every factory product table has a `source` column and an `install` column, which say where each product lives and where it is installed. `source` is the path of the product inside [.praxis/factory/](../factory/): its directory (`.praxis/factory/skills/<name>`, `.praxis/factory/agents/<name>`, `.praxis/factory/scripts/<name>`, `.praxis/factory/hooks/<name>`, `.praxis/factory/habits/<name>` or `.praxis/factory/tools/<name>`) It names the product's own path, never a directory that holds many products, and it is the same whether the product is installed or not; a tool the agent tool provides itself has a README under `.praxis/factory/tools/<name>` that describes it. `install` is empty while the product is uninstalled, and otherwise the path of the product at its install location (`.claude/skills/<name>` for a skill, `.claude/agents/<name>.md` for an agent, the settings file that registers a hook or a tool). When a product is installed its files live at the install path, and its `source` path is a symlink to them. When a product is installed and uninstalled is given by `praxis-promote-factory`: High confidence installs a skill (Medium for a `praxis-flow-*` skill), an agent is installed from Low, and a product is uninstalled only at None or when Retired. A habit and a script are not installed, so their `install` stays empty; a Pattern's table has neither column, since a Pattern is read by path and is never installed.
+Every factory product table has a `source` column and an `install` column, which say where each product lives and where it is installed. `source` is the path of the product inside [.praxis/factory/](../factory/): its directory (`.praxis/factory/skills/<name>`, `.praxis/factory/agents/<name>`, `.praxis/factory/scripts/<name>`, `.praxis/factory/hooks/<name>`, `.praxis/factory/habits/<name>` or `.praxis/factory/tools/<name>`). It names the product's own path, never a directory that holds many products, and it is the same whether the product is installed or not; a tool the agent tool provides itself has a README under `.praxis/factory/tools/<name>` that describes it. `install` is empty while the product is uninstalled, and otherwise the path of the product at its install location (`.claude/skills/<name>` for a skill, `.claude/agents/<name>.md` for an agent, the settings file that registers a hook or a tool). When a product is installed its files live at the install path, and its `source` path is a symlink to them. When a product is installed and uninstalled is given by `praxis-promote-factory`: High confidence installs a skill (Medium for a `praxis-flow-*` skill), an agent is installed from Low, and a product is uninstalled only at None or when Retired. A habit and a script are not installed, so their `install` stays empty; a Pattern's table has neither column, since a Pattern is read by path and is never installed.
 
 ### Praxis Stage Delegation
 
 [praxis-stage-models](./confidence/praxis-stage-models.csv)
 Purpose: Track confidence of each model+effort for each stage+complexity for agent delegation.
 Columns: `model`, `effort`, `stage`, `complexity`, `confidence`, `run-count`
-`model`: the module used for delegation
+`model`: the model used for delegation
 `effort`: the effort level used for delegation
 `stage`: the stage being delegated
 `complexity`: the complexity of the plan processed by delegation
