@@ -9,7 +9,7 @@ Confidence: Medium
 
 ## Description
 
-Read the Status of each state domain item to determine the progress of the current iteration of the praxis flow.
+Verify the state of the current iteration of the praxis flow, then remove every state item and commit the removal with the iteration's summary as its message.
 
 ## Origin
 
@@ -17,7 +17,7 @@ Praxis Template.
 
 ## Context
 
-Verify state domain items before continuing this praxis-flow iteration.
+Clear the state of a finished or abandoned iteration, so that the next praxis-flow iteration starts empty and git history keeps the record of the run.
 
 ## Procedure
 
