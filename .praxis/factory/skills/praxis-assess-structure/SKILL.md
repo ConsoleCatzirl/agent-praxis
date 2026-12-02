@@ -74,7 +74,7 @@ Unaligned
 ### Issue: The checks disagree
 
 Identifying:
-One script reports 0 findings and another reports many for the same files (as `hygiene.py` and `links.py` did on 2026-11-21).
+One script reports 0 findings and another reports many for the same files.
 
 Solution:
 Each script checks something narrower than the Rule. Read the conflicting finding, decide which convention is in force (for example the form of the links of the list files), and record the convention question; do not silence one script to match the other.
@@ -93,7 +93,7 @@ Identifying:
 A script reports more findings than can be read one by one.
 
 Solution:
-Group them by cause (as `links.py`'s 143 list-file links share one cause), read one of each group, and record the group as one finding with its count.
+Group them by cause, read one of each group, and record the group as one finding with its count.
 
 ## Notes
 
