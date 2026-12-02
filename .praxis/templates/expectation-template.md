@@ -40,5 +40,5 @@ Contradictory:
 
 ## Evidence Notes
 
-[ Summary of evidence supporting or contradicting this expectation, or note a of lack of evidence ]
+[ Summary of evidence supporting or contradicting this expectation, or note a lack of evidence ]
 

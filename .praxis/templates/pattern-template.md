@@ -19,7 +19,7 @@ Complexity: [ Complexity Level ]
 
 ## Origin
 
-[ What lead to creating this pattern? ]
+[ What led to creating this pattern? ]
 
 ## Context
 
