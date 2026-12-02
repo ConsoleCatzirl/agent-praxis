@@ -9,7 +9,7 @@ implements:
 
 # Skill: Praxis Refine Skill
 
-The process for modifying skills. 
+The process for modifying skills.
 
 ## Origin
 Praxis Template
