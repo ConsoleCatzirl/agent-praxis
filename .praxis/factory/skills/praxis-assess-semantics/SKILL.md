@@ -53,11 +53,8 @@ Semantic findings in the Plan's Outcome, each with kind, evidence, strength, and
 ## Domain Alignment
 
 Aligned
-- Practice: Use Plain Language and Defined Terms
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
 - Rule: Every Prompt MUST Follow the Flow
-- Value: Simplicity
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 
 Unaligned
 - none known

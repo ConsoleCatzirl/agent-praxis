@@ -55,7 +55,6 @@ A list of structural findings in the Plan's Outcome, each with kind, evidence, s
 
 Aligned
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Practice: Right-Size a Task to the Least Powerful Machine That Does It
 - Practice: Verify Generated Output Before Committing
 - Practice: Cross-Check Paired Documents After Substantial or Accumulated Changes
 

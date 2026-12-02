@@ -51,8 +51,6 @@ A lifecycle in [.praxis/lifecycles/](../../../lifecycles/), listed in [.praxis/l
 
 Aligned
 - Rule: Praxis Records MUST Conform to Their Templates and Lifecycles
-- Value: Reliability
-- Practice: Walk a Case Through a Changed Rule Before Calling It Done
 
 Unaligned
 - none known
