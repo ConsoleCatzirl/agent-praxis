@@ -42,10 +42,6 @@ A category of items: beliefs, environment, expectations, intentions, opinions, p
 
 A section of every domain item, pattern, and factory product listing the domain items it reinforces, is ambiguous with, or contradicts (Reinforcing, Ambiguous, Contradictory), or, for skills, aligns or does not align with (Aligned, Unaligned).
 
-### Forecast
-
-An expectation about the per-run values of one or more Signals over the runs that follow, kept as an item in [.praxis/tracking/forecasts/](tracking/forecasts/) with a table of its scores (Hit, Miss, Null or Unscorable). Written, scored and adjusted by introspection; adjusted in place, with the rationale in the commit message. See [.praxis/lifecycles/forecast-lifecycle.md](lifecycles/forecast-lifecycle.md).
-
 ### Evidence-based lifecycle
 
 The lifecycle of beliefs, environment, expectations, and patterns: Hypothesized, Evidenced, Established, Challenged, Debunked. See [.praxis/lifecycles/evidenced-lifecycle.md](lifecycles/evidenced-lifecycle.md).
@@ -61,6 +57,10 @@ The lifecycle of factory products: Unstable, Stable, Retired. See [.praxis/lifec
 ### Flow
 
 See Praxis Flow.
+
+### Forecast
+
+An expectation about the per-run values of one or more Signals over the runs that follow, kept as an item in [.praxis/tracking/forecasts/](tracking/forecasts/) with a table of its scores (Hit, Miss, Null or Unscorable). Written, scored and adjusted by introspection; adjusted in place, with the rationale in the commit message. See [.praxis/lifecycles/forecast-lifecycle.md](lifecycles/forecast-lifecycle.md).
 
 ### Habit
 
@@ -86,15 +86,15 @@ A breaking revision (semver MAJOR): a change to a factory product (agent, habit,
 
 A feature revision (semver MINOR): a change of what a factory product does that keeps how it is used: a new step or option, a changed behavior or result, a bug fix that changes a result. For a domain item, a change of its meaning (statement, scope, or basis) that does not reverse it. Its commit carries `Revision: feature`. It does not reset counts or lower confidence.
 
+### Outcome
+
+The recorded effects and results of performing a Plan, in `.praxis/state/outcomes/`. See [.praxis/lifecycles/outcome-lifecycle.md](lifecycles/outcome-lifecycle.md).
+
 ### Patch revision
 
 A fix revision (semver PATCH): a change that leaves what a product does and how it is used alone: wording, a clarification, a typo, formatting, a link or path after a rename, a refactor that behaves the same and passes the same tests. For a domain item, a change of phrasing that keeps its meaning. Its commit carries `Revision: fix` or no trailer. A product's version ([.praxis/tracking/confidence.md](tracking/confidence.md), `version`) is computed from these three kinds, starting at 1.0.0 when it is created.
 
 For a factory product, a revision of any of the three kinds is a change to its requirements, inputs, procedure or outputs: its Requirements, Inputs, Procedure, Output(s) or Interface sections, an agent's definition (its body, model, effort and tools), or its code; a change elsewhere (an Evidence Notes, Tests or Notes line, a Purpose, an Origin, Domain Alignment, Conditions for Revision, a description, a test) is no revision.
-
-### Outcome
-
-The recorded effects and results of performing a Plan, in `.praxis/state/outcomes/`. See [.praxis/lifecycles/outcome-lifecycle.md](lifecycles/outcome-lifecycle.md).
 
 ### Pattern
 
