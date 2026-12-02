@@ -37,15 +37,15 @@ Tasks in `.praxis/state/tasks.md`
   3. Promote the Identified Trivial Tasks to Approved.
   4. Complete the Identified Trivial Tasks.
   5. Create a Bypassed Outcome for the Identified Trivial Tasks and mark them Completed
-3. Read the following files if the are not already in context:
+3. Read the following files if they are not already in context:
   - `.praxis/{domains,factory}/*md`
-2. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.
-4. For any Identified Tasks:
+4. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.
+5. For any Identified Tasks:
   1. Review the Task for any major violations with domain items, if any are found then mark the Task Rejected with a Note naming the reason, otherwise mark it Approved.
-5. Create a Bypassed Plan for any Approved Trivial Tasks.
-6. Ask the user to clear up what is unclear in the other Approved Tasks before grouping them: what is open in their criteria, which of several ways of meeting them the user wants, and every choice a Plan would otherwise write as a step that waits on the user's answer. Offer the choices, with a recommendation first, wherever the answer is the user's to give; write each answer into its Task's Notes and plan from it. When nothing is unclear, say so to the user in a line and continue.
-7. For any other Approved Tasks, current or pre-existing, group the Tasks based on dependency and similarity.
-8. For each group of Tasks, create a Plan to complete those Tasks:
+6. Create a Bypassed Plan for any Approved Trivial Tasks.
+7. Ask the user to clear up what is unclear in the other Approved Tasks before grouping them: what is open in their criteria, which of several ways of meeting them the user wants, and every choice a Plan would otherwise write as a step that waits on the user's answer. Offer the choices, with a recommendation first, wherever the answer is the user's to give; write each answer into its Task's Notes and plan from it. When nothing is unclear, say so to the user in a line and continue.
+8. For any other Approved Tasks, current or pre-existing, group the Tasks based on dependency and similarity.
+9. For each group of Tasks, create a Plan to complete those Tasks:
   1. A Rejected Plan covering the same Tasks can be informative.
   2. The Procedure for a Plan is an ordered list of Patterns from the factory.
   3. The Procedure for a Pattern is an ordered list of factory products, including other Patterns.

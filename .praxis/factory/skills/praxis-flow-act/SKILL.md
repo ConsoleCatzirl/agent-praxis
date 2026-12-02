@@ -7,7 +7,7 @@ complexity: Qualitative
 
 # Skill: Praxis Act
 
-Perform an approved Plan and record the Outcome 
+Perform an approved Plan and record the Outcome
 
 ## Origin
 Praxis Template
@@ -33,8 +33,8 @@ Approved or Bypassed Plan
 
 1. Perform any Bypassed Plans to complete their Trivial Tasks.
 2. Review any Approved Plans to determine an appropriate order.
-2. For each Approved Plan, perform the Plan's procedure.
-3. As each Approved Plan completes:
+3. For each Approved Plan, perform the Plan's procedure.
+4. As each Approved Plan completes:
   1. Create a new Outcome from [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md) in `.praxis/state/outcomes/` from the results.
   2. Mark the Plan's Prediction Actualized.
   3. Mark the Plan's Tasks Completed.

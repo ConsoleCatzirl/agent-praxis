@@ -1,6 +1,6 @@
 ---
 name: praxis-flow-discern
-description: Determine whether or not act on a plan
+description: Determine whether or not to act on a plan
 confidence: Low
 complexity: Qualitative
 ---
@@ -37,8 +37,8 @@ As each Prediction is created:
 3. For any items relevant to the Prediction or its Plan, review the details for that item.
 4. Assess the expected outcomes from the Prediction for violations with the relevant domain items, and write the Prediction Assessment in the Prediction, since Predict only anticipates: the items the Plan could affect, how the expected outcomes align with them, and any follow-up changes that should happen.
 5. If any expected outcomes would be harmful, reject the Plan outright.
-6. If any expected outcomes would be detrimental, send the Plan back `praxis-flow-plan` for revision.
-7. If any Tasks for the Plan would not be completed by the expected outcomes, send the Plan back `praxis-flow-plan` for revision.
+6. If any expected outcomes would be detrimental, send the Plan back to `praxis-flow-plan` for revision.
+7. If any Tasks for the Plan would not be completed by the expected outcomes, send the Plan back to `praxis-flow-plan` for revision.
 8. If there aren't any expected harmful or detrimental outcomes, and all listed Tasks would be completed, approve the Plan.
 
 ## Output
