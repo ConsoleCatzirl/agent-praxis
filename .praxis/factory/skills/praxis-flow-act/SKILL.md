@@ -7,7 +7,7 @@ complexity: Qualitative
 
 # Skill: Praxis Act
 
-Perform an approved Plan and record the Outcome 
+Perform an approved Plan and record the Outcome
 
 ## Origin
 Praxis Template
