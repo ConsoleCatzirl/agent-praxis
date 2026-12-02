@@ -27,7 +27,7 @@ Stage promotion happens through the skill `praxis-promote-${item-or-product}` fo
 
 ## Stage 1: Proposed
 
-An item has been identified, but it's importance or validity is in question.
+An item has been identified, but its importance or validity is in question.
 The item is informative, but not required.
 
 ### Confidence Levels
@@ -60,7 +60,7 @@ None -> Abandoned
 
 The item is asserted and enforced.
 Violations trigger immediate notification and remediation.
-Exceptions required documented rationale.
+Exceptions require a documented rationale.
 
 ### Confidence Levels
 
@@ -122,7 +122,7 @@ None -> Abandoned
 ## Stage 4: Abandoned
 
 The item is deemed incorrect, unimportant, or unfit, with stated rationale.
-The item or it's rationale remains useful for arbitrary synthesis.
+The item or its rationale remains useful for arbitrary synthesis.
 
 ### Confidence Levels
 

@@ -26,7 +26,7 @@ Promotion through Flow State stages happens as each stage's named `praxis-flow-`
 
 ## Stage 1: Proposed
 
-A list of Plans are written that complete all Task criteria.
+A list of Plans is written that complete all Task criteria.
 
 ### Entry Skills
 
