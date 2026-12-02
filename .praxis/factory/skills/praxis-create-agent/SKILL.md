@@ -1,6 +1,6 @@
 ---
 name: praxis-create-agent
-description: Create a new agent in `.praxis/factory/agents/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs a agent that does not exist.
+description: Create a new agent in `.praxis/factory/agents/`, right-sized to its complexity, with its README, list entry, and starting confidence, and commit it. Use when a Plan or Task needs an agent that does not exist.
 confidence: Low
 complexity: Qualitative
 ---
@@ -13,10 +13,10 @@ Create a new agent in the factory: a custom agent definition (a delegate with it
 Praxis Template
 
 ## Purpose
-Add a agent that is right-sized to its purpose, recorded in the factory list and the confidence table, and starts Unstable until use earns it confidence.
+Add an agent that is right-sized to its purpose, recorded in the factory list and the confidence table, and starts Unstable until use earns it confidence.
 
 ## When to Use
-When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new agent is the right size of solution. Check [.praxis/factory/agents.md](../../agents.md) first; if a agent exists that nearly fits, use `praxis-refine-agent` instead.
+When `praxis-flow-plan` finds that no existing factory product, Pattern, or skill can address a Task and a new agent is the right size of solution. Check [.praxis/factory/agents.md](../../agents.md) first; if an agent exists that nearly fits, use `praxis-refine-agent` instead.
 
 ## How it Works
 The skill states the agent's purpose and complexity, builds it, tests it, documents it in its README, lists it in [.praxis/factory/agents.md](../../agents.md), and adds its row to [.praxis/tracking/confidence/agents.csv](../../../tracking/confidence/agents.csv) at Unstable and Low (the factory lifecycle's New to Unstable). Creating, listing and tracking it needs no approval; promoting it needs none either and waits for the evidence the factory lifecycle gives.

@@ -1,6 +1,6 @@
 ---
 name: praxis-create-expectation
-description: Create a new expectation in `.praxis/domains/expectations/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a expectation is to be added to the `expectations` domain.
+description: Create a new expectation in `.praxis/domains/expectations/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an expectation is to be added to the `expectations` domain.
 confidence: Low
 complexity: Qualitative
 ---
@@ -13,10 +13,10 @@ Create a new expectation (a generalized, reasonable effect or result to anticipa
 Praxis Template
 
 ## Purpose
-Add a expectation so that its file, its list entry, its alignment, and its confidence row agree, and so that it starts at the confidence and stage its origin supports.
+Add an expectation so that its file, its list entry, its alignment, and its confidence row agree, and so that it starts at the confidence and stage its origin supports.
 
 ## When to Use
-When the user asks for a expectation, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing expectation; use `praxis-refine-expectation`.
+When the user asks for an expectation, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing expectation; use `praxis-refine-expectation`.
 
 ## How it Works
 The skill checks that the name is new, picks the starting stage and confidence from the evidenced lifecycle's entry paths, writes the item from [.praxis/templates/expectation-template.md](../../../templates/expectation-template.md), aligns it with the items that already exist, and records it in the domain list and the confidence table. It then commits the result as one logical change.
@@ -97,7 +97,7 @@ Identifying:
 The content has nothing to put under a heading.
 
 Solution:
-Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a expectation or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
+Do not delete the heading. Write that nothing applies and why, or reconsider whether this is an expectation or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
 ## Notes
 

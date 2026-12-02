@@ -1,6 +1,6 @@
 ---
 name: praxis-refine-agent
-description: Modify an existing agent in `.praxis/factory/agents/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when a agent's behavior needs fixing or extending.
+description: Modify an existing agent in `.praxis/factory/agents/` with the smallest change that fits the reason, retest it, update its README and confidence row, and commit. Use when an agent's behavior needs fixing or extending.
 confidence: Low
 complexity: Qualitative
 ---
@@ -13,10 +13,10 @@ Iteratively improve an existing agent (a custom agent definition (a delegate wit
 Praxis Template
 
 ## Purpose
-Change a agent while keeping it tested, documented, and honestly tracked, so that its confidence reflects what it does now.
+Change an agent while keeping it tested, documented, and honestly tracked, so that its confidence reflects what it does now.
 
 ## When to Use
-When an Outcome, Analysis, introspection, or the user shows that a agent is wrong, incomplete, or no longer right-sized. Not for adding a new agent; use `praxis-create-agent`.
+When an Outcome, Analysis, introspection, or the user shows that an agent is wrong, incomplete, or no longer right-sized. Not for adding a new agent; use `praxis-create-agent`.
 
 ## How it Works
 The skill classifies the change, makes the smallest edit, re-runs the agent's tests, updates its README, and adjusts the lifecycle and confidence in [.praxis/tracking/confidence/agents.csv](../../../tracking/confidence/agents.csv) by the factory lifecycle: a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision") lowers its confidence one level (High to Medium) and keeps its stage (the hysteresis at Medium), and its current plan count restarts with the new revision.
@@ -40,7 +40,7 @@ The agent's name and the reason for the change.
 5. Make the change, then re-run the agent's recorded tests. Report any test that fails; do not weaken a test to make it pass.
 6. Update the README ([.praxis/templates/factory-product-template.md](../../../templates/factory-product-template.md); refresh `modified`, Status, Confidence): purpose, interface or behavior, tests, and conditions for revision.
 7. Update the row in [.praxis/tracking/confidence/agents.csv](../../../tracking/confidence/agents.csv) (`agent,model,effort,complexity,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`): When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
-   - A major revision of a agent at High lowers it to Medium (a minor or patch revision changes no confidence); it stays Stable, since the stage changes only when confidence leaves Medium (factory lifecycle).
+   - A major revision of an agent at High lowers it to Medium (a minor or patch revision changes no confidence); it stays Stable, since the stage changes only when confidence leaves Medium (factory lifecycle).
    - An Unstable agent stays Unstable; lower its confidence one level if the change was a fix for a harmful outcome (see [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md)).
    - Leave the plan and revision counts to Learn, which writes them from history: this change, once committed, raises its version by its kind, and only a major revision resets its current count.
 8. Stage the change and run the checks that Pattern: Refine a Praxis Component requires before a commit (the checks above and the tests of any staged script); on a failure, fix the cause and check again, and do not commit until it passes. Then commit the change, the README, and the tracking row as one logical change with `git`, giving the reason in the message. The commit carries the trailer of its kind: `Revision: breaking` for a major revision, `Revision: feature` for a minor one, and `Revision: fix` or none for a patch ([.praxis/glossary.md](../../../glossary.md), "Major revision").

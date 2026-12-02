@@ -1,6 +1,6 @@
 ---
 name: praxis-create-opinion
-description: Create a new opinion in `.praxis/domains/opinions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a opinion is to be added to the `opinions` domain.
+description: Create a new opinion in `.praxis/domains/opinions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an opinion is to be added to the `opinions` domain.
 confidence: Low
 complexity: Qualitative
 ---
@@ -13,10 +13,10 @@ Create a new opinion (a preference or qualitative assessment) in the `opinions` 
 Praxis Template
 
 ## Purpose
-Add a opinion so that its file, its list entry, its alignment agree, and so that it starts at the confidence and stage its origin supports.
+Add an opinion so that its file, its list entry, its alignment agree, and so that it starts at the confidence and stage its origin supports.
 
 ## When to Use
-When the user asks for a opinion, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing opinion; use `praxis-refine-opinion`.
+When the user asks for an opinion, or a Flow stage (usually `praxis-flow-learn`, `praxis-flow-introspect` or `praxis-flow-self-review`) proposes one. Not for changing or removing an existing opinion; use `praxis-refine-opinion`.
 
 ## How it Works
 The skill checks that the name is new, picks the starting stage and confidence from the assertion lifecycle's entry paths, writes the item from [.praxis/templates/opinion-template.md](../../../templates/opinion-template.md), aligns it with the items that already exist, and records it in the domain list. It then commits the result as one logical change.
@@ -96,7 +96,7 @@ Identifying:
 The content has nothing to put under a heading.
 
 Solution:
-Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a opinion or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
+Do not delete the heading. Write that nothing applies and why, or reconsider whether this is an opinion or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
 ## Notes
 
