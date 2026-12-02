@@ -31,7 +31,7 @@ None.
 
 ## Conditions for Revision
 
-A lifecycle repeatedly forces a move that the owner judges wrong for the item; the answer is to revise the lifecycle first, through Pattern: Propagate a Rule Through Documents, and then to move the item.
+A lifecycle repeatedly forces a move that the owner judges wrong for the item; the answer is to revise the lifecycle first, together with every document that describes it, and then to move the item.
 
 ## Domain Alignment
 
