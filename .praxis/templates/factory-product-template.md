@@ -1,5 +1,5 @@
 ---
-description: template for `.praxis/factory/${type}/${product}/README.md` (agents, hooks, scripts, and tools; skills use skill-template.md, patterns use pattern-template.md, habits use habit-template.md)). The name follows the Naming section of the type's README.
+description: template for `.praxis/factory/${type}/${product}/README.md` (agents, hooks, scripts, and tools; skills use skill-template.md, patterns use pattern-template.md, habits use habit-template.md). The name follows the Naming section of the type's README.
 ---
 
 # [ Type ]: [ Name ]

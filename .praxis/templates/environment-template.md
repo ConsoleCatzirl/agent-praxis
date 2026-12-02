@@ -40,5 +40,5 @@ Contradictory:
 
 ## Evidence Notes
 
-[ Summary of evidence supporting or contradicting this environmental condition, or note a of lack of evidence ]
+[ Summary of evidence supporting or contradicting this environmental condition, or note a lack of evidence ]
 
