@@ -87,4 +87,3 @@ Name the skill that makes the judgement in the Metric, and say so in Notes; do n
 
 ## Notes
 
-Used first in the project this tree was lifted from; no use yet in this one.
