@@ -8,7 +8,9 @@ Principles follow the assertion-based lifecycle defined at [.praxis/lifecycles/a
 
 Each principle is created at `.praxis/domains/principles/${item-name}.md` from [.praxis/templates/principle-template.md](../../templates/principle-template.md).
 
-A principle's name is a noun phrase headed by a nominalization, a doctrine and not a command ("Anticipation Before Action"). The name states the reason that practices and rules follow from. Items that express one idea at a different commitment share a stem ([.praxis/domains/README.md](../README.md), "Naming").
+## Naming
+
+A principle's name is a noun phrase that names the doctrine ("Anticipation Before Action", "Earned Skills"); a head that is a nominalization is typical and is not required. The name states the reason that practices and rules follow from. A principle differs from a value, which is a quality that can be present to a greater or lesser degree, in stating a doctrine or reason, and from an intention in having a noun and not a gerund as its head. Items that express one idea at a different commitment share a stem ([.praxis/domains/README.md](../README.md), "Naming").
 
 ## List of Principles
 

@@ -19,7 +19,7 @@ def run(files):
         return r.returncode, r.stdout
 
 
-README = "# Rules\n\nx\n\n## Rule Lifecycle\n\nx\n\n## Rule Template\n\nx\n\n## List of Rules\n\nx\n"
+README = "# Rules\n\nx\n\n## Rule Lifecycle\n\nx\n\n## Rule Template\n\nx\n\n## Naming\n\nx\n\n## List of Rules\n\nx\n"
 SKILL_HEADS = ["Origin", "Purpose", "When to Use", "How it Works", "Requirements", "Inputs", "Procedure", "Output",
                "Success Criteria", "Domain Alignment", "Related Skills", "Troubleshooting"]
 
