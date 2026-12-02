@@ -1,6 +1,6 @@
 # Prediction Lifecycle
 
-This document defines the lifecycle stages for plans tracked in `.praxis/state/predictions.md`.
+This document defines the lifecycle stages for predictions tracked in `.praxis/state/predictions.md`.
 Predictions are anticipations of task outcomes made during the Plan phase.
 
 ## Stages
@@ -127,7 +127,7 @@ Target stages and the skills that transition out of this stage:
 
 ## Stage 6: Bypassed
 
-A Plan for all Trivial complexity Tasks, bypassing planning prediction, and discernment
+A Plan for all Trivial complexity Tasks, bypassing planning, prediction, and discernment
 
 ### Entry Skills
 

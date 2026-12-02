@@ -1,6 +1,6 @@
 # Outcome Lifecycle
 
-This document defines the lifecycle stages for plans tracked in `.praxis/state/outcomes.md`.
+This document defines the lifecycle stages for outcomes tracked in `.praxis/state/outcomes.md`.
 An Outcome is the list of effects and results from performing a Plan.
 
 ## Stages
@@ -59,7 +59,7 @@ Target stages and the skills that transition out of this stage:
 
 ## Stage 3: Bypassed
 
-A Plan for all Trivial complexity Tasks, bypassing planning prediction, and discernment
+A Plan for all Trivial complexity Tasks, bypassing planning, prediction, and discernment
 
 ### Entry Skills
 
