@@ -40,7 +40,7 @@ None
 Current state of Tasks and Plans.
 
 ## Success Criteria
-No live iteration-specific state
+Either every check passes and the iteration is reported verified complete, or a failed check stops the skill with a summary of the in-progress Tasks and Plans. Nothing is changed.
 
 ## Domain Alignment
 
