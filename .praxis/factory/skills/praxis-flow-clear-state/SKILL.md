@@ -19,7 +19,7 @@ Remove any named Tasks, Plans, Predictions, Outcomes, and Analyses from state, k
 Remove previous state in preparation for the next Flow iteration
 
 ## When to Use
-After recording and reporting a Flow iteration, and occassionally abandoning state to start fresh.
+After recording and reporting a Flow iteration, and occasionally abandoning state to start fresh.
 
 ## How it Works
 Once the run is complete, the skill writes the iteration's summary, removes every state item, and commits the removal with the summary as its message, so git history keeps the record of the run.

@@ -46,7 +46,7 @@ Low confidence in benefit or usefulness.
 
 May correlate with both accurate and detrimental outcomes.
 May be directly contradicted by evidence.
-May have numerous contradictiory domain items.
+May have numerous contradictory domain items.
 May have limited evidence.
 
 **Entry Levels:**
@@ -66,7 +66,7 @@ Medium:
 
 New or refined items with minimal information.
 Medium confidence in accurate or helpful outcomes.
-May correlate with accurate outcomes, occassional detrimental outcomes.
+May correlate with accurate outcomes, occasional detrimental outcomes.
 Potential ambiguity or contradiction with other domain items.
 No correlated harmful outcomes.
 

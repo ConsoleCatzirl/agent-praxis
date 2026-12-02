@@ -27,7 +27,7 @@ Created Prediction
 
 ## Inputs
 
-Created Predicton
+Created Prediction
 
 ## Procedure
 

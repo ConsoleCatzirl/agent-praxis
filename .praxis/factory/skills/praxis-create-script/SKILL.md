@@ -34,7 +34,7 @@ None
 1. Identify the complexity level of the script.
 2. Identify an ideal implementation for the script:
   - **Regex**: prioritize `.sed` scripts, combined with `grep`, `find`, `head`, `tail`, `cut`, `tr`, `sort`, etc.; Python solutions can use `pythonsed` to re-use `.sed` scripts.
-  - **Mechanical**: Prioritize shell scripts with compound statemens, process redirection, and process substitution for glue code, and Python for shared libraries.
+  - **Mechanical**: Prioritize shell scripts with compound statements, process redirection, and process substitution for glue code, and Python for shared libraries.
   - **Structural**: Prioritize Python for the use of data structures, using `numpy` and `pandas` for advanced cases.
 3. Register the script: add it to [.praxis/factory/scripts.md](../../scripts.md) in alphabetical order, linking to its README, and a row to [.praxis/tracking/confidence/scripts.csv](../../../tracking/confidence/scripts.csv) (`script,complexity,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version`) at `Unstable`, `Low` plan counts `0` and version `1.0.0`, with `source` set to `.praxis/factory/scripts/${script}` and `install` empty.
 

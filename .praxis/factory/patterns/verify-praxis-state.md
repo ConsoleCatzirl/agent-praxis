@@ -46,7 +46,7 @@ Correlated confidence levels:
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 
 Ambiguous:
 

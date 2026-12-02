@@ -27,7 +27,7 @@ Complexity: [ Complexity Level ]
 
 ## Procedure
 
-1. [ orderned list of factory products ]
+1. [ ordered list of factory products ]
 
 ## Conditions for Revision
 
@@ -40,11 +40,11 @@ Complexity: [ Complexity Level ]
 ## Confidence Alignment
 
 Correlated confidence levels:
-- [ List of patterns with correlating condifence ]
+- [ List of patterns with correlating confidence ]
 
 ## Domain Alignment
 
-Reinforceing:
+Reinforcing:
 - [ Names of Domain Items ]
 
 Ambiguous:

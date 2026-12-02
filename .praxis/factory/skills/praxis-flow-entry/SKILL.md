@@ -1,6 +1,6 @@
 ---
 name: praxis-flow-entry
-description: Prompt entry-point for determing current Flow stage
+description: Prompt entry-point for determining current Flow stage
 confidence: Low
 complexity: Qualitative
 ---
