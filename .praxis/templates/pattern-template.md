@@ -11,8 +11,6 @@ Status: [ Lifecycle Stage ]
 
 Confidence: [ Confidence Level ]
 
-Complexity: [ Complexity Level ]
-
 ## Description
 
 [ Detailed description of this pattern ]
@@ -27,7 +25,12 @@ Complexity: [ Complexity Level ]
 
 ## Procedure
 
-1. [ ordered list of factory products ]
+1. [ The first general step: what is done, in this kind of situation. ]
+2. [ The next step, in order. A Procedure is primarily ordered lists, unordered lists, tables, and diagrams (Rule: Procedures MUST Be Primarily Lists, Tables, and Diagrams), with minimal prose only where flow control cannot otherwise be expressed (under 25% of the sentences). No paths and no product names: the implementing skills say how. ]
+
+## Implementing Skills
+
+- [ skill name ]: [ the situation it implements this Pattern for ]
 
 ## Conditions for Revision
 
