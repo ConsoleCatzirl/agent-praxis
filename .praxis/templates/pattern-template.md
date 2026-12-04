@@ -26,7 +26,7 @@ Confidence: [ Confidence Level ]
 ## Procedure
 
 1. [ The first general step: what is done, in this kind of situation. ]
-2. [ The next step, in order. A Procedure is primarily ordered lists, unordered lists, tables, and diagrams (Rule: Procedures MUST Be Primarily Lists, Tables, and Diagrams), with minimal prose only where flow control cannot otherwise be expressed (under 25% of the sentences). No paths and no product names: the implementing skills say how. ]
+2. [ The next step, in order. A Procedure is primarily ordered lists, unordered lists, tables, and diagrams, with minimal prose only where flow control cannot otherwise be expressed (under 25% of the sentences). No paths and no product names: the implementing skills say how. ]
 
 ## Implementing Skills
 
