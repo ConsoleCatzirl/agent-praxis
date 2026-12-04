@@ -9,6 +9,7 @@ This template holds the working plumbing (the flow, skills, lifecycles, template
 ## Contents
 
 - [Getting Started](#getting-started)
+- [Two Ways to Install](#two-ways-to-install)
 - [What a Run Looks Like](#what-a-run-looks-like)
 - [What Is in `.praxis/`](#what-is-in-praxis)
 
@@ -19,6 +20,24 @@ This template holds the working plumbing (the flow, skills, lifecycles, template
 3. Use your favorite tool to ask your favorite model to incorporate `.praxis/` into your project: to read [.praxis/README.md](.praxis/README.md), and to say what in your project it changes.
 
 The authors recommend giving `.praxis/` its own git history, since each stage of a run commits what it changed there.
+
+## Two Ways to Install
+
+The Flow can run on every prompt, or only when you ask for it. Both use the same `.praxis/` directory; they differ in what your project's agent instructions say. Do not copy the Flow section of `AGENTS.md` word for word into an instructions file that already exists: paraphrase it in the file's own voice, keeping what the mode needs.
+
+### On every prompt
+
+- The instructions file tells the agent to begin every prompt by invoking `praxis-flow-entry`, to turn every prompt into Tasks, and to end each run with `praxis-flow-report`, which returns control to you. `AGENTS.md` is written this way.
+- Paraphrase those three instructions, the line on the phases, and the lines on domain items and on state, which say what the agent holds itself to and where a run keeps its records.
+- You start a run by typing a prompt; trivial prompts take the Bypass, a near-empty Plan, Prediction and Outcome, so every prompt still goes through the stages.
+
+### Ad hoc
+
+- The instructions file says only where the Flow lives and when to use it: run the Flow when the user types `praxis-flow`, by invoking the `praxis-flow` skill, and answer other prompts without it.
+- Paraphrase the pointers to `.praxis/README.md` and the glossary and the lines on state and commits, which apply while a run is open, and leave out the instruction to begin every prompt with `praxis-flow-entry`.
+- You start a run by typing `praxis-flow` and a command. The skill sends the command through `praxis-flow-entry`, and the run goes on to the Report. Typing `praxis-flow` alone resumes a run left open in `.praxis/state/`.
+
+Either way, install the skills the instructions name where your agent reads skills: `AGENTS.md`, under "Skills and the Factory", says how, and the ad-hoc install needs `praxis-flow` as well as the `praxis-flow-*` skills.
 
 ## What a Run Looks Like
 
