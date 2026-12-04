@@ -3,6 +3,8 @@ name: praxis-refine-introspection
 description: Correct an introspection's item, or clear it. Scoring forecasts is `praxis-refine-forecast`.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Introspect
 ---
 
 # Skill: Praxis Refine Introspection

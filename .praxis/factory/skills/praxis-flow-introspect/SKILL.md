@@ -3,6 +3,8 @@ name: praxis-flow-introspect
 description: Analyze the whole history of tracking, domains, factory products, and past runs for new Patterns, skill candidates, Signals, contradictions, blind spots, and domain updates that praxis-flow-learn cannot see; score the last introspection's forecasts and write new ones. Use when the user asks for introspection, or after many Flow runs have been recorded.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Introspect
 ---
 
 # Skill: Praxis Introspect

@@ -3,6 +3,8 @@ name: praxis-create-forecast
 description: Write a forecast's item in `.praxis/tracking/forecasts/`, tied to a finding and to one or more Signals, or adjust a forecast in place. Use at the forecast step of `praxis-flow-introspect`.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Introspect
 ---
 
 # Skill: Praxis Create Forecast

@@ -3,6 +3,8 @@ name: praxis-refine-forecast
 description: Score forecasts against the values of their Signals, move a forecast to Tracked at its first score, review the quality of the Signals and the forecasts, and clear forecasts. Use at the scoring step of `praxis-flow-introspect`.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Introspect
 ---
 
 # Skill: Praxis Refine Forecast

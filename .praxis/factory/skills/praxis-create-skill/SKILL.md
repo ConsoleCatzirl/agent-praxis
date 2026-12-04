@@ -3,6 +3,8 @@ name: praxis-create-skill
 description: Create a new skill in `.praxis/factory/skills/` from the skill template, with its tracking row and list entry, and commit it. Use when a Plan needs a procedure the agent follows, usually a qualitative one that no existing skill covers.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Create a Praxis Component
 ---
 
 # Skill: Praxis Create Skill

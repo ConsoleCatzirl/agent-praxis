@@ -3,6 +3,8 @@ name: praxis-flow-clear-state
 description: Clear previous praxis state
 confidence: Low
 complexity: Qualitative
+implements:
+  - Clear Praxis State
 ---
 
 # Skill: Praxis Clear

@@ -3,6 +3,8 @@ name: praxis-refine-skill
 description: Process for iteratively improving skills
 confidence: Low
 complexity: Qualitative
+implements:
+  - Refine a Praxis Component
 ---
 
 # Skill: Praxis Refine Skill
