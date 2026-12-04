@@ -7,8 +7,6 @@ Status: Hypothesized
 
 Confidence: Low
 
-Complexity: Qualitative
-
 ## Description
 
 Change an existing component of the factory with the smallest edit that fits the reason, update its description and tracking row, and commit it as one logical change.
@@ -25,6 +23,12 @@ A Plan changes a product that exists: a habit, a skill, a script or another fact
 
 1. Skill: `praxis-refine-habit` (a habit)
 2. Skill: `praxis-refine-skill` (a skill)
+
+## Implementing Skills
+
+- praxis-refine-habit: a habit
+- praxis-refine-skill: a skill
+- praxis-refine-pattern: a Pattern
 
 ## Conditions for Revision
 

@@ -7,8 +7,6 @@ Status: Hypothesized
 
 Confidence: Low
 
-Complexity: Qualitative
-
 ## Description
 
 Create a new component of the factory from its template, with its list entry and tracking row, check it, and commit it as one logical change.
@@ -25,6 +23,14 @@ A Plan needs a product that does not exist: a habit, a skill, a script, an agent
 
 1. Skill: `praxis-create-habit` (a repeatable sequence of deterministic products)
 2. Skill: `praxis-create-skill` (a skill)
+
+## Implementing Skills
+
+- praxis-create-habit: a habit
+- praxis-create-skill: a skill
+- praxis-create-pattern: a Pattern
+- praxis-create-lifecycle: a lifecycle
+- praxis-create-template: a template
 
 ## Conditions for Revision
 

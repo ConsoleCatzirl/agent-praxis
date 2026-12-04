@@ -7,8 +7,6 @@ Status: Hypothesized
 
 Confidence: Medium
 
-Complexity: Structural
-
 ## Description
 
 Read the Status of each state domain item to determine the progress of the current iteration of the praxis flow.
@@ -29,6 +27,10 @@ Verify state domain items before continuing this praxis-flow iteration.
 
 1. Skill: `praxis-flow-verify-state`
 
+
+## Implementing Skills
+
+- praxis-flow-verify-state: verifying that a run is complete and committed
 
 ## Conditions for Revision
 

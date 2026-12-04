@@ -7,8 +7,6 @@ Status: Hypothesized
 
 Confidence: Medium
 
-Complexity: Structural
-
 ## Description
 
 Verify the state of the current iteration of the praxis flow, then remove every state item and commit the removal with the iteration's summary as its message.
@@ -29,6 +27,10 @@ Clear the state of a finished or abandoned iteration, so that the next praxis-fl
 
 1. Pattern: Verify Praxis State
 2. Skill: `praxis-flow-clear-state`
+
+## Implementing Skills
+
+- praxis-flow-clear-state: clearing the state of a finished run after it is verified
 
 ## Conditions for Revision
 
