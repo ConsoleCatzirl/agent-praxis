@@ -28,6 +28,7 @@ A full list of skills in alphabetical order, with links to files with additional
 - [praxis-create-template](skills/praxis-create-template/SKILL.md)
 - [praxis-create-tool](skills/praxis-create-tool/SKILL.md)
 - [praxis-create-value](skills/praxis-create-value/SKILL.md)
+- [praxis-flow](skills/praxis-flow/SKILL.md)
 - [praxis-flow-act](skills/praxis-flow-act/SKILL.md)
 - [praxis-flow-analyze](skills/praxis-flow-analyze/SKILL.md)
 - [praxis-flow-clear-state](skills/praxis-flow-clear-state/SKILL.md)
