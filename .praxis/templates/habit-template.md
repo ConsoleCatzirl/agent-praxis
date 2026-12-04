@@ -24,6 +24,7 @@ Complexity: [ Regex | Mechanical | Structural: the highest level of its steps, n
 ## Procedure
 
 1. [ Script | Hook | Tool | Habit ]: [ path of the factory product, or the habit's name ] ([ what it does in this step ])
+2. [ The next step, in order. The steps stay numbered list items, each naming one product. ]
 
 ## Interface
 

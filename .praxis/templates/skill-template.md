@@ -30,10 +30,26 @@ implements:
 [ Any inputs this skill accepts. ]
 
 ## Procedure
-1. [ The first step, as one numbered item: what to do, and the files it reads or writes by path. ]
-2. [ The next step. The whole Procedure is one ordered list, numbered 1, 2, 3 ... without gaps or repeats. ]
+1. [ The first step, as one list item: what to do, and the files it reads or writes by path. ]
+2. [ The next step. A Procedure is primarily ordered lists, unordered lists, tables, and diagrams; the items of an ordered list are numbered 1, 2, 3 ... without gaps or repeats (`tmplcheck.py` checks the form and the numbers). ]
    1. [ A sub-step is nested and numbered the same way; a note or a list of cases under a step is indented under it. ]
-3. [ The last step, or what to do when a step fails. No text stands outside the list (`tmplcheck.py` checks it). ]
+   - [ A list of cases under a step may be unordered. ]
+3. [ Many cases or options go in a table: ]
+
+   | [ Case ] | [ What to do ] |
+   |---|---|
+   | [ a case ] | [ the action ] |
+
+4. [ A flow with branches goes in a diagram, a fenced block marked `mermaid`, `dot`, `plantuml`, or `ascii`: ]
+
+   ```mermaid
+   flowchart TD
+     A[ the check ] --> B[ the next step ]
+   ```
+
+5. [ The last step, or what to do when a step fails. ]
+
+[ A line of prose may stand beside the lists only where it describes flow control that a list, a table, or a diagram cannot express (when to loop back, a condition on a whole group of steps), and the prose stays under 25% of the Procedure's sentences. ]
 
 ## Output
 [ What this skill produces ]
