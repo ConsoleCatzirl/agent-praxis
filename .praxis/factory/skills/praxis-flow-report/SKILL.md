@@ -28,7 +28,8 @@ The most recent run of the Praxis Flow
 
 ## Procedure
 
-Summarize all current Plans, Outcomes, Analyses, and any other changes that happened during this flow iteration.
+1. Summarize all current Plans, Outcomes, Analyses, and any other changes that happened during this flow iteration.
+2. Give the summary to the user.
 
 ## Output
 
