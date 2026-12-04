@@ -9,7 +9,7 @@ Confidence: Medium
 
 ## Description
 
-Read the Status of each state domain item to determine the progress of the current iteration of the praxis flow.
+Read the Status of each state domain item to determine the progress of the current iteration of the praxis flow. Verify state domain items before continuing this praxis-flow iteration.
 
 ## Origin
 
@@ -18,10 +18,6 @@ Initial implementation.
 ## Context
 
 Before the state is cleared, and whenever the progress of the current run needs to be confirmed.
-
-## Purpose
-
-Verify state domain items before continuing this praxis-flow iteration.
 
 ## Procedure
 

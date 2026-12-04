@@ -12,10 +12,9 @@ Create a new script in the factory
 ## Origin
 Praxis Template
 
-## Description
+## Purpose
 Implement scripts, right-sized to complexity.
 
-## Purpose
 Create new scripts in the factory
 
 ## When to Use

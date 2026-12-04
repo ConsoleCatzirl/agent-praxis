@@ -14,10 +14,9 @@ Determine the state of the current flow iteration.
 ## Origin
 Praxis Template
 
-## Description
+## Purpose
 Read the contents of `.praxis/state/` and report on its state.
 
-## Purpose
 Verify understanding of the current iteration state.
 
 ## When to Use

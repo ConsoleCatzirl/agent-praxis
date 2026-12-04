@@ -9,7 +9,7 @@ Confidence: Medium
 
 ## Description
 
-Verify the state of the current iteration of the praxis flow, then remove every state item and commit the removal with the iteration's summary as its message.
+Verify the state of the current iteration of the praxis flow, then remove every state item and commit the removal with the iteration's summary as its message. Clear the state of a finished or abandoned iteration, so that the next praxis-flow iteration starts empty and git history keeps the record of the run.
 
 ## Origin
 
@@ -18,10 +18,6 @@ Initial implementation.
 ## Context
 
 At the end of a run, as the last step of `praxis-flow-report`, or when the user asks to start fresh or to abandon the run.
-
-## Purpose
-
-Clear the state of a finished or abandoned iteration, so that the next praxis-flow iteration starts empty and git history keeps the record of the run.
 
 ## Procedure
 
