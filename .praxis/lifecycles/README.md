@@ -25,18 +25,18 @@ The phases of the Flow itself and the skills that move a run from one phase to t
 
 Cover the items in [.praxis/domains/](../domains/), in the Domain family.
 
-* [.praxis/lifecycles/assertion-lifecycle.md](assertion-lifecycle.md)
-* [.praxis/lifecycles/evidenced-lifecycle.md](evidenced-lifecycle.md): evidence-based items
+* [.praxis/lifecycles/assertion-lifecycle.md](assertion-lifecycle.md): asserted items
+* [.praxis/lifecycles/evidenced-lifecycle.md](evidenced-lifecycle.md): evidenced items
 
 ## Factory Lifecycle
 
-Covers the items in [.praxis/factory/](../factory/), in the Domain family.
+Covers the items in [.praxis/factory/](../factory/), in the Factory family.
 
 * [.praxis/lifecycles/factory-lifecycle.md](factory-lifecycle.md)
 
 ## State Lifecycles
 
-Cover the items in `.praxis/state/`, in the State family.
+Cover the items in [.praxis/state/](../state/), in the State family.
 
 * [.praxis/lifecycles/task-lifecycle.md](task-lifecycle.md)
 * [.praxis/lifecycles/plan-lifecycle.md](plan-lifecycle.md)

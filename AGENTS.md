@@ -16,7 +16,7 @@ If two Asserted items contradict, do not choose between them: resolve the contra
 ## Working Rules
 
 ### State
-- Current-run state lives in `.praxis/state/`: tasks, plans, predictions, outcomes, and analyses. Write each using its template in [.praxis/templates/](.praxis/templates/).
+- Current-run state lives in [.praxis/state/](.praxis/state/): tasks, plans, predictions, outcomes, and analyses. Write each using its template in [.praxis/templates/](.praxis/templates/).
 - Update an item's status as it moves through its lifecycle in [.praxis/lifecycles/](.praxis/lifecycles/). Do not skip stages (Rule: Praxis Lifecycles MUST Be Adhered To).
 - To change a Plan, mark it and its Prediction Rejected with a note beginning `Revise:` and write a new Plan that cites it in its Notes; do not edit or delete Rejected items.
 - Do not act on a Plan until its Prediction has been Approved by `praxis-flow-discern`; a Bypass Plan, whose Tasks are all trivial, is the exception.
