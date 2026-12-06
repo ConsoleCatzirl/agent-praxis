@@ -4,7 +4,8 @@
 Mechanical checks of a Plan's text before it is committed : the commonest
 reasons Discern sent Plans back were anchors and counts. For each Plan in `state/plans/` that is still Proposed
 (or the one named), in its Plan Procedure:
-- each backticked path resolves (from the repository root, or `.praxis/`);
+- each backticked path resolves (from the repository root, or `.praxis/`); a bare file name (no directory) is reported only
+  when no file of that name exists anywhere under the repository root, since it may name another directory's file;
 - each quoted string ("..." of 12 characters or more) in an editing step (replace, becomes, insert, anchor,
   old text) that names one file occurs exactly once in it (an anchor for an edit);
 - each count stated next to a known noun (runs, entries, Tasks, Plans, commits, domain items, patterns) is listed,
@@ -12,6 +13,7 @@ reasons Discern sent Plans back were anchors and counts. For each Plan in `state
 Read only; fails soft; exit status 0.
 """
 import argparse
+import os
 import re
 from pathlib import Path
 
@@ -20,6 +22,15 @@ EDIT = re.compile(r"\b(replac\w*|becomes|insert\w*|anchor\w*|old text)\b", re.I)
 #: A template or Claude branch name of the Praxis project, with or without a remote `origin/`, written in backticks like a path; skipped when it
 #: does not resolve.
 BRANCH = re.compile(r"^(origin/)?(feature|bugfix|release)/[\w.-]+$")
+
+
+def names_under(top):
+    """The names of the files under the repository root, `.git` left out: a bare file name in a Plan may be any of them."""
+    seen = set()
+    for _, dirs, files in os.walk(top):
+        dirs[:] = [d for d in dirs if d != ".git"]
+        seen.update(files)
+    return seen
 
 
 def blocks(root):
@@ -52,6 +63,7 @@ def main():
     root = Path(a.root).resolve()
     plans = blocks(root)
     found = 0
+    index = None  # the file names under the repository root, read once and only when a bare name needs it
     for name, body in plans.items():
         if a.plan and a.plan != name:
             continue
@@ -71,8 +83,13 @@ def main():
             for p in paths:
                 r = resolve(root, p)
                 if r is None:
-                    if "/" in p and not BRANCH.match(p):  # a bare file name may be a placeholder or another directory's file
-                        print(f"  step {num}: path does not resolve: {p}"); found += 1
+                    if "/" in p:
+                        if not BRANCH.match(p):
+                            print(f"  step {num}: path does not resolve: {p}"); found += 1
+                    else:  # a bare file name: reported only when no file of that name is anywhere (a name may be another directory's file)
+                        index = names_under(root.parent) if index is None else index
+                        if p not in index:
+                            print(f"  step {num}: file name found nowhere in the repository: {p}"); found += 1
                 elif r.is_file():
                     files.append(r)
             if len(set(files)) == 1 and EDIT.search(st):
