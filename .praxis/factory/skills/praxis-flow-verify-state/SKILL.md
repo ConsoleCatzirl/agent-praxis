@@ -42,8 +42,9 @@ None
 7. Verify every Prediction has an Outcome and an Analysis.
 8. Verify every Outcome is Analyzed or Bypassed.
 9. Verify every Analysis is Processed or Bypassed.
-10. Verify all changes to `.praxis/` are committed.
-11. Report that the current iteration is verified complete.
+10. Verify every Learning is Reported.
+11. Verify all changes to `.praxis/` are committed.
+12. Report that the current iteration is verified complete.
 
 ## Output
 Current state of Tasks and Plans.

@@ -15,7 +15,7 @@ Prepare a new Praxis Flow run by clearing out previous state in `.praxis/state/`
 Praxis Template
 
 ## Purpose
-Remove any named Tasks, Plans, Predictions, Outcomes, and Analyses from state, keeping only header/stub files
+Remove any named Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings from state, keeping only header/stub files
 
 Remove previous state in preparation for the next Flow iteration
 
