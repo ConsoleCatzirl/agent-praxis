@@ -9,7 +9,7 @@ Confidence: Medium
 
 ## Description
 
-Move a factory product to a new stage and confidence when its evidence meets the factory lifecycle: review it and record the evidence, then let `promote.py` write every record and, for a skill entering or leaving Stable, its link.
+Move a factory product to a new stage and confidence when its evidence meets the factory lifecycle: review it and put the evidence in the commit message, then let `promote.py` write every record and, for a skill entering or leaving Stable, its link.
 
 ## Origin
 

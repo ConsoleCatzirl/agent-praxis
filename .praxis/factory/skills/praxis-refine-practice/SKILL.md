@@ -35,7 +35,7 @@ The practice's name and the reason for the change, with any evidence.
 1. Read the following files if they are not already in context: `.praxis/domains/practices/${item-name}.md`, [.praxis/domains/practices/README.md](../../../domains/practices/README.md), [.praxis/templates/practice-template.md](../../../templates/practice-template.md), [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
 2. Classify the reason, and handle it as follows:
    - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the practice, not its phrasing, counts as a minor revision, and content that reverses it as a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision").
-   - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and write the evidence for it in the file.
+   - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and put the evidence for it in the commit message, with a summary in the file (no dated line).
    - **Stage change**: use `praxis-promote-assertion` and return here for the file and table updates.
    - **Abandonment**: an Abandoned practice stays in git history; follow the lifecycle's Cleared stage, judged case by case like any change (step 3).
 3. Judge, case by case, whether to make the change now or to propose it to the owner first (`CLAUDE.md`, "Domain and Tracking Changes"); to propose it, stop here and name it in the `praxis-flow-learn` review.
