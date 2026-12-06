@@ -37,7 +37,7 @@ First match of:
 - If all Plans are Rejected, continue to `praxis-flow-analyze`.
 - If all Plans have actualized Outcomes, continue to `praxis-flow-analyze`.
 - If all actualized Plans and Outcomes have associated Analyses, continue to `praxis-flow-learn`.
-- If all Analyses are Processed, continue to `praxis-flow-record`.
+- If all Analyses are Processed, continue to `praxis-flow-record`; when Record has written Learnings that are still Recorded, continue to `praxis-flow-report` instead, which marks them Reported before it clears the state.
 
 Any other cases should be evaluated case-by-case.
 

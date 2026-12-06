@@ -28,8 +28,9 @@ The most recent run of the Praxis Flow
 
 ## Procedure
 
-1. Summarize all current Plans, Outcomes, Analyses, and any other changes that happened during this flow iteration.
+1. Summarize all current Plans, Outcomes, Analyses, Learnings, and any other changes that happened during this flow iteration.
 2. Give the summary to the user.
+3. Mark each Recorded Learning Reported, and commit the change under `.praxis/` (a Learning is cleared only from Reported).
 
 ## Output
 
