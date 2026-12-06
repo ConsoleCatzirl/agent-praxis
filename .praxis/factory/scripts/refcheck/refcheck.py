@@ -11,8 +11,8 @@ repository (a directory of the project that holds its own `.git`), `.claude/agen
   alone).
 - A backticked `praxis-<name>`, or one inside a `/skills/<name>/` path, must be a skill: a directory of `.praxis/factory/skills/`, or an
   installed skill (`.claude/skills/<name>/`, with the install path in its row of `.praxis/tracking/confidence/skills.csv`).
-- Tokens with a `:` (git revisions, URLs), a single `/word` (slash commands), and `.../` prefixes (any match under the root)
-  are handled as such; a path may also be relative to `factory/` or `factory/scripts/`.
+- Tokens with a `:` (git revisions, URLs), a single `/word` (slash commands), a method name of the Model Context Protocol
+  (`tools/call`), and `.../` prefixes (any match under the root) are handled as such; a path may also be relative to `factory/` or `factory/scripts/`.
 - Matches in the `## Origin` and `## Evidence Notes` sections are records of what was true then: counted apart and listed
   only with --records.
 - `.claude/skills/`: each installed `praxis-*` skill is a directory (not a symlink) whose row in `.praxis/tracking/confidence/skills.csv`
@@ -31,6 +31,16 @@ from pathlib import Path
 #: A template or Claude branch name of the Praxis project, written in backticks like a path; skipped when it
 #: does not resolve.
 BRANCH = re.compile(r"^(feature|bugfix|release)/[\w.-]+$")
+#: A method name of the Model Context Protocol (JSON-RPC), written in backticks like a path (`tools/call`): it names a request,
+#: not a file. Only the methods the protocol defines are skipped, so a look-alike path is still checked.
+MCP = re.compile(r"^(tools/(list|call)|resources/(list|read|subscribe|unsubscribe|templates/list)|prompts/(list|get)"
+                 r"|completion/complete|logging/setLevel|sampling/createMessage|roots/list|elicitation/create)$")
+#: The harness settings files: they exist in a workspace only once a hook or tool is registered or the owner makes them.
+HARNESS = re.compile(r"^\.claude/settings(\.local)?\.json$")
+PLACEHOLDER = re.compile(r"[\s$<>{}\[\]*|:]|^-|^/[a-z-]+$|^(origin|upstream)/")
+SKILL = re.compile(r"`(praxis-[a-z]+(?:-[a-z]+)*)`|/skills/(praxis-[a-z]+(?:-[a-z]+)*)/")
+BARE = re.compile(r"(?<![\w./-])(praxis-[a-z]+(?:-[a-z]+)*)(?![\w-])")  # a name inside a path is a path, not a bare name
+RECORD_HEADS = {"Origin", "Evidence Notes"}
 #: The harness settings files: they exist in a project only once a hook or tool is registered or the owner makes them.
 HARNESS = re.compile(r"^\.claude/settings(\.local)?\.json$")
 PLACEHOLDER = re.compile(r"[\s$<>{}\[\]*|:]|^-|^/[a-z-]+$|^(origin|upstream)/")
@@ -103,7 +113,7 @@ def main():
             msgs = []
             for tok in re.findall(r"`([^`\n]+)`", line):
                 is_path = ("/" in tok or (in_praxis(f, root, outer) and tok.endswith(".md"))) and not PLACEHOLDER.search(tok)
-                if is_path and not BRANCH.match(tok) and not HARNESS.match(tok) and not resolve(tok, f, root, outer):
+                if is_path and not BRANCH.match(tok) and not HARNESS.match(tok) and not MCP.match(tok) and not resolve(tok, f, root, outer):
                     msgs.append(f"path `{tok}` does not exist")
             for sk in {x or y for x, y in SKILL.findall(line)}:
                 if sk not in skills:

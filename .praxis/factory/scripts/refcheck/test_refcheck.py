@@ -75,6 +75,11 @@ def main():
         root = build(d); (Path(d) / ".claude/agents").mkdir(); (Path(d) / ".claude/agents/rev.md").write_text("Reads `incubator/x.md` and `.praxis/glossary.md`.\n")
         code, out = run(root)
         assert "rev.md:1: path `incubator/x.md` does not exist" in out and "glossary.md" not in out.replace("CLAUDE", ""), out
+    with tempfile.TemporaryDirectory() as d:  # an MCP method name is not a missing path; a look-alike is
+        code, out = run(build(d, "A client sends `tools/call` and `resources/read`; not `tools/gone.md`, `tools/callx` or `tool/call`.\n"))
+        assert "`tools/call`" not in out and "`resources/read`" not in out, out
+        for name in ("tools/gone.md", "tools/callx", "tool/call"):
+            assert f"path `{name}` does not exist" in out, (name, out)
     print(f"ok: uninstalled callee, records, {len(cases)} planted references in an installed skill, an installed skill with no SKILL.md or no entry, a symlink, an installed skill with the symlink at its factory path, an installed agent's paths, and branch names")
 
 
