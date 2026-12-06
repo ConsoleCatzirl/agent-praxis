@@ -28,6 +28,9 @@ class History:
         self.root = Path(root).resolve()
         top = self._run(self.root, "rev-parse", "--show-toplevel").strip()
         self.top = Path(top).resolve() if top else self.root
+        if self._run(self.top, "rev-parse", "--is-shallow-repository").strip() == "true":  # the commits the counts come from are missing
+            raise SystemExit(f"history: {self.top} is a shallow repository: the earlier commits these counts are read from are missing, "
+                             "so nothing is counted (git fetch --unshallow, then run it again)")
         rel = self.root.relative_to(self.top).as_posix() if self.root != self.top and self.top in self.root.parents else ""
         self.prefix = rel + "/" if rel else ""
         self._at = {}

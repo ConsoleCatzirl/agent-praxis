@@ -130,7 +130,10 @@ def skills_at_start(root):
     if not head:
         return None
     c, t = head; out = {}
-    hs = history(root)
+    try:
+        hs = history(root)
+    except SystemExit:  # a shallow clone: the commits are missing, so there is no start of the run to compare with
+        return None
     for ln in hs.git("ls-tree", c, "--", hs.at(c) + "factory/skills/").splitlines():
         mode, _, _, path = ln.split(None, 3); name = path.rsplit("/", 1)[-1]
         if mode == "040000":

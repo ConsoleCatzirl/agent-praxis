@@ -359,6 +359,7 @@ def main(argv=None):
     ap.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
     ap.add_argument("--current", action="store_true"); ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
+    history(a.root)  # a shallow clone is refused before anything is counted or written
     changes = compute(a.root, a.current)
     for table, name, old, new in changes:
         print(f"{table} {name} {old} -> {new}")

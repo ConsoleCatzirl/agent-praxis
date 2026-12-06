@@ -65,6 +65,46 @@ class T(unittest.TestCase):
         h = H.History(repo / ".praxis")
         self.assertEqual(h.at("deadbeef"), ".praxis/"); self.assertEqual(h.show("HEAD", "x.md"), ""); self.assertEqual(h.ls("HEAD", "x.md"), [])
 
+    # A shallow clone lacks the history these scripts count from: they refuse it, and say why, instead of counting what is left.
+    def shallow_clone(self):
+        """A scratch workspace (`.praxis` a directory of it) with three commits, the last a `Clear state`, and a depth-1 clone of it."""
+        src = self.d / "src"; src.mkdir(); git(src, "init", "-q")
+        put(src, ".praxis/state/plans.md", "one\n"); git(src, "add", "-A"); git(src, "commit", "-qm", "c1")
+        put(src, ".praxis/state/plans.md", "two\n"); git(src, "commit", "-qam", "c2")
+        put(src, ".praxis/state/plans.md", "three\n"); git(src, "commit", "-qam", "Clear state")
+        dst = self.d / "dst"
+        subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{src}", str(dst)], check=True, capture_output=True)
+        return src, dst
+
+    def test_a_shallow_repository_is_refused(self):
+        src, dst = self.shallow_clone()
+        h = H.History(src / ".praxis")  # the full repository is read as before
+        self.assertEqual(h.show("HEAD~1", "state/plans.md"), "two\n"); self.assertEqual(h.show("HEAD", "no/such.md"), "")
+        with self.assertRaises(SystemExit) as e:
+            H.History(dst / ".praxis")
+        self.assertIn("shallow", str(e.exception))
+
+    def script(self, name, root, *args):
+        return subprocess.run(["python3", "-B", "-I", str(HERE.parent / name / f"{name}.py"), "--root", str(root / ".praxis"), *args], capture_output=True, text=True)
+
+    def test_the_scripts_that_count_from_history_refuse_a_shallow_clone_before_reading_anything(self):
+        src, dst = self.shallow_clone()
+        for name, args in (("plan-counts", ("--current",)), ("plan-counts", ("--current", "--write")), ("flow-signals", ("--current",))):
+            r = self.script(name, dst, *args)
+            self.assertEqual(r.returncode, 1, (name, args, r.stdout, r.stderr))
+            self.assertIn("shallow", r.stderr, (name, args)); self.assertNotIn("Traceback", r.stderr)
+        self.assertEqual(git(dst, "status", "--porcelain"), "")  # --write wrote nothing
+
+    def test_complexitycheck_treats_a_refused_history_as_no_start_of_run(self):
+        src, dst = self.shallow_clone()
+        spec = importlib.util.spec_from_file_location("cc", HERE.parent / "complexitycheck" / "complexitycheck.py")
+        cc = importlib.util.module_from_spec(spec); spec.loader.exec_module(cc)
+        self.assertIsNone(cc.skills_at_start(dst / ".praxis"))  # the gate goes on, as it does when there is no `Clear state` commit
+
+
+if __name__ == "__main__":
+    unittest.main()
+
 
 if __name__ == "__main__":
     unittest.main()
