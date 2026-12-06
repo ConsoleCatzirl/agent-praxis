@@ -59,7 +59,7 @@ Each directory has its own `README.md`, which describes its contents in more det
 - [.praxis/domains/](.praxis/domains/): what the agent commits to, in nine domains (beliefs, environment, expectations, intentions, opinions, practices, principles, rules, values). Asserted items are enforced.
 - [.praxis/factory/](.praxis/factory/): what the agent uses to act: agents, habits, hooks, patterns, scripts, skills, and tools, with the skills that carry out each step of the Flow.
 - [.praxis/lifecycles/](.praxis/lifecycles/): the stages of every item, and the moves between them.
-- `.praxis/state/`: the current run: Tasks, Plans, Predictions, Outcomes, and Analyses.
+- [.praxis/state/](.praxis/state/): the current run: Tasks, Plans, Predictions, Outcomes, and Analyses.
 - [.praxis/templates/](.praxis/templates/): the shape of every file.
 - [.praxis/tracking/](.praxis/tracking/): confidence tables, signals, forecasts, and introspections, which persist across runs.
 - [.praxis/glossary.md](.praxis/glossary.md): definitions of the terms.
