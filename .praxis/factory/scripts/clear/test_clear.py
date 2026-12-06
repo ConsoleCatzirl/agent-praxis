@@ -21,7 +21,7 @@ class T(unittest.TestCase):
     def test_clear(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t); make(root)
-            self.assertEqual(len(clear.clear(root)), 5)
+            self.assertEqual(len(clear.clear(root)), 6)
             for kind, noun in KINDS.items():
                 self.assertEqual([p.name for p in (root / "state" / kind).iterdir()], ["README.md"])
                 text = (root / "state" / f"{kind}.md").read_text()
@@ -31,7 +31,7 @@ class T(unittest.TestCase):
     def test_idempotent_and_dry_run(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t); make(root)
-            self.assertEqual(len(clear.clear(root, dry_run=True)), 5)
+            self.assertEqual(len(clear.clear(root, dry_run=True)), 6)
             self.assertTrue((root / "state/tasks/a-thing.md").exists())
             clear.clear(root); self.assertEqual(clear.clear(root), [])
 

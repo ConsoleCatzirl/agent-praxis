@@ -8,7 +8,7 @@ PRAXIS = HERE.parents[2]
 SCRIPT = HERE / "praxis-flow-clear-state.py"
 STATE = PRAXIS / "factory/scripts/state/state.py"
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-KINDS = {"tasks": "Task", "plans": "Plan", "predictions": "Prediction", "outcomes": "Outcome", "analyses": "Analysis"}
+KINDS = {"tasks": "Task", "plans": "Plan", "predictions": "Prediction", "outcomes": "Outcome", "analyses": "Analysis", "learnings": "Learning"}
 
 
 class T(unittest.TestCase):

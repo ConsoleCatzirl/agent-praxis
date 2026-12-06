@@ -29,8 +29,8 @@ LAYOUT = [
     r"templates/README\.md", r"templates/[a-z-]+-template\.md",
     r"tracking/(README|confidence|signals|forecasts|introspections)\.md", r"tracking/confidence/README\.md", r"tracking/confidence/[a-z-]+\.csv",
     r"tracking/signals/([a-z0-9-]+|README)\.md", r"tracking/(forecasts|introspections)/([a-z0-9-]+|README)\.md",
-    r"state/README\.md", r"state/(tasks|plans|predictions|outcomes|analyses)\.md",
-    r"state/(tasks|plans|predictions|outcomes|analyses)/([a-z0-9-]+|README)\.md",
+    r"state/README\.md", r"state/(tasks|plans|predictions|outcomes|analyses|learnings)\.md",
+    r"state/(tasks|plans|predictions|outcomes|analyses|learnings)/([a-z0-9-]+|README)\.md",
 ]
 DIRS = ["domains", "factory", "lifecycles", "templates", "tracking", "tracking/confidence", "state"]
 
@@ -55,7 +55,7 @@ def main():
     ts = set(tracked)
     dirs = DIRS + [d for d in (f"domains/{p.name}" for p in (root / "domains").iterdir() if p.is_dir())] + \
         [f"factory/{t}" for t in ("agents", "hooks", "patterns", "scripts", "skills", "tools")] + \
-        [f"state/{k}" for k in ("tasks", "plans", "predictions", "outcomes", "analyses")]
+        [f"state/{k}" for k in ("tasks", "plans", "predictions", "outcomes", "analyses", "learnings")]
     for d in dirs:
         if (root / d).is_dir() and f"{d}/README.md" not in ts:
             out.append(f"{d}/: no tracked README.md")

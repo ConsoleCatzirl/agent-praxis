@@ -1,7 +1,7 @@
 """clear.py: clear the per-run state of the Praxis Flow.
 
 Usage (run as `python3 -I`): clear.py [--root ROOT] [--dry-run]
-Removes every item file in state/{tasks,plans,predictions,outcomes,analyses}/ (keeping README.md) and resets the
+Removes every item file in state/{tasks,plans,predictions,outcomes,analyses,learnings}/ (keeping README.md) and resets the
 list files state/{tasks,...}.md to their header and the placeholder entry, which is an example of an entry in backticks
 (`* `[Task](./tasks/task-name.md)``), not a link, since the file it names does not exist; a list that still holds the old linked
 placeholder is changed to it (a list may use `*` or `-` bullets, and keeps its own), and a list with none gets it. It never commits. Exit 0 on success.
@@ -10,7 +10,7 @@ import argparse
 import re
 from pathlib import Path
 
-KINDS = {"tasks": "Task", "plans": "Plan", "predictions": "Prediction", "outcomes": "Outcome", "analyses": "Analysis"}
+KINDS = {"tasks": "Task", "plans": "Plan", "predictions": "Prediction", "outcomes": "Outcome", "analyses": "Analysis", "learnings": "Learning"}
 ENTRY = re.compile(r"^([*-]) \[[^\]]*\]\(\./(\w+)/([^)]+)\)\s*$")  # a real entry, a link (or the old linked placeholder), with a * or - bullet
 PLACEHOLDER = re.compile(r"^([*-]) `\[[^\]]*\]\(\./(\w+)/(\w+)-name\.md\)`\s*$")  # the placeholder: an example in backticks, no link
 
