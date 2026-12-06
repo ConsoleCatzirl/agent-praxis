@@ -11,6 +11,7 @@ A list of state types in the order they are created:
 - **Predictions**: Expected outcomes for each Plan.
 - **Outcomes**: Recorded outcomes after performing each Plan.
 - **Analyses**: Comparisons of Predictions and Outcomes.
+- **Learnings**: What the run learned, written by `praxis-flow-record` (Recorded) and given to the user by `praxis-flow-report` (Reported).
 
 A Plan takes steps towards fulfilling one or more Tasks.
 A Plan gets a Prediction.

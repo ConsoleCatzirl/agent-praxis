@@ -98,7 +98,7 @@ When the same idea appears in several files, one of them owns it and the others 
 
 [.praxis/lifecycles/](lifecycles/): the stages of every item, and the phases of the Flow itself ([.praxis/lifecycles/flow-lifecycle.md](lifecycles/flow-lifecycle.md)). [.praxis/lifecycles/README.md](lifecycles/README.md) lists them by what they govern: domain items, factory products, state items, and tracking items.
 
-[.praxis/state/](state/): the current run. Tasks, Plans, Predictions, Outcomes and Analyses, each with its list and directory; [.praxis/factory/README.md](factory/README.md) defines the complexity levels and [.praxis/state/analyses/README.md](state/analyses/README.md) the result types. State is cleared at the end of every run, so git history is the record of past runs.
+[.praxis/state/](state/): the current run. Tasks, Plans, Predictions, Outcomes, Analyses and Learnings, each with its list and directory; [.praxis/factory/README.md](factory/README.md) defines the complexity levels and [.praxis/state/analyses/README.md](state/analyses/README.md) the result types. State is cleared at the end of every run, so git history is the record of past runs.
 
 [.praxis/templates/](templates/): one template per kind of file, including the templates for new lifecycles ([.praxis/templates/state-lifecycle-template.md](templates/state-lifecycle-template.md) for state items, [.praxis/templates/domain-lifecycle-template.md](templates/domain-lifecycle-template.md) for domain items and factory products, [.praxis/templates/confidence-lifecycle-template.md](templates/confidence-lifecycle-template.md) for the confidence lifecycle).
 
