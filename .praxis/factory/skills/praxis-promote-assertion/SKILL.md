@@ -44,15 +44,15 @@ The item, the proposed move, and the evidence (state files, commits, or user sta
 2. Match the evidence to a row of the table. If no row matches, stop: the item does not move.
 3. Check the move: the stage move is an edge of the Stage Flow in [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), the confidence move is a path in [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md), and the new stage allows the new confidence. If any check fails, stop.
 4. For a move into Asserted, Abandoned, or Cleared, judge case by case whether the owner's word is needed (`CLAUDE.md`, "Domain and Tracking Changes"). Present a contradiction between Asserted items as thesis, antithesis, and a proposed synthesis ([.praxis/glossary.md](../../../glossary.md)) before abandoning either.
-5. Record the evidence in the item (through `praxis-refine-<domain>`), then write the new Status, Confidence and `modified` time into the item. For Cleared, remove the file with `git rm` and delete its entry in `.praxis/domains/${domain}.md`.
+5. Put the evidence in the commit message and revise the item's summary of it (through `praxis-refine-<domain>`; no dated line), then write the new Status, Confidence and `modified` time into the item. For Cleared, remove the file with `git rm` and delete its entry in `.praxis/domains/${domain}.md`.
 6. Commit as one logical change; for Cleared, git history is the record.
 
 ## Output
-An item at its new stage and confidence, with its evidence recorded, and a commit.
+An item at its new stage and confidence, with its evidence in the commit message and its summary revised.
 
 ## Success Criteria
 - The move is a legal path and matches a row of the table.
-- The evidence is written in the item.
+- The evidence is in the commit message and the item's summary is revised.
 - Consent was obtained where required.
 - A Cleared item is gone from its domain list and directory.
 

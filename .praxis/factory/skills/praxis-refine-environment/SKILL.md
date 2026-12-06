@@ -33,7 +33,7 @@ The environment's name and the reason for the change, with any evidence.
 1. Read the following files if they are not already in context: `.praxis/domains/environment/${item-name}.md`, [.praxis/domains/environment/README.md](../../../domains/environment/README.md), [.praxis/templates/environment-template.md](../../../templates/environment-template.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md), and [.praxis/lifecycles/confidence-lifecycle.md](../../../lifecycles/confidence-lifecycle.md).
 2. Classify the reason, and handle it as follows:
    - **Wording or content**: edit only the sections that the reason touches. Content that changes the meaning of the environment, not its phrasing, counts as a minor revision, and content that reverses it as a major revision ([.praxis/glossary.md](../../../glossary.md), "Major revision").
-   - **New evidence**: add it under Evidence Notes with where it came from (a Plan, Outcome, Analysis or user statement). Evidence from one Flow run counts once, however many times it was used in that run.
+   - **New evidence**: put it in the commit message with where it came from (a Plan, Outcome, Analysis or user statement), and revise the summary under Evidence Notes (the count of independent runs and the reason; no dated line). Evidence from one Flow run counts once, however many times it was used in that run.
    - **Confidence change**: apply only a change that a path in the confidence lifecycle allows, and write the evidence for it in the file.
    - **Stage change**: use `praxis-promote-evidenced` and return here for the file and table updates.
    - **Abandonment**: a Debunked environment stays in git history; follow the lifecycle's Cleared stage, judged case by case like any change (step 3).
@@ -83,7 +83,7 @@ Identifying:
 The only support for the change is one Outcome or one remark.
 
 Solution:
-Record it under Evidence Notes and leave the content and confidence alone until it recurs independently, or the user directs the change.
+Put it in the commit message, note it in the Evidence Notes summary, and leave the content and confidence alone until it recurs independently, or the user directs the change.
 
 ### Issue: The change contradicts something the user stated directly
 
