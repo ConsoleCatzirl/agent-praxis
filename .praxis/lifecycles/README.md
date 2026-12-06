@@ -43,6 +43,7 @@ Cover the items in [.praxis/state/](../state/), in the State family.
 * [.praxis/lifecycles/prediction-lifecycle.md](prediction-lifecycle.md)
 * [.praxis/lifecycles/outcome-lifecycle.md](outcome-lifecycle.md)
 * [.praxis/lifecycles/analysis-lifecycle.md](analysis-lifecycle.md)
+* [.praxis/lifecycles/learning-lifecycle.md](learning-lifecycle.md): a learning of the run, Recorded and then Reported
 
 ## Tracking Lifecycles
 

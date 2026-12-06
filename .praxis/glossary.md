@@ -75,6 +75,10 @@ A custom agent hook in the Factory: a Claude Code hook, a program the harness ru
 
 Whether a factory product is installed where Claude Code finds it, tracked apart from its stage in the factory lifecycle: the `install` column of its tracking table holds the install path while it is installed and is empty otherwise, and its factory path is then a symlink to its files. A skill is installed at the confidence `praxis-promote-factory` gives. See [.praxis/factory/skills/README.md](factory/skills/README.md).
 
+### Learning
+
+One thing the run learned, written in `.praxis/state/learnings/` when the run is recorded (Recorded) and given to the user in the report (Reported). See [.praxis/lifecycles/learning-lifecycle.md](lifecycles/learning-lifecycle.md).
+
 ### Lifecycle
 
 The stages an item can be in and the paths between them. Each component has one file in [.praxis/lifecycles/](lifecycles/). Every lifecycle has the implicit stages New and Cleared.
@@ -147,7 +151,7 @@ A procedure the agent follows, at the complexity level it declares (Qualitative 
 
 ### State
 
-The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, and Analyses. `praxis-flow-clear-state` removes them and commits the removal with the iteration's summary as its message, at the end of a run.
+The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings. `praxis-flow-clear-state` removes them and commits the removal with the iteration's summary as its message, at the end of a run.
 
 ### Task
 
