@@ -1,5 +1,5 @@
 """Tests for promote.py on a temporary project with a copy of the real lifecycles. Run: python3 -I test_promote.py"""
-import os, shutil, subprocess, sys, tempfile, unittest
+import shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -67,10 +67,10 @@ class T(unittest.TestCase):
         self.assertFalse(self.installed("praxis-zebra")); self.assertTrue((self.root / "factory/skills/praxis-zebra/SKILL.md").is_file())
         self.assertFalse((self.root / "factory/skills/praxis-zebra").is_symlink()); self.assertFalse((self.ws / ".claude/skills/praxis-zebra").exists()); self.assertIn("None,Retired,.praxis/factory/skills/praxis-zebra,,2,3,1", (self.root / "tracking/confidence/skills.csv").read_text())
 
-    def test_evidence_is_written_with_the_move_and_refused_for_a_domain_item(self):
+    def test_evidence_is_printed_with_the_move_and_refused_for_a_domain_item(self):
         sk = self.root / "factory/skills/praxis-zebra/SKILL.md"; sk.write_text(sk.read_text() + "\n## Notes\n\nNone yet.\n")
         r = self.run_p("skill", "praxis-zebra", "--confidence", "Low", "--evidence", "Plan P: Helpful, so the level moves."); self.assertEqual(r.returncode, 0, r.stderr)
-        notes = sk.read_text().split("## Notes")[-1]; self.assertIn("Plan P: Helpful, so the level moves.", notes); self.assertNotIn("None yet.", notes)
+        self.assertIn("evidence for the commit message: skill praxis-zebra: Plan P: Helpful, so the level moves.", r.stdout); self.assertNotIn("Plan P: Helpful", sk.read_text())
         r = self.run_p("belief", "Zebras Are Striped", "--confidence", "Low", "--evidence", "x"); self.assertEqual(r.returncode, 1); self.assertIn("--evidence is for a product", r.stderr)
 
     def test_an_agent_installs_from_low_and_a_hook_registers_at_high(self):

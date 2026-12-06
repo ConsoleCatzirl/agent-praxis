@@ -31,7 +31,7 @@ Part of the template's script set.
 - It writes the item's `Status:`, `Confidence:` and `modified` lines (for a skill, the frontmatter `confidence:`) and the tracking row (beliefs, expectations, patterns, products).
 - For an agent, it installs and uninstalls like a skill, from Low confidence (the Agent tool calls only installed agents: [.praxis/factory/skills/praxis-promote-factory/SKILL.md](../../skills/praxis-promote-factory/SKILL.md)).
 - For a hook or a tool, it registers the product with the harness through `factory.py register` when its confidence reaches High and unregisters it at None or Retired (a registered product stays registered between), and writes the `install` column; it refuses, writing nothing, when the README has no `## Registration` section.
-- `--evidence TEXT` writes a dated evidence line through `factory.py evidence` (a product or a Pattern); a domain item refuses it.
+- `--evidence TEXT` prints the evidence line through `factory.py evidence` for the commit message, and writes it to no file (a product or a Pattern); a domain item refuses it.
 - For a skill, it follows the install thresholds of [.praxis/factory/skills/praxis-promote-factory/SKILL.md](../../skills/praxis-promote-factory/SKILL.md) through `install.py`: it installs the skill when its confidence reaches High (a `praxis-flow-*` skill: Medium), uninstalls it at None or Retired, keeps it as it is otherwise, and writes the `install` column (the install path, or empty).
 - Prints each change. Never commits.
 

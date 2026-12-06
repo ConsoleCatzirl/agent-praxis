@@ -20,7 +20,6 @@ import csv
 import datetime
 import importlib.util
 import io
-import os
 import re
 import sys
 from pathlib import Path
@@ -230,7 +229,7 @@ def main():
     ap.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
     ap.add_argument("--link-root"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("kind"); ap.add_argument("name"); ap.add_argument("--status"); ap.add_argument("--confidence")
-    ap.add_argument("--evidence", help="a line of evidence for the move, written with `factory.py evidence` (a product or a Pattern)")
+    ap.add_argument("--evidence", help="a line of evidence for the move, printed by `factory.py evidence` for the commit message (a product or a Pattern)")
     a = ap.parse_args()
     if not (a.status or a.confidence):
         ap.error("give --status, --confidence, or both")

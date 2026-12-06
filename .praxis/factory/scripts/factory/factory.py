@@ -17,8 +17,7 @@ Usage (run as `python3 -I`): factory.py [--root ROOT] [--dry-run] COMMAND ...
       Delete the product's files, its list entry and its table row. Refuses, writing nothing, while another live file names it (listed
       with file and line) unless --force; refuses an installed or registered product (uninstall or unregister it first).
   evidence TYPE NAME TEXT
-      Append `YYYY-MM-DD TEXT` to the product's evidence: a script's, habit's, agent's, hook's or tool's README before its Conditions for
-      Revision, a skill's Notes, a Pattern's Evidence Notes.
+      Print the evidence line for the commit message (nothing is written to a file); the product's file keeps a summary, revised by hand.
   install TYPE NAME | uninstall TYPE NAME   (TYPE: skill, agent)
       Move the files to where Claude Code finds them (`install.py`: `.claude/skills/NAME/`, `.claude/agents/NAME.md`), leave the symlink at the
       factory path, point a skill's list entry at the installed files, and write the `install` column of the row; `uninstall` reverses it.
@@ -257,23 +256,10 @@ def rename(root, ptype, old, new, dry):
 
 
 def evidence(root, ptype, name, text, dry):
+    """Print the evidence line for the commit message; no file is written (history belongs in git)."""
     d, desc, *_ = where(root, ptype, name)
     if not desc.is_file(): raise Refuse(f"no {ptype} {name}")
-    line = f"{datetime.date.today().isoformat()} {text}"; s = desc.read_text()
-    if ptype == "skill": head = "## Notes"
-    elif ptype == "pattern": head = "## Evidence Notes"
-    else: head = "## Conditions for Revision"
-    m = re.search(rf"(?m)^{re.escape(head)}\s*$", s)
-    if not m: raise Refuse(f"{desc.relative_to(root)} has no '{head}' section")
-    if head in ("## Notes", "## Evidence Notes"):
-        nxt = re.search(r"(?m)^## ", s[m.end():]); end = m.end() + nxt.start() if nxt else len(s)
-        body = s[m.end():end].strip("\n")
-        body = "" if body.strip() in ("None yet.", "none", "None.") else body + "\n\n"
-        new = s[:m.end()] + "\n\n" + body + line + "\n" + ("\n" + s[end:] if nxt else "")
-    else:
-        new = s[:m.start()] + line + "\n\n" + s[m.start():]
-    if not dry: desc.write_text(new)
-    return [("would add" if dry else "added") + f" an evidence line to {desc.relative_to(root)}"]
+    return [f"evidence for the commit message: {ptype} {name}: {text}"]
 
 
 SETTINGS = ".claude/settings.json"
