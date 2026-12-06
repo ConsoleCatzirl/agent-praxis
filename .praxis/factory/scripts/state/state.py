@@ -7,14 +7,15 @@ Usage (run as `python3 -I`; ROOT defaults to the .praxis that holds this script)
   state.py [--root ROOT] check reflect|complete
   state.py [--root ROOT] next
   state.py [--root ROOT] act <plan> | analyze <plan> | bypass <plan> <task>... | verdict <plan> approve|revise|reject [--note N]
-kinds: task plan prediction outcome analysis. Exit 0 on success, 1 on a refusal (the reason on stderr).
+kinds: task plan prediction outcome analysis learning. Exit 0 on success, 1 on a refusal (the reason on stderr).
 `check reflect` is the gate of Reflect: it prints one line per Task that is neither Rejected nor listed in a Plan that is not
 Rejected, and per Plan that is neither Rejected nor has an Outcome, and exits 1 when there is any; else prints `ok` and exits 0.
 `check complete` is the gate of clearing: it prints one line per item whose status is not a stage the lifecycle's Stage Flow
 leads to `Cleared` from, per Plan with no Prediction, and per Plan that is not Rejected with no Outcome or no Analysis, plus the
 findings of `check reflect`; it exits 1 when there is any, else prints `ok` (or `ok: no state items`) and exits 0.
 `next` prints the skill of the next Flow stage and the case of `praxis-flow-entry` that chose it (cases 2-11; case 1, a new
-request, is the skill's judgement), or `none`. The stage-end moves check every move against the lifecycles before writing any:
+request, is the skill's judgement), or `none`; a Recorded Learning with the Analyses Processed sends case 11 to `praxis-flow-report`,
+which marks it Reported (a Learning is cleared only from Reported, so `check complete` finds a Recorded one). The stage-end moves check every move against the lifecycles before writing any:
 `act` (an Outcome with its text written: the Prediction Actualized, the Plan's Tasks and the Plan Completed), `analyze` (an
 Analysis with its Result: the Predictions of the Plan and of the Rejected Plans its Notes name Analyzed, the Outcome Analyzed),
 `bypass` (a Bypassed Plan listing the Tasks, its Bypassed Prediction and Outcome, the Tasks Approved then Completed), and
@@ -37,6 +38,7 @@ KINDS = {
     "prediction": ("predictions", "Status", "Created"),
     "outcome": ("outcomes", "Outcome Status", "Actualized"),
     "analysis": ("analyses", "Analysis Status", "Created"),
+    "learning": ("learnings", "Learning Status", "Recorded"),
 }
 
 
@@ -277,6 +279,8 @@ def next_stage(root, is_dirty):
         if A and any(x != "Processed" for x in A):
             return 10, "praxis-flow-learn"
         if A and all(x == "Processed" for x in A):
+            if "Recorded" in st["learning"]:  # Record has written the run's Learnings: only Report is left
+                return 11, "praxis-flow-report"
             return 11, "praxis-flow-record"
     return None, "none"
 

@@ -15,7 +15,7 @@ class T(unittest.TestCase):
         self.t = tempfile.TemporaryDirectory(); self.root = Path(self.t.name)
         for sub in ("lifecycles", "templates"):
             shutil.copytree(PRAXIS / sub, self.root / sub)
-        for d in ("tasks", "plans", "predictions", "outcomes", "analyses"):
+        for d in ("tasks", "plans", "predictions", "outcomes", "analyses", "learnings"):
             (self.root / "state" / d).mkdir(parents=True)
             (self.root / "state" / f"{d}.md").write_text(f"# {d}\n\n")
 
@@ -50,6 +50,21 @@ class T(unittest.TestCase):
         for kind, nxt in (("plan", "Approved"), ("prediction", "Approved"), ("outcome", "Analyzed"), ("analysis", "Processed")):
             self.assertEqual(run(self.root, "new", kind, "X").returncode, 0)
             self.assertEqual(run(self.root, "set", kind, "X", nxt).returncode, 0, kind)
+
+    def test_learning_kind_and_its_stage_flow(self):
+        r = run(self.root, "new", "learning", "Check first"); self.assertEqual(r.returncode, 0, r.stderr)
+        text = (self.root / "state/learnings/check-first.md").read_text()
+        self.assertIn("# Learning: Check first", text); self.assertIn("Learning Status: Recorded", text)
+        self.assertIn("[Check first](./learnings/check-first.md)", (self.root / "state/learnings.md").read_text())
+        r = run(self.root, "set", "learning", "Check first", "Cleared"); self.assertEqual(r.returncode, 1)  # Recorded is not cleared
+        self.assertEqual(run(self.root, "set", "learning", "Check first", "Reported").returncode, 0)
+        self.assertIn("check-first: Reported", run(self.root, "list", "learning").stdout)
+
+    def test_a_recorded_learning_blocks_complete_and_routes_to_report(self):
+        run(self.root, "new", "learning", "L")
+        r = run(self.root, "check", "complete"); self.assertEqual(r.returncode, 1); self.assertIn("learning l: Recorded", r.stdout)
+        run(self.root, "set", "learning", "L", "Reported")
+        self.assertEqual(run(self.root, "check", "complete").returncode, 0)
 
     def test_bypass_and_field(self):
         r = run(self.root, "new", "plan", "B", "--status", "Bypassed", "--field", "Complexity=Regex"); self.assertEqual(r.returncode, 0, r.stderr)
@@ -150,6 +165,9 @@ class T(unittest.TestCase):
         self.assertIn("praxis-flow-plan (case 4)", self.nxt())
         run(self.root, "set", "task", "Fix the automation", "Rejected")  # (planned and done in a real run; rejected here to go on)
         run(self.root, "set", "analysis", "P", "Processed")
+        run(self.root, "new", "learning", "Read first")  # Record wrote a Learning: only Report is left
+        self.assertIn("praxis-flow-report (case 11)", self.nxt())
+        run(self.root, "set", "learning", "Read first", "Reported")
         self.assertIn("praxis-flow-record, then praxis-flow-report (which clears the state) (case 3)", self.nxt())  # every item final: Record, not a clear
         self.assertEqual(run(self.root, "check", "complete").returncode, 0)
 
