@@ -35,12 +35,6 @@ BRANCH = re.compile(r"^(feature|bugfix|release)/[\w.-]+$")
 #: not a file. Only the methods the protocol defines are skipped, so a look-alike path is still checked.
 MCP = re.compile(r"^(tools/(list|call)|resources/(list|read|subscribe|unsubscribe|templates/list)|prompts/(list|get)"
                  r"|completion/complete|logging/setLevel|sampling/createMessage|roots/list|elicitation/create)$")
-#: The harness settings files: they exist in a workspace only once a hook or tool is registered or the owner makes them.
-HARNESS = re.compile(r"^\.claude/settings(\.local)?\.json$")
-PLACEHOLDER = re.compile(r"[\s$<>{}\[\]*|:]|^-|^/[a-z-]+$|^(origin|upstream)/")
-SKILL = re.compile(r"`(praxis-[a-z]+(?:-[a-z]+)*)`|/skills/(praxis-[a-z]+(?:-[a-z]+)*)/")
-BARE = re.compile(r"(?<![\w./-])(praxis-[a-z]+(?:-[a-z]+)*)(?![\w-])")  # a name inside a path is a path, not a bare name
-RECORD_HEADS = {"Origin", "Evidence Notes"}
 #: The harness settings files: they exist in a project only once a hook or tool is registered or the owner makes them.
 HARNESS = re.compile(r"^\.claude/settings(\.local)?\.json$")
 PLACEHOLDER = re.compile(r"[\s$<>{}\[\]*|:]|^-|^/[a-z-]+$|^(origin|upstream)/")

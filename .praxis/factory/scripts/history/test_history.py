@@ -67,7 +67,7 @@ class T(unittest.TestCase):
 
     # A shallow clone lacks the history these scripts count from: they refuse it, and say why, instead of counting what is left.
     def shallow_clone(self):
-        """A scratch workspace (`.praxis` a directory of it) with three commits, the last a `Clear state`, and a depth-1 clone of it."""
+        """A scratch project (`.praxis` a directory of it) with three commits, the last a `Clear state`, and a depth-1 clone of it."""
         src = self.d / "src"; src.mkdir(); git(src, "init", "-q")
         put(src, ".praxis/state/plans.md", "one\n"); git(src, "add", "-A"); git(src, "commit", "-qm", "c1")
         put(src, ".praxis/state/plans.md", "two\n"); git(src, "commit", "-qam", "c2")
