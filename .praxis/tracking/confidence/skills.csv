@@ -23,6 +23,7 @@ praxis-create-skill,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-cre
 praxis-create-template,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-create-template,,0,0,1.0.0
 praxis-create-tool,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-create-tool,,0,0,1.0.0
 praxis-create-value,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-create-value,,0,0,1.0.0
+praxis-find-lower-complexity-components,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-find-lower-complexity-components,,0,0,1.0.0
 praxis-flow,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-flow,,0,0,1.0.0
 praxis-flow-act,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-flow-act,,0,0,1.0.0
 praxis-flow-analyze,,,Qualitative,Low,Unstable,.praxis/factory/skills/praxis-flow-analyze,,0,0,1.0.0
