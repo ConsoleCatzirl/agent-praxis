@@ -87,6 +87,9 @@ Grammar describing the allowed transitions out of this stage for each confidence
 ## Stage 3: Established
 
 The item has been confirmed repeatedly with no significant contradictions. It is treated as reliable for anticipation and decision-making.
+The stage is always adhered to, and every violation is always reported: a violation is acting or predicting against what the item states, named in the Prediction Assessment when a Plan would cause it and in the Analysis when an outcome did.
+It is not a violation when the evidence is contradictory: contradictory evidence lowers confidence as normal (the Challenged stage).
+A violation of an item at Complete confidence is a blocker: Discern sends the Plan back for revision once, and a second violation of the same item rejects the Plan and leaves its Tasks unfulfilled, which the Analysis shows and Learn, Report and Record process as usual.
 
 ### Confidence Levels
 
