@@ -58,9 +58,9 @@ None -> Abandoned
 
 ## Stage 2: Asserted
 
-The item is asserted and enforced.
-Violations trigger immediate notification and remediation.
-Exceptions require a documented rationale.
+The item is asserted and enforced: it is always adhered to, and every violation is always reported.
+A violation is named in the Prediction Assessment when a Plan would cause it and in the Analysis when an outcome did; an exception requires a documented rationale.
+A violation of an item at Complete confidence is a blocker: Discern sends the Plan back for revision once, and a second violation of the same item rejects the Plan and leaves its Tasks unfulfilled, which the Analysis shows and Learn, Report and Record process as usual.
 
 ### Confidence Levels
 

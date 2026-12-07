@@ -34,7 +34,11 @@ The Prediction in `.praxis/state/predictions/`, its Plan in `.praxis/state/plans
 3. Review the lists of domain items (`.praxis/domains/*.md`), and the details of any item relevant to the Prediction or the Plan.
 4. Write the Prediction Assessment in the Prediction, since Predict only anticipates: scan the domains and name the items the Plan could affect, how its anticipated outcomes align with them, and any follow-up changes that should happen.
 5. Check every Task's criteria against the anticipated outcomes and the Plan's procedure. Check the Prediction's key facts by reading or running a read-only command, not from memory; a fact you could not check is marked unverified.
-6. Choose one verdict:
+6. Check the Plan and its Prediction against every Asserted and Established domain item they bear on, by judgement (qualitative: no script reads it; [.praxis/lifecycles/assertion-lifecycle.md](../../../lifecycles/assertion-lifecycle.md), [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md)): the items named in the Assessment of step 4, and any other item whose statement the Plan's steps or anticipated outcomes act or predict against.
+   - Write each violation into the Prediction Assessment: the item, how the Plan would violate it, and the rationale when it is an exception; when none is found, say so and say what was read.
+   - A violation of an item below Complete confidence is reported and does not by itself decide the verdict: the other steps decide, and the departure is named, as the lifecycle's exception allows.
+   - A violation of an item at Complete confidence is a blocker: Revise the Plan the first time, naming the item in the `Revise:` note; when a revision (its Notes cite the Rejected Plan, whose `Revise:` note names the item) violates the same item again, Reject it, which marks its Tasks Rejected so that they stay unfulfilled for the Analysis.
+7. Choose one verdict:
    - **Approve**: no anticipated outcome is harmful, none is detrimental enough to need a change, and every criterion of every Task would be met as written. Mark the Plan Approved and its Prediction Approved, and continue to `praxis-flow-act`.
    - **Revise**: nothing is harmful, but the Plan is insufficient (for example some criteria would go unmet, or an outcome is detrimental) and another revision is likely to make progress. Mark the Plan and its Prediction Rejected with a note beginning `Revise:` that says exactly what the next Plan must address, then return to `praxis-flow-plan`. The new Plan cites the Rejected one in its Notes.
    - **Reject**: mark the Plan and its Prediction Rejected, and mark the affected Tasks Rejected, and continue to `praxis-flow-analyze`. Reject when any anticipated outcome would be harmful, or when revising is no longer likely to make progress.
@@ -46,8 +50,9 @@ The Prediction in `.praxis/state/predictions/`, its Plan in `.praxis/state/plans
      Record this in the reasoning so the user can see why revising stopped.
    - Never approve a Plan on a condition. If a step needs a decision from the user first (approving a list, choosing between options), ask the user at Discern, or split the Plan so that the step is its own Plan whose Prediction awaits the answer.
    - Revise (not Reject) also when:
-      - the user proposes a different path that still serves the same Tasks, before the Plan is Approved.
-   - Reject (not Revise) when the Plan would be harmful, when revising is no longer making progress, or when the user's different path changes the Tasks themselves: reject the Plan and Prediction, mark the affected Tasks Rejected, and write the new Tasks with `praxis-flow-decompose`.
+      - the user proposes a different path that still serves the same Tasks, before the Plan is Approved;
+      - the Plan would violate an item at Complete confidence for the first time (step 6).
+   - Reject (not Revise) when the Plan would be harmful, when revising is no longer making progress, when a revision violates the same item at Complete confidence again (step 6), or when the user's different path changes the Tasks themselves: reject the Plan and Prediction, mark the affected Tasks Rejected, and write the new Tasks with `praxis-flow-decompose`.
    - When the user answers a question the Plan asked, apply the answer: the verdict follows from what the Plan would now do. If it is unclear whether a message changes the path or only answers a question, ask the user one question.
    - When a review finds that a Task's criterion is wrong as stated (a count, a contradiction with another criterion), correct the Task and say so in its Notes, with the user's consent when the change alters what the user asked for.
 7. Say what would have changed the verdict, and record the reasons in the Prediction Assessment so the user can see why.
