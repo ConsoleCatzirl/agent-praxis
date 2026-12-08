@@ -3,6 +3,7 @@ add-item,Structural,Low,Unstable,.praxis/factory/scripts/add-item,,0,0,1.0.0
 aligncheck,Structural,Low,Unstable,.praxis/factory/scripts/aligncheck,,0,0,1.0.0
 checks,Mechanical,Low,Unstable,.praxis/factory/scripts/checks,,0,0,1.0.0
 clear,Mechanical,Low,Unstable,.praxis/factory/scripts/clear,,0,0,1.0.0
+codecheck,Structural,Low,Unstable,.praxis/factory/scripts/codecheck,,0,0,1.0.0
 complexitycheck,Structural,Low,Unstable,.praxis/factory/scripts/complexitycheck,,0,0,1.0.0
 domainfit,Regex,Low,Unstable,.praxis/factory/scripts/domainfit,,0,0,1.0.0
 factory,Structural,Low,Unstable,.praxis/factory/scripts/factory,,0,0,1.0.0

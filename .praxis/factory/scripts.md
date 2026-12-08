@@ -8,6 +8,7 @@ A full list of scripts in alphabetical order, with links to files with additiona
 - [aligncheck](scripts/aligncheck/README.md)
 - [checks](scripts/checks/README.md)
 - [clear](scripts/clear/README.md)
+- [codecheck](scripts/codecheck/README.md)
 - [complexitycheck](scripts/complexitycheck/README.md)
 - [domainfit](scripts/domainfit/README.md)
 - [factory](scripts/factory/README.md)
