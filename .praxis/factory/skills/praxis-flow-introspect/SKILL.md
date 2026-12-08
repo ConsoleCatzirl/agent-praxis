@@ -1,6 +1,6 @@
 ---
 name: praxis-flow-introspect
-description: Analyze the whole history of tracking, domains, factory products, and past runs for new Patterns, skill candidates, Signals, contradictions, blind spots, and domain updates that praxis-flow-learn cannot see; score the last introspection's forecasts and write new ones. Use when the user asks for introspection, or after many Flow runs have been recorded.
+description: Analyze the whole history of tracking, domains, factory products, and past runs for new Patterns, skill candidates, Signals, contradictions, blind spots, and domain updates that praxis-flow-learn cannot see; score the forecasts of earlier introspections against their Signals and write new ones. Use when the user asks for introspection, or after many Flow runs have been recorded.
 confidence: Low
 complexity: Qualitative
 implements:
@@ -59,8 +59,8 @@ Patterns need independent uses: several uses inside one run count as one observa
    - **Write now**: a tracking change (confidence, Patterns, or Signals) that the lifecycle's evidence supports.
    - **For the owner**: a promotion or retirement of a factory product, and a domain change the agent judges, case by case, to need the owner's word (`CLAUDE.md`).
    - **Report only**: the evidence is too weak to act on.
-12. Forecast and record. Write three to five falsifiable forecasts about the runs after this one with [.praxis/factory/skills/praxis-create-forecast/SKILL.md](../praxis-create-forecast/SKILL.md), each tied to a finding (what a fix should move, or what will go on happening if nothing changes) and to at least one Signal, and adjust in place any forecast the findings show no longer fits, with the rationale in the commit message. Then write this introspection's item with [.praxis/factory/skills/praxis-create-introspection/SKILL.md](../praxis-create-introspection/SKILL.md): the scope marker, the run count, the blind spots and the findings. Later introspections score the forecasts at step 2.
-13. Record the findings, the scores of step 2, the blind spots and the forecasts as the Outcome of the Plan using [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md), and hand the consent-requiring proposals to `praxis-flow-learn`, to be included in its review.
+12. Forecast and record. Write three to five falsifiable forecasts about the runs after this one with [.praxis/factory/skills/praxis-create-forecast/SKILL.md](../praxis-create-forecast/SKILL.md), each tied to a finding (what a fix should move, or what will go on happening if nothing changes) and to a Signal whose Metric names its metric, and adjust in place any forecast the findings show no longer fits, with the rationale in the commit message. Then write this introspection's item with [.praxis/factory/skills/praxis-create-introspection/SKILL.md](../praxis-create-introspection/SKILL.md): the scope marker, the run count, the blind spots and the findings. Later introspections score the forecasts at step 2.
+13. Record the findings, the scores of step 2 and the review of the Signals, the blind spots and the forecasts as the Outcome of the Plan using [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md), and hand the proposals that need the owner (domain changes) to `praxis-flow-learn`, to be included in its review.
 14. Check the mechanical parts of the steps above by reading the run history (the scope and the scores, the recorded runs and Signals, and the owner's prompts and side questions since the scope's first commit) and by checking cohesion and conformance, every check against what it passed before; check their numbers against what you read.
 
 ## Output
@@ -71,7 +71,7 @@ Findings, the scores of the earlier forecasts and the review of the Signals, and
 - Every finding cites evidence (files and commits), and a kind with no findings is stated as "none".
 - Every factory product move had its evidence recorded, and every domain change was named for `praxis-flow-learn`.
 - Evidence from one run is not presented as a pattern.
-- Every forecast that is not Cleared is scored, or there was none; this introspection wrote three to five forecasts that parse, each with at least one Signal, and its item is Recorded.
+- Every forecast that needs scoring is scored, or there was none; this introspection wrote three to five forecasts that parse, each with a Signal whose Metric names its metric, and its item is Recorded.
 - The number of blind spots is stated, with the number of the owner's prompts compared.
 
 ## Domain Alignment
