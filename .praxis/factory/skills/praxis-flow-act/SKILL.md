@@ -31,15 +31,19 @@ Approved or Bypassed Plan
 
 ## Procedure
 
-1. Perform any Bypassed Plans to complete their Trivial Tasks.
-2. Review any Approved Plans to determine an appropriate order.
-3. For each Approved Plan, perform the Plan's procedure.
+1. When any Plan is marked Bypassed or Approved, perform the Bypassed Plans first, to complete their Trivial Tasks.
+2. Review the Approved Plans to determine an appropriate order (a Plan after the Plans it depends on).
+3. For each Approved Plan, in that order, perform the Plan's procedure.
 4. As each Approved Plan completes:
   1. Create a new Outcome from [.praxis/templates/outcome-template.md](../../../templates/outcome-template.md) in `.praxis/state/outcomes/` from the results.
   2. Mark the Plan's Prediction Actualized.
   3. Mark the Plan's Tasks Completed.
   4. Mark the Plan Completed.
   5. Summarize the Outcome.
+5. If a step fails, the Plan has to stop partway, or the user redirects after approval:
+   1. Stop acting. Discern does not review an Approved Plan again.
+   2. Record in the Outcome what was done and what remains, and mark the Plan Completed with that Outcome (the Analysis compares it with the Prediction).
+   3. For the remainder, create new Tasks or a new Plan through `praxis-flow-decompose` and `praxis-flow-plan`, which go through Predict and Discern as usual.
 
 ## Output
 
