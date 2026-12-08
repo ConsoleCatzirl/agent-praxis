@@ -37,8 +37,8 @@ Analyses repeatedly add nothing beyond the Outcome.
 Reinforcing:
 - Value: Honesty
 - Value: Reliability
-- Principle: Anticipation Before Action
-- Principle: Honest Reflection
+- Practice: Anticipate Before Acting
+- Principle: Honest Self-Knowledge
 
 Ambiguous:
 - none known

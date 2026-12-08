@@ -36,7 +36,7 @@ Lifecycle thresholds repeatedly produce levels the user disagrees with.
 
 Reinforcing:
 - Value: Honesty
-- Principle: Honest Reflection
+- Principle: Honest Self-Knowledge
 - Principle: Evidence-Gated Change
 
 Ambiguous:
