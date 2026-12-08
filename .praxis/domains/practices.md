@@ -2,6 +2,7 @@
 
 A full list of practices in alphabetical order, with links to files with additional information.
 
+- [Anticipate Before Acting](practices/anticipate-before-acting.md)
 - [Commit One Logical Change at a Time](practices/commit-one-logical-change-at-a-time.md)
 - [Cross-Check Paired Documents After Substantial or Accumulated Changes](practices/cross-check-paired-documents-after-substantial-or-accumulated-changes.md)
 - [Describe Limitations and Known Issues in a Commit Message](practices/describe-limitations-and-known-issues-in-a-commit-message.md)
