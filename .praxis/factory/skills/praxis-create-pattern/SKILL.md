@@ -44,7 +44,7 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
    - **Description**: a detailed description of what the pattern does.
    - **Origin**: what led to creating the pattern (the Task, Plan, or runs where the sequence occurred).
    - **Context**: where the pattern occurs and should be used.
-   - **Procedure**: general prose: what is done, in general, in this kind of situation, and in what order. No paths and no product names; a Pattern has no complexity level.
+   - **Procedure**: a general procedure, primarily ordered lists, unordered lists, tables, and diagrams, with minimal prose only where flow control cannot otherwise be expressed (under 25% of the sentences; `tmplcheck.py` checks it with `--procedure-kinds skill,habit,pattern`): what is done, in general, in this kind of situation, and in what order. No paths and no product names; a Pattern has no complexity level.
    - **Implementing Skills**: at least one skill that implements the Pattern, with the situation each is for (Rule: Every Pattern MUST Be Implemented by at Least One Skill). Each skill must exist and must name this Pattern in the `implements:` of its frontmatter: add it there (`praxis-refine-skill`), or write a new skill first (`praxis-create-skill`). A deterministic sequence the skill runs is a habit (`praxis-create-habit`).
    - **Conditions for Revision**: what would put it into Challenged.
    - **Evidence Notes**: the independent runs that support it (several uses in one run count once), or a note that there are none yet.
@@ -53,7 +53,7 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
 6. Check every item named under Domain Alignment: it must exist in [.praxis/domains/](../../../domains/) or [.praxis/factory/](../../). Read the neighbors in the other domains for tension, and list any tension as Ambiguous or Contradictory (or Unaligned) instead of leaving it out. Do not resolve a contradiction between items by choosing one: record it and propose a dialectical synthesis to the user.
 7. Add the pattern to [.praxis/factory/patterns.md](../../patterns.md), keeping the list in alphabetical order, linking to `.praxis/factory/patterns/${item-name}.md`, and replacing the template placeholder line if it is still there.
 8. Add a row to [.praxis/tracking/confidence/patterns.csv](../../../tracking/confidence/patterns.csv) with the columns `confidence,lifecycle,details,name`, using the starting confidence and lifecycle stage from step 4 and the file name of the item.
-9. Run `python3 -I .praxis/factory/scripts/checks/checks.py`: it must exit 0, with no check above its baseline for the new pattern (complexitycheck reports a Procedure step that names no product).
+9. Run `python3 -I .praxis/factory/scripts/checks/checks.py`: it must exit 0, with no check above its baseline for the new pattern (complexitycheck reports a Pattern whose Implementing Skills list and the skills' `implements:` lines disagree).
 10. Look for other documents that already state or contradict this pattern: `grep -rn -i` for its key words and their neighbors (inflections, synonyms, field names) across `.praxis/` ([.praxis/lifecycles/flow-lifecycle.md](../../../lifecycles/flow-lifecycle.md), `CLAUDE.md`, `README.md`, `glossary.md`, [.praxis/lifecycles/](../../../lifecycles/), [.praxis/templates/](../../../templates/), [.praxis/domains/](../../../domains/), [.praxis/factory/](../../), [.praxis/tracking/](../../../tracking/); leave [.praxis/state/](../../../state/) and git history alone, since they record what was true then). Where another document restates the same idea, say it once in the new pattern and have the other point to it; where one contradicts it, list the contradiction under Domain Alignment instead of editing the other document silently.
 11. Commit the item, the list, the confidence table, and any pointer edits as one logical change with `git -C .praxis`, naming the pattern in the commit message.
 
@@ -66,7 +66,7 @@ A new pattern file in [.praxis/factory/patterns/](../../patterns/), its entry in
 - Every Domain Alignment reference resolves to an existing item.
 - A search for the pattern's key words finds no document that states it differently without being listed as a contradiction.
 - The starting stage and confidence are a legal entry path of [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
-- Every step of the Procedure names one factory product that exists, and none is written as prose (`complexitycheck.py` reports none).
+- Every step of the Procedure is general and names no path and no product (the implementing skills say how), and `complexitycheck.py` reports no Pattern whose Implementing Skills list and the skills' `implements:` lines disagree.
 - Running the skill again for the same name changes nothing.
 
 ## Domain Alignment
@@ -108,13 +108,13 @@ The content has nothing to put under a heading.
 Solution:
 Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a pattern or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
-### Issue: A step has no factory product
+### Issue: A step names a path or a product
 
 Identifying:
-A step of the Procedure would be written as prose, or `complexitycheck.py` reports a step that names no product.
+A step of the Procedure would name a file path or a factory product, which the Pattern template does not allow ("No paths and no product names: the implementing skills say how").
 
 Solution:
-Do not write the prose into the Pattern. A mechanical step becomes a script (`praxis-create-script`); a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then name that product in the step.
+Move the detail into an implementing skill, not into the Pattern. A mechanical step becomes a script (`praxis-create-script`) that the skill's step names; a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then write the Pattern's step in general terms, naming none of them.
 
 ## Notes
 
