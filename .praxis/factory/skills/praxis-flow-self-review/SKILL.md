@@ -42,7 +42,7 @@ Something to reflect on: state in `.praxis/state/`, a recent conversation, or co
 7. For each finding, write: what happened, the evidence (state file, commit, or conversation turn), the domain item or Flow rule it bears on, and its strength (Weak, Moderate, or Strong). A single observation is Weak.
 8. Triage each finding as:
    - **Fix now**: a mistake in the current work that can be corrected immediately; do it and say so.
-   - **Propose**: a tracking change, a domain change, or a factory refinement (`praxis-refine-*`) for the user's consent, or for `praxis-flow-learn` to include in its review.
+   - **Propose**: a tracking change, a domain change, or a factory refinement (`praxis-refine-*`), made at once for a factory product and proposed for a domain or tracking change that needs the owner, or for `praxis-flow-learn` to include in its review.
    - **Note only**: too weak to act on.
 9. Report the result to the user briefly, leading with what the agent got wrong or is unsure of. If the reflection happens inside a Plan, record it as that Plan's Outcome.
 
