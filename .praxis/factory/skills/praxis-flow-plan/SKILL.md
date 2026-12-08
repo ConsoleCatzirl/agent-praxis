@@ -33,7 +33,7 @@ Tasks in `.praxis/state/tasks.md`
 ## Procedure
 
 1. Read each Task in `.praxis/state/tasks/${task}.md`.
-2. For any Identified Trivial Tasks (`.praxis/factory/README.md`, "Factory Products and Complexity Levels"; a Task asking for falsifiable synthesis or analysis is never Trivial, even when the answer is only conversation), run `python3 -I .praxis/factory/scripts/state/state.py bypass "<Plan Name>" "<Task>"...`: it creates a Bypassed Plan listing them at Trivial, its Bypassed Prediction and Bypassed Outcome, and marks the Tasks Approved, then Completed. Then complete the Tasks (the answer, the explanation) and write what was done into the Outcome.
+2. For any Identified Trivial Tasks (`.praxis/state/README.md`, "Complexity Levels"; a Task asking for falsifiable synthesis or analysis is never Trivial, even when the answer is only conversation), run `python3 -I .praxis/factory/scripts/state/state.py bypass "<Plan Name>" "<Task>"...`: it creates a Bypassed Plan listing them at Trivial, its Bypassed Prediction and Bypassed Outcome, and marks the Tasks Approved, then Completed. Then complete the Tasks (the answer, the explanation) and write what was done into the Outcome.
 3. Read the following files if they are not already in context:
    - `.praxis/{domains,factory}/*md`
 4. Read any existing Plans in `.praxis/state/plans/`, noting the Plan status and the Tasks it completes.
@@ -44,8 +44,8 @@ Tasks in `.praxis/state/tasks.md`
 8. For any other Approved Tasks, current or pre-existing, group the Tasks based on dependency and similarity.
 9. For each group of Tasks, create a Plan to complete those Tasks:
    1. A Rejected Plan covering the same Tasks can be informative; a revision cites the Rejected Plan it revises in its Notes.
-   2. The Procedure for a Plan is an ordered list of steps, each naming a Pattern and the skill that implements it chosen for this situation: `N. Pattern: <name> — Skill: <skill> (<what it does here>)`. The Plan's Complexity is the highest level of those skills.
-   3. A Pattern is general prose; its Implementing Skills list the skills that carry it out, each for a situation, and a skill's steps may name habits, scripts and other products.
+   2. The Procedure for a Plan stays an ordered list of numbered steps (`plancheck` and `complexitycheck` read the numbers; the Rule on the form of a Procedure covers skills, habits, and Patterns, not Plans), each naming a Pattern and the skill that implements it chosen for this situation: `N. Pattern: <name> — Skill: <skill> (<what it does here>)`. The Plan's Complexity is the highest level of those skills.
+   3. A Pattern is a general procedure, written in lists, tables, and diagrams; its Implementing Skills list the skills that carry it out, each for a situation, and a skill's steps may name habits, scripts and other products.
    4. Identify appropriate existing Patterns to complete the Tasks for this Plan, prioritizing based on confidence, and for each the implementing skill that fits the situation.
    5. If no existing Pattern can address a current Task:
       1. If an existing Pattern can address the Task with minimal change to the Pattern, preserving the original purpose for the Pattern, add that minimal change to the Plan.
