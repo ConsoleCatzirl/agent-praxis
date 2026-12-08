@@ -41,7 +41,7 @@ None
 Empty state
 
 ## Success Criteria
-No live iteration-specific state
+No live iteration-specific state, and a `Clear state` commit whose body is the run's summary.
 
 ## Domain Alignment
 
