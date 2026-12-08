@@ -48,7 +48,7 @@ A Created Analysis, and a conversational summary of its Outcome and Analysis for
 
 ## Success Criteria
 
-Analysis is successfully written to state, and the user has been told its Outcome and Result.
+Analysis is successfully written to state, and the user has been told its Outcome and Result. Each departure from an Asserted or Established item is named under Domain Misalignment, and an item at Complete confidence leaves its Task under Unfulfilled.
 
 ## Domain Alignment
 
