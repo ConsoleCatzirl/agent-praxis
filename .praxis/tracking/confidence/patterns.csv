@@ -1,7 +1,9 @@
 confidence,lifecycle,complexity,details,name
+Low,Hypothesized,Qualitative,add-domain-entry.md,Add Domain Entry
 Medium,Hypothesized,Structural,clear-praxis-state.md,Clear Praxis State
 Low,Hypothesized,Qualitative,create-a-praxis-component.md,Create a Praxis Component
 Medium,Hypothesized,Qualitative,extract-lower-complexity-components.md,Extract Lower-Complexity Components
 Low,Hypothesized,Qualitative,introspect.md,Introspect
 Low,Hypothesized,Qualitative,refine-a-praxis-component.md,Refine a Praxis Component
+Low,Hypothesized,Qualitative,track-confidence.md,Track Confidence
 Medium,Hypothesized,Structural,verify-praxis-state.md,Verify Praxis State
