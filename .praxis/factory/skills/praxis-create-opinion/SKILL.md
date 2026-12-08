@@ -3,6 +3,8 @@ name: praxis-create-opinion
 description: Create a new opinion in `.praxis/domains/opinions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an opinion is to be added to the `opinions` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Opinion

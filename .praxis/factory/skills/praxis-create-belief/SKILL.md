@@ -3,6 +3,9 @@ name: praxis-create-belief
 description: Create a new belief in `.praxis/domains/beliefs/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a belief is to be added to the `beliefs` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
+  - Track Confidence
 ---
 
 # Skill: Praxis Create Belief

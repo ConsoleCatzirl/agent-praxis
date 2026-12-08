@@ -3,6 +3,8 @@ name: praxis-create-script
 description: Create new scripts in `.praxis/factory/scripts/`
 confidence: Low
 complexity: Qualitative
+implements:
+  - Track Confidence
 ---
 
 # Skill: Create Script

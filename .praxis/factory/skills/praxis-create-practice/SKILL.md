@@ -3,6 +3,8 @@ name: praxis-create-practice
 description: Create a new practice in `.praxis/domains/practices/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a practice is to be added to the `practices` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Practice

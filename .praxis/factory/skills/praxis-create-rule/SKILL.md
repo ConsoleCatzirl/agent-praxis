@@ -3,6 +3,8 @@ name: praxis-create-rule
 description: Create a new rule in `.praxis/domains/rules/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a rule is to be added to the `rules` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Rule

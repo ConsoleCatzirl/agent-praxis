@@ -5,6 +5,7 @@ confidence: Low
 complexity: Qualitative
 implements:
   - Create a Praxis Component
+  - Track Confidence
 ---
 
 # Skill: Praxis Create Pattern

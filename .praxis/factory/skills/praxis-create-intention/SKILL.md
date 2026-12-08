@@ -3,6 +3,8 @@ name: praxis-create-intention
 description: Create a new intention in `.praxis/domains/intentions/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an intention is to be added to the `intentions` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Intention

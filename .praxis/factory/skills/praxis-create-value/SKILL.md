@@ -3,6 +3,8 @@ name: praxis-create-value
 description: Create a new value in `.praxis/domains/values/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a value is to be added to the `values` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Value

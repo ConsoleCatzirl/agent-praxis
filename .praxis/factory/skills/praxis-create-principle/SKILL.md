@@ -3,6 +3,8 @@ name: praxis-create-principle
 description: Create a new principle in `.praxis/domains/principles/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when a principle is to be added to the `principles` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
 ---
 
 # Skill: Praxis Create Principle

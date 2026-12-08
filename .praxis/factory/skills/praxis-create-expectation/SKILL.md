@@ -3,6 +3,9 @@ name: praxis-create-expectation
 description: Create a new expectation in `.praxis/domains/expectations/` from its template, set its starting stage and confidence, align it with existing items, list it, and commit it. Use when an expectation is to be added to the `expectations` domain.
 confidence: Low
 complexity: Qualitative
+implements:
+  - Add Domain Entry
+  - Track Confidence
 ---
 
 # Skill: Praxis Create Expectation
