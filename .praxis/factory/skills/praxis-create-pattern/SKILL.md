@@ -9,7 +9,7 @@ implements:
 
 # Skill: Praxis Create Pattern
 
-Create a new pattern (an ordered list of factory products that compose to complete a kind of Task) in the Factory ([.praxis/factory/patterns/](../../patterns/)).
+Create a new pattern (a general procedure for a kind of Task, written in lists, tables, and diagrams) in the Factory ([.praxis/factory/patterns/](../../patterns/)).
 
 ## Origin
 Praxis Template
@@ -43,7 +43,7 @@ A short name (the file name is `${item-name}.md`, lowercase and hyphenated), the
    - **Description**: a detailed description of what the pattern does.
    - **Origin**: what led to creating the pattern (the Task, Plan, or runs where the sequence occurred).
    - **Context**: where the pattern occurs and should be used.
-   - **Procedure**: general prose: what is done, in general, in this kind of situation, and in what order. No paths and no product names; a Pattern has no complexity level.
+   - **Procedure**: a general procedure, primarily ordered lists, unordered lists, tables, and diagrams, with minimal prose only where flow control cannot otherwise be expressed (under 25% of the sentences): what is done, in general, in this kind of situation, and in what order. No paths and no product names; a Pattern has no complexity level.
    - **Implementing Skills**: at least one skill that implements the Pattern, with the situation each is for (Rule: Every Pattern MUST Be Implemented by at Least One Skill). Each skill must exist and must name this Pattern in the `implements:` of its frontmatter: add it there (`praxis-refine-skill`), or write a new skill first (`praxis-create-skill`). A deterministic sequence the skill runs is a habit (`praxis-create-habit`).
    - **Conditions for Revision**: what would put it into Challenged.
    - **Evidence Notes**: the independent runs that support it (several uses in one run count once), or a note that there are none yet.
@@ -65,7 +65,7 @@ A new pattern file in [.praxis/factory/patterns/](../../patterns/), its entry in
 - Every Domain Alignment reference resolves to an existing item.
 - A search for the pattern's key words finds no document that states it differently without being listed as a contradiction.
 - The starting stage and confidence are a legal entry path of [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
-- Every step of the Procedure names one factory product that exists, and none is written as prose (read each step to check).
+- Every step of the Procedure is general and names no path and no product (the implementing skills say how), and the Pattern's Implementing Skills list and the skills' `implements:` lines agree (read each to check).
 - Running the skill again for the same name changes nothing.
 
 ## Domain Alignment
@@ -107,12 +107,12 @@ The content has nothing to put under a heading.
 Solution:
 Do not delete the heading. Write that nothing applies and why, or reconsider whether this is a pattern or belongs in another domain (see [.praxis/domains/README.md](../../../domains/README.md)).
 
-### Issue: A step has no factory product
+### Issue: A step names a path or a product
 
 Identifying:
-A step of the Procedure would be written as prose, or a step names no product.
+A step of the Procedure would name a file path or a factory product, which the Pattern template does not allow ("No paths and no product names: the implementing skills say how").
 
 Solution:
-Do not write the prose into the Pattern. A mechanical step becomes a script (`praxis-create-script`); a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then name that product in the step.
+Move the detail into an implementing skill, not into the Pattern. A mechanical step becomes a script (`praxis-create-script`) that the skill's step names; a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then write the Pattern's step in general terms, naming none of them.
 
 ## Notes

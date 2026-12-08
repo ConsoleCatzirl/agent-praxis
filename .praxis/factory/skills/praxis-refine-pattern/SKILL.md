@@ -9,7 +9,7 @@ implements:
 
 # Skill: Praxis Refine Pattern
 
-Change an existing pattern (an ordered list of factory products that compose to complete a kind of Task) without breaking its file, list, alignment, or lifecycle.
+Change an existing pattern (a general procedure for a kind of Task, written in lists, tables, and diagrams) without breaking its file, list, alignment, or lifecycle.
 
 ## Origin
 Praxis Template
@@ -40,7 +40,7 @@ The pattern's name and the reason for the change, with any evidence.
    - **Stage change**: use `praxis-promote-evidenced` and return here for the file and table updates.
    - **Abandonment**: a Debunked pattern stays in git history; follow the lifecycle's Cleared stage.
 3. Check that no Plan in `.praxis/state/plans/` depends on the current procedure; if one does, revise that Plan instead of editing the Pattern under it.
-4. Edit the file. The Procedure stays general prose, with no paths or product names. If the change adds or removes an implementing skill, change the skill's frontmatter `implements:` to match (`praxis-refine-skill`, or `praxis-create-skill` for a new skill); the Pattern keeps at least one (Rule: Every Pattern MUST Be Implemented by at Least One Skill). Update the `modified` timestamp with `date -Iseconds`, leave `created` alone, and keep every template heading.
+4. Edit the file. The Procedure stays general and in the form of lists, tables, and diagrams with minimal prose, with no paths or product names. If the change adds or removes an implementing skill, change the skill's frontmatter `implements:` to match (`praxis-refine-skill`, or `praxis-create-skill` for a new skill); the Pattern keeps at least one (Rule: Every Pattern MUST Be Implemented by at Least One Skill). Update the `modified` timestamp with `date -Iseconds`, leave `created` alone, and keep every template heading.
 5. If the change was a major revision of an item at Medium or higher, lower its confidence to what the lifecycle allows for a revised item (Low or Medium) unless the user directs otherwise.
 6. Re-check Domain Alignment: every referenced item must still exist, and re-read the items that mention this pattern in their own alignment. Update any that no longer agree, and record a new contradiction as a contradiction, not as a silent edit.
 7. Update the item's row in [.praxis/tracking/confidence/patterns.csv](../../../tracking/confidence/patterns.csv) (confidence,lifecycle,details,name) so it matches the file. When the confidence or stage changes, change the file and the row together, and make only a move the lifecycles give.
@@ -63,7 +63,7 @@ A revised pattern file, with its list entry, confidence row and neighbors consis
 - Status and Confidence are a legal move in [.praxis/lifecycles/evidenced-lifecycle.md](../../../lifecycles/evidenced-lifecycle.md).
 - `grep -rn` finds no reference to a name that no longer exists, and a search for the old wording finds only history.
 - A walked case follows the new wording without a gap.
-- Every step of the Procedure names one factory product that exists, and none is written as prose (read each step to check).
+- Every step of the Procedure is general and names no path and no product (the implementing skills say how), and the Pattern's Implementing Skills list and the skills' `implements:` lines agree (read each to check).
 - The `modified` timestamp changed and `created` did not.
 
 ## Domain Alignment
@@ -122,13 +122,13 @@ A `grep -rn` of the name finds references in other items, Plans, or skills whose
 Solution:
 Update the references in the same commit when they are mechanical; otherwise create a Task for each, and say so in the Outcome.
 
-### Issue: A step has no factory product
+### Issue: A step names a path or a product
 
 Identifying:
-A changed step would be written as prose, or a step names no product.
+A changed step names a file path or a factory product, which the Pattern template does not allow ("No paths and no product names: the implementing skills say how").
 
 Solution:
-Do not write the prose into the Pattern. A mechanical step becomes a script (`praxis-create-script`); a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then name that product in the step.
+Move the detail into an implementing skill, not into the Pattern. A mechanical step becomes a script (`praxis-create-script`) that the skill's step names; a step that needs judgement or instructions becomes a skill, new (`praxis-create-skill`) or an addition to an existing one (`praxis-refine-skill`). Then write the Pattern's step in general terms, naming none of them.
 
 ## Notes
 
