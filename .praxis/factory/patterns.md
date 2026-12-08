@@ -19,6 +19,7 @@ A full list of patterns in alphabetical order, with links to files with addition
 - [Propose a Design in Conversation, Then Run It as a Flow Task](patterns/propose-a-design-in-conversation-then-run-it-as-a-flow-task.md)
 - [Refine a Praxis Component](patterns/refine-a-praxis-component.md)
 - [Restructure a Live Document Around Its Current State](patterns/restructure-a-live-document-around-its-current-state.md)
+- [Review Code](patterns/review-code.md)
 - [Self-Reflect](patterns/self-reflect.md)
 - [Track Confidence](patterns/track-confidence.md)
 - [Verify Praxis State](patterns/verify-praxis-state.md)
