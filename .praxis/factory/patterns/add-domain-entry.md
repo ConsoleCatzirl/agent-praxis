@@ -21,7 +21,14 @@ Whenever a domain item is added, at the owner's request or on the agent's case-b
 
 ## Procedure
 
-Check that the item is new and belongs in the domain its content fits; judge whether to add it now or propose it to the owner; give it the stage and confidence its source allows; write it from its domain's template with every section, its alignment checked against the items it names; list it and track it; check the domains; look for documents that already state it; commit.
+1. Check that the item is new and belongs in the domain its content fits.
+2. Judge whether to add it now or propose it to the owner.
+3. Give it the stage and confidence its source allows.
+4. Write it from its domain's template with every section, its alignment checked against the items it names.
+5. List it and track it.
+6. Check the domains.
+7. Look for documents that already state it.
+8. Commit.
 
 ## Implementing Skills
 

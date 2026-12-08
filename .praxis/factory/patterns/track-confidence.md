@@ -21,7 +21,8 @@ Whenever a subject of confidence (a belief, expectation, pattern, skill, script,
 
 ## Procedure
 
-When a belief, expectation, Pattern or factory product is created, give it its row in its confidence table at the level its entry path allows, and check that the rows and the items agree.
+1. When a belief, expectation, Pattern, or factory product is created, give it its row in its confidence table at the level its entry path allows.
+2. Check that the rows and the items agree.
 
 ## Implementing Skills
 
