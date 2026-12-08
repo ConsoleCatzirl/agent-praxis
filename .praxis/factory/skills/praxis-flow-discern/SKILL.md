@@ -7,7 +7,7 @@ complexity: Qualitative
 
 # Skill: Praxis Discern
 
-Review a Plan's Prediction and determine whether to act, alter the plan, or abort.
+Review a Plan's Prediction and decide whether to act, send the Plan back for revision, or reject it.
 
 ## Origin
 Praxis Template
