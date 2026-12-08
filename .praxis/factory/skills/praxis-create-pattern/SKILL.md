@@ -10,7 +10,7 @@ implements:
 
 # Skill: Praxis Create Pattern
 
-Create a new pattern (an ordered list of factory products that compose to complete a kind of Task) in the Factory ([.praxis/factory/patterns/](../../patterns/)).
+Create a new pattern (a general procedure for a kind of Task, written in lists, tables, and diagrams) in the Factory ([.praxis/factory/patterns/](../../patterns/)).
 
 ## Origin
 Praxis Template

@@ -10,7 +10,7 @@ implements:
 
 # Skill: Praxis Refine Pattern
 
-Change an existing pattern (an ordered list of factory products that compose to complete a kind of Task) without breaking its file, list, alignment, or lifecycle.
+Change an existing pattern (a general procedure for a kind of Task, written in lists, tables, and diagrams) without breaking its file, list, alignment, or lifecycle.
 
 ## Origin
 Praxis Template
