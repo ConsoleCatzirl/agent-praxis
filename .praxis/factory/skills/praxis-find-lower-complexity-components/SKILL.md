@@ -21,11 +21,11 @@ Right-size the factory (Practice: Right-Size a Task to the Least Powerful Machin
 At step 1 of Pattern "Extract Lower-Complexity Components", with the products a Plan names, or with every product when the Plan or introspection (`praxis-flow-introspect`) searches the whole factory.
 
 ## How it Works
-The skill reads each product's steps and rates the level each step needs, using the levels in [.praxis/state/README.md](../../../state/README.md). A part whose level is below what its product is for, and that is worth a product of its own, becomes a candidate. The candidates are kept in [.praxis/factory/skills/praxis-find-lower-complexity-components/references/candidates.md](references/candidates.md), a live list: git holds the earlier lists.
+The skill reads each product's steps and rates the level each step needs, using the levels in `.praxis/state/README.md`. A part whose level is below what its product is for, and that is worth a product of its own, becomes a candidate. The candidates are kept in [.praxis/factory/skills/praxis-find-lower-complexity-components/references/candidates.md](references/candidates.md), a live list: git holds the earlier lists.
 
 ## Requirements
 - The scope: product names, or "all".
-- [.praxis/state/README.md](../../../state/README.md) ("Complexity Levels") and [.praxis/factory/README.md](../../README.md) ("Factory Products and Complexity Levels") have been read.
+- `.praxis/state/README.md` ("Complexity Levels") and [.praxis/factory/README.md](../../README.md) ("Factory Products and Complexity Levels") have been read.
 
 ## Inputs
 The scope, and the candidates the Plan or the owner has already chosen to extract, if any.
