@@ -19,7 +19,7 @@ Part of the template's script set.
 
 ## Interface
 
-`python3 -I .praxis/factory/scripts/add-item/add-item.py [--root ROOT] [--dry-run] ITEM.json`. The JSON has kind, name, status, confidence, sections, alignment (see the module docstring). Refuses, leaving every file as it was, on a duplicate name, wrong sections, an illegal start stage or confidence, or an unresolved alignment reference. `add-item.py [--root ROOT] [--dry-run] --register TYPE NAME` registers an existing skill, script, agent, hook or tool: the list entry in `factory/<type>s.md` in alphabetical order, linked relative to the list file (`skills/<name>/SKILL.md`; 2026-11-30, so a viewer resolves it) (a skill's with its frontmatter `description`) and the tracking row at Unstable, Low, plan counts 0 and revision count 1 (a skill's with its frontmatter `complexity`); it refuses a missing product, a skill whose frontmatter `name` is not its directory, or a name already listed or tracked. Never commits.
+`python3 -I .praxis/factory/scripts/add-item/add-item.py [--root ROOT] [--dry-run] ITEM.json`. The JSON has kind, name, status, confidence, sections, alignment (see the module docstring). Refuses, leaving every file as it was, on a duplicate name, wrong sections, an illegal start stage or confidence, or an unresolved alignment reference. `add-item.py [--root ROOT] [--dry-run] --register TYPE NAME` registers an existing skill, script, agent, hook or tool: the list entry in `factory/<type>s.md` in alphabetical order, linked relative to the list file (`skills/<name>/SKILL.md`; 2026-11-30, so a viewer resolves it) (a skill's with its frontmatter `description`) and the tracking row at Unstable, Low, plan counts 0 and revision count 1 (a skill's with its frontmatter `complexity`, a script's with the `Complexity:` line of its README); it refuses a missing product, a skill whose frontmatter `name` is not its directory, a script whose README has no `Complexity:` line, or a name already listed or tracked. Never commits.
 
 ## Files
 
@@ -29,7 +29,7 @@ Part of the template's script set.
 
 ## Tests
 
-`python3 -I .praxis/factory/scripts/add-item/test_add_item.py` (6 tests on a scratch copy, 2 of them for `--register`).
+`python3 -I .praxis/factory/scripts/add-item/test_add_item.py` (8 tests on a scratch copy, 3 of them for `--register`, one of them for a script whose README has no Complexity line).
 
 ## Conditions for Revision
 

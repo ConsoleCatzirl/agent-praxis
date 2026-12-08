@@ -11,8 +11,9 @@ are a legal start for the lifecycle; every alignment reference exists. It then w
 shape, adds it to the list in alphabetical order, and adds its confidence row (beliefs, expectations, patterns).
 With --register TYPE NAME it registers a factory product that already exists (skill, script, agent, habit, hook, tool): it adds the
 list entry to `factory/<type>s.md` in alphabetical order (a skill's with the `description` of its frontmatter) and the tracking
-row at Unstable, Low, plan counts 0 and revision count 1 (a skill's with the `complexity` of its frontmatter), refusing a missing product, a skill whose
-frontmatter `name` differs from its directory, or a name already listed or tracked.
+row at Unstable, Low, plan counts 0 and revision count 1 (a skill's with the `complexity` of its frontmatter, a script's with the `Complexity:` line of its
+README), refusing a missing product, a skill whose frontmatter `name` differs from its directory, a script whose README has no Complexity line, or a name
+already listed or tracked.
 It never commits. Exit 0 on success, 1 on a refusal.
 """
 import argparse
@@ -168,13 +169,18 @@ def register(root, ptype, name, dry_run=False):
         if get("name") != name: raise Refuse(f"the frontmatter name {get('name')!r} differs from the directory {name!r}")
         if not get("description") or not get("complexity"): raise Refuse("the skill's frontmatter needs a description and a complexity")
         entry += f": {get('description')}"
+    cx = ""
+    if ptype == "script":  # a script's complexity is the `Complexity:` line of its README
+        m = re.search(r"(?m)^Complexity:\s*(\w+)", f.read_text())
+        if not m: raise Refuse(f"{f.relative_to(root)} has no Complexity line")
+        cx = m.group(1)
     lp = root / lst; ltext = lp.read_text()
     if re.search(rf"(?m)^[*-] \[{re.escape(name)}\]\(", ltext): raise Refuse(f"{lst} already lists {name}")
     cp = root / "tracking/confidence" / table
     rows = list(csv.reader(cp.read_text().splitlines()))
     cols = rows[0]
     if any(r and r[0] == name for r in rows[1:]): raise Refuse(f"{table} already has a row for {name}")
-    val = {cols[0]: name, "confidence": "Low", "lifecycle": "Unstable", "source": f".praxis/{d}/{name}", "install": "", "current-plan-count": "0", "total-plan-count": "0", "revision-count": "1", "version": "1.0.0", "complexity": get("complexity") if ptype == "skill" else ""}
+    val = {cols[0]: name, "confidence": "Low", "lifecycle": "Unstable", "source": f".praxis/{d}/{name}", "install": "", "current-plan-count": "0", "total-plan-count": "0", "revision-count": "1", "version": "1.0.0", "complexity": get("complexity") if ptype == "skill" else cx}
     rows = [cols] + sorted([r for r in rows[1:] if r] + [[val.get(c, "") for c in cols]], key=lambda r: r[0])
     lines = ltext.rstrip("\n").split("\n")
     items = [l for l in lines if l[:3] in ("* [", "- [") and "/short-name/" not in l] + [entry]

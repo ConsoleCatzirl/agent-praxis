@@ -78,15 +78,21 @@ class T(unittest.TestCase):
         names = [l[3:].split("]")[0] for l in lst.splitlines() if l.startswith("- [")]
         self.assertEqual(names, sorted(names, key=str.lower))
         self.assertIn("praxis-zebra,,,Mechanical,Low,Unstable,.praxis/factory/skills/praxis-zebra,,0,0,1", (self.root / "tracking/confidence/skills.csv").read_text())
-        d = self.root / "factory/scripts/zebra"; d.mkdir(); (d / "README.md").write_text("# Script: zebra\n")
+        d = self.root / "factory/scripts/zebra"; d.mkdir(); (d / "README.md").write_text("# Script: zebra\n\nComplexity: Mechanical\n")
         add_item.register(self.root, "script", "zebra")
         self.assertIn("- [zebra](scripts/zebra/README.md)", (self.root / "factory/scripts.md").read_text())
-        self.assertIn("zebra,,Low,Unstable,.praxis/factory/scripts/zebra,,0,0,1", (self.root / "tracking/confidence/scripts.csv").read_text())
+        self.assertIn("zebra,Mechanical,Low,Unstable,.praxis/factory/scripts/zebra,,0,0,1", (self.root / "tracking/confidence/scripts.csv").read_text())  # the complexity is the README's
         d = self.root / "factory/agents/striper"; d.mkdir(parents=True); (d / "README.md").write_text("# Agent: striper\n")
         add_item.register(self.root, "agent", "striper")
         lst = (self.root / "factory/agents.md").read_text()
         self.assertIn("- [striper](agents/striper/README.md)", lst); self.assertNotIn("short-name", lst)
         self.assertIn("striper,,,,Low,Unstable,.praxis/factory/agents/striper,,0,0,1", (self.root / "tracking/confidence/agents.csv").read_text())
+
+    def test_a_script_without_a_complexity_line_is_refused(self):
+        d = self.root / "factory/scripts/nolevel"; d.mkdir(); (d / "README.md").write_text("# Script: nolevel\n")  # no Complexity line
+        before = ((self.root / "factory/scripts.md").read_text(), (self.root / "tracking/confidence/scripts.csv").read_text())
+        with self.assertRaises(add_item.Refuse): add_item.register(self.root, "script", "nolevel")
+        self.assertEqual(((self.root / "factory/scripts.md").read_text(), (self.root / "tracking/confidence/scripts.csv").read_text()), before)  # nothing was written
 
     def test_register_refusals_and_dry_run(self):
         with self.assertRaises(add_item.Refuse): add_item.register(self.root, "script", "no-such-script")
