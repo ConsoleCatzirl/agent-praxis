@@ -30,7 +30,7 @@ Cover the items in [.praxis/domains/](../domains/), in the Domain family.
 
 ## Factory Lifecycle
 
-Covers the items in [.praxis/factory/](../factory/), in the Factory family.
+Covers the items in [.praxis/factory/](../factory/), in the Domain family.
 
 * [.praxis/lifecycles/factory-lifecycle.md](factory-lifecycle.md)
 
