@@ -68,6 +68,7 @@ State modified in the Phase.
 
 **Created**:
 - `Analyses`
+- `Learnings`
 
 ### Phase Lifecycle
 
@@ -93,6 +94,7 @@ State modified in the Phase.
 - `Predictions`
 - `Outcomes`
 - `Analyses`
+- `Learnings`
 
 ### Phase Lifecycle
 
