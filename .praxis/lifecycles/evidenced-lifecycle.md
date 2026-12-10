@@ -24,6 +24,10 @@ Challenged -> [ Evidenced | Established | Debunked ]
 Debunked -> Cleared
 ```
 
+## Stage Promotion
+
+Stage promotion happens through the skill `praxis-promote-${item-or-product}` for that domain item or factory product.
+
 ## Stage 1: Hypothesized
 
 An item is formed from observation or inference. It has not yet been confirmed by additional evidence. The item may need a major revision.
