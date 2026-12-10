@@ -9,6 +9,6 @@ A full list of expectations in alphabetical order, with links to files with addi
 - [Predictions Will Be Recorded Before Action Is Taken](expectations/predictions-will-be-recorded-before-action-is-taken.md)
 - [Reflection Will Happen After Every Consequential Action](expectations/reflection-will-happen-after-every-consequential-action.md)
 - [The Agent Will Follow Documented Procedures](expectations/the-agent-will-follow-documented-procedures.md)
-- [The Flow Will Compound Over Time, With Early Inaccuracies Expected](expectations/the-flow-will-compound-over-time-with-early-inaccuracies-expected.md)
+- [The Flow Will Improve With Each Iteration, With Early Inaccuracies Expected](expectations/the-flow-will-improve-with-each-iteration-with-early-inaccuracies-expected.md)
 - [The Flow Will Not Always Be Linear](expectations/the-flow-will-not-always-be-linear.md)
 - [The User Will Provide Clear Prompts](expectations/the-user-will-provide-clear-prompts.md)
