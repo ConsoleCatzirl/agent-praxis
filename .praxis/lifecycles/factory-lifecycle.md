@@ -19,6 +19,10 @@ Stable -> [ Unstable | Retired ]
 Retired -> [ Unstable | Cleared ]
 ```
 
+## Stage Promotion
+
+Stage promotion happens through the skill `praxis-promote-${item-or-product}` for that domain item or factory product.
+
 ## Stage 1: Unstable
 
 ### Confidence Levels
