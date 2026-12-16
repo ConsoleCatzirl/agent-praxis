@@ -6,6 +6,7 @@ A full list of scripts in alphabetical order, with links to files with additiona
 
 - [add-item](scripts/add-item/README.md)
 - [aligncheck](scripts/aligncheck/README.md)
+- [analyses-history](scripts/analyses-history/README.md)
 - [btw](scripts/btw/README.md)
 - [checks](scripts/checks/README.md)
 - [clear](scripts/clear/README.md)

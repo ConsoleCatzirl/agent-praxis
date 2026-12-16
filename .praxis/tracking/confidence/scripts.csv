@@ -1,6 +1,7 @@
 script,complexity,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version
 add-item,Structural,Low,Unstable,.praxis/factory/scripts/add-item,,0,0,1.0.0
 aligncheck,Structural,Low,Unstable,.praxis/factory/scripts/aligncheck,,0,0,1.0.0
+analyses-history,Structural,Low,Unstable,.praxis/factory/scripts/analyses-history,,0,0,1.0.0
 btw,Mechanical,Low,Unstable,.praxis/factory/scripts/btw,,0,0,1.0.0
 checks,Mechanical,Low,Unstable,.praxis/factory/scripts/checks,,0,0,1.0.0
 clear,Mechanical,Low,Unstable,.praxis/factory/scripts/clear,,0,0,1.0.0
