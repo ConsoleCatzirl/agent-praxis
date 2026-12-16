@@ -4,7 +4,7 @@ Each term points to the file that defines it in detail. Terms are in two section
 
 ## Strict Definitions
 
-These definitions are written to be precise and interpretted narrowly. Do not swap in synonyms.
+These definitions are written to be precise and interpreted narrowly. Do not swap in synonyms.
 
 ### Agent
 
@@ -131,11 +131,11 @@ A move of an item to a higher stage and confidence once its evidence meets the l
 
 ### Revise
 
-A Discern verdict that a Plan is insufficient but another Plan is likely to make progress: the Plan is sent back to `praxis-flow-plan`, and a new Plan is written for the same Tasks. See `praxis-flow-discern`.
+A Discern verdict that a Plan is insufficient but another Plan is likely to make progress: the Plan and its Prediction are marked Rejected with a note beginning `Revise:`, and a new Plan, citing it in its Notes, is written for the same Tasks. See `praxis-flow-discern`.
 
 ### Revision Chain
 
-A Plan together with the Plans that revise it. One Analysis covers each revision chain.
+A Plan together with the Plans that revise it, linked through their Notes. One Analysis covers each revision chain.
 
 ### Script
 
@@ -151,7 +151,7 @@ A procedure the agent follows, at the complexity level it declares (Qualitative 
 
 ### State
 
-The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings. `praxis-flow-clear-state` removes them and commits the removal with the iteration's summary as its message, at the end of a run.
+The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings. `praxis-flow-clear-state` empties them and commits `Clear state` with the iteration's summary as the body, at the end of a run or when the user abandons it.
 
 ### Task
 
@@ -171,7 +171,7 @@ The records in [.praxis/tracking/](tracking/) of the confidence of domain items 
 
 ## Loose Definitions
 
-These definitions are written colloquially or with intentional vagueness, to be interpretted widely; swapping synonyms and paraphrasing are allowed.
+These definitions are written colloquially or with intentional vagueness, to be interpreted widely; swapping synonyms and paraphrasing are allowed.
 
 ### Consent
 
