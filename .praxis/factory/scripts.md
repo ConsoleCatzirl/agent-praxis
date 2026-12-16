@@ -26,6 +26,7 @@ A full list of scripts in alphabetical order, with links to files with additiona
 - [plancheck](scripts/plancheck/README.md)
 - [praxis-flow-clear-state](scripts/praxis-flow-clear-state/README.md)
 - [pre-commit-checks](scripts/pre-commit-checks/README.md)
+- [pre-push-fast-forward](scripts/pre-push-fast-forward/README.md)
 - [promote](scripts/promote/README.md)
 - [refcheck](scripts/refcheck/README.md)
 - [restructure](scripts/restructure/README.md)

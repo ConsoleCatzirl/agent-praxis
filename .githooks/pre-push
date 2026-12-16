@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git runs this before a push. It hands git's arguments and stdin to the factory hook, which refuses a non-fast-forward push to origin.
+exec python3 -I "$(dirname "$0")/../.praxis/factory/scripts/pre-push-fast-forward/pre-push-fast-forward.py" "$@"

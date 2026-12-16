@@ -21,6 +21,7 @@ plan-counts,Structural,Low,Unstable,.praxis/factory/scripts/plan-counts,,0,0,1.0
 plancheck,Structural,Low,Unstable,.praxis/factory/scripts/plancheck,,0,0,1.0.0
 praxis-flow-clear-state,Structural,Low,Unstable,.praxis/factory/scripts/praxis-flow-clear-state,,0,0,1.0.0
 pre-commit-checks,Mechanical,Low,Unstable,.praxis/factory/scripts/pre-commit-checks,,0,0,1.0.0
+pre-push-fast-forward,Mechanical,Low,Unstable,.praxis/factory/scripts/pre-push-fast-forward,,0,0,1.0.0
 promote,Structural,Low,Unstable,.praxis/factory/scripts/promote,,0,0,1.0.0
 refcheck,Mechanical,Low,Unstable,.praxis/factory/scripts/refcheck,,0,0,1.0.0
 restructure,Structural,Low,Unstable,.praxis/factory/scripts/restructure,,0,0,1.0.0
