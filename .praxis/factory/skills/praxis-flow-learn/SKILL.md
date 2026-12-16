@@ -44,7 +44,7 @@ Created or Bypassed Analyses
   5. Include what the verification found in the summary of the review.
 3. Review the overall quality of this iteration of the flow.
 4. Apply changes to confidence tables. Update the Signals every run: add a line, newest first, to each Signal's Values heading in [.praxis/tracking/signals/](../../../tracking/signals/) with the date, the run's last commit, and each per-run value by name ([.praxis/lifecycles/signal-lifecycle.md](../../../lifecycles/signal-lifecycle.md)). Forecasts about a Signal are scored against these values by introspection, not here.
-5. Prompt the user with any proposed domain item or factory product changes, and name every domain change already made in this run.
+5. Prompt the user with any proposed domain item or factory product changes, and name every domain change already made in this run. Make each change with the skill for it, which defines the procedure once: `praxis-create-<domain>` and `praxis-refine-<domain>` for a domain item, `praxis-promote-assertion` or `praxis-promote-evidenced` for its stage, and `praxis-create-<type>`, `praxis-refine-<type>` and `praxis-promote-factory` for a factory product.
 
 ## Output
 
