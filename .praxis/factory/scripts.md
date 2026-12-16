@@ -6,11 +6,13 @@ A full list of scripts in alphabetical order, with links to files with additiona
 
 - [add-item](scripts/add-item/README.md)
 - [aligncheck](scripts/aligncheck/README.md)
+- [btw](scripts/btw/README.md)
 - [checks](scripts/checks/README.md)
 - [clear](scripts/clear/README.md)
 - [codecheck](scripts/codecheck/README.md)
 - [commit-message-limits](scripts/commit-message-limits/README.md)
 - [complexitycheck](scripts/complexitycheck/README.md)
+- [conversation](scripts/conversation/README.md)
 - [domainfit](scripts/domainfit/README.md)
 - [factory](scripts/factory/README.md)
 - [flow-signals](scripts/flow-signals/README.md)
