@@ -48,7 +48,7 @@ Something to reflect on: state in `.praxis/state/`, a recent conversation, or co
    - **Note only**: too weak to act on.
 9. Report the result to the user briefly, leading with what the agent got wrong or is unsure of. If the reflection happens inside a Plan, record it as that Plan's Outcome.
 
-10. Check the facts of the steps above by reading the recent runs and their Signals with `python3 -I .praxis/factory/scripts/introspection-ledger/introspection-ledger.py last` and `python3 -I .praxis/factory/scripts/flow-signals/flow-signals.py` (the owner's prompts and side questions since the window's start are read from the session's record, as no script ships for them) and with the script [.praxis/factory/scripts/checks/checks.py](../../scripts/checks/checks.py) (conformance).
+10. Check the facts of the steps above with the habit [.praxis/factory/habits/read-the-run-history/README.md](../../habits/read-the-run-history/README.md) (recent runs, and the owner's prompts and side questions since the window's start) and the script [.praxis/factory/scripts/checks/checks.py](../../scripts/checks/checks.py) (conformance).
 
 ## Output
 A short self-assessment: the window, the findings with evidence and strength, and the triage. Written to the Outcome when run inside a Plan, otherwise given to the user. No domain item is changed.
