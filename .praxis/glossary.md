@@ -4,7 +4,7 @@ Each term points to the file that defines it in detail. Terms are in two section
 
 ## Strict Definitions
 
-A strict term names a fixed set or passes an exact test: a file in a given place, a stage of a lifecycle, a value from a fixed list, a section of a template. Whether a thing is one can be decided by reading a file, often by a script. Use a strict term only in its defined meaning, and do not swap in a synonym.
+These definitions are written to be precise and interpreted narrowly. Do not swap in synonyms.
 
 ### Agent
 
@@ -20,7 +20,8 @@ The stage of a domain item that is enforced: it MUST be adhered to, violations a
 
 ### Assertion-based lifecycle
 
-The lifecycle of rules, principles, values, intentions, opinions, and practices: Proposed, Asserted, Questioned, Abandoned. See [.praxis/lifecycles/assertion-lifecycle.md](lifecycles/assertion-lifecycle.md).
+The lifecycle of domain items with an Asserted stage.
+See [.praxis/lifecycles/assertion-lifecycle.md](lifecycles/assertion-lifecycle.md).
 
 ### Bypass
 
@@ -150,7 +151,7 @@ A procedure the agent follows, at the complexity level it declares (Qualitative 
 
 ### State
 
-The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings. `praxis-flow-clear-state` empties them and commits `Clear state` with the iteration's summary as the body, at the end of a run.
+The per-run files in `.praxis/state/`: Tasks, Plans, Predictions, Outcomes, Analyses, and Learnings. `praxis-flow-clear-state` empties them and commits `Clear state` with the iteration's summary as the body, at the end of a run or when the user abandons it.
 
 ### Task
 
@@ -170,7 +171,7 @@ The records in [.praxis/tracking/](tracking/) of the confidence of domain items 
 
 ## Loose Definitions
 
-A loose term names an activity, a judgement, or an area that is recognized by its description, or it has more than one meaning. Its edges are judged case by case, and it may be paraphrased where the meaning is clear.
+These definitions are written colloquially or with intentional vagueness, to be interpreted widely; swapping synonyms and paraphrasing are allowed.
 
 ### Consent
 
