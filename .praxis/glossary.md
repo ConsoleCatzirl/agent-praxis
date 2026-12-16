@@ -25,7 +25,7 @@ See [.praxis/lifecycles/assertion-lifecycle.md](lifecycles/assertion-lifecycle.m
 
 ### Bypass
 
-The final status of the near-empty Plan, Prediction, and Outcome that the Flow writes when the complexity of the work is Trivial (descriptions, explanations, Q&A, conversation); the run skips Predict and Discern.
+The final status of the near-empty Plan, Prediction, and Outcome that the Flow writes when the complexity of the work is Trivial (descriptions, explanations, Q&A, conversation, but never falsifiable synthesis or analysis, which is Qualitative: `praxis-flow-plan`, step 2); the run skips Predict and Discern.
 
 ### Complexity level
 
@@ -103,7 +103,7 @@ For a factory product, a revision of any of the three kinds is a change to its r
 
 ### Pattern
 
-A lightweight, generalized prose procedure: what is done, in general, in a kind of situation. A Pattern is carried out by at least one skill, and may be carried out by several skills for different situations (Rule: Every Pattern MUST Be Implemented by at Least One Skill); its Implementing Skills list and each skill's frontmatter `implements:` agree. A Plan step names a Pattern and the skill chosen for it. Patterns follow the evidence-based lifecycle and live in [.praxis/factory/patterns/](factory/patterns/).
+A lightweight, generalized procedure, written primarily in lists, tables, and diagrams with minimal prose (Rule: Procedures MUST Be Primarily Lists, Tables, and Diagrams): what is done, in general, in a kind of situation. A Pattern is implemented by at least one skill, and may be implemented by several skills for different situations (Rule: Every Pattern MUST Be Implemented by at Least One Skill); its Implementing Skills list and each skill's frontmatter `implements:` agree. A Plan step names a Pattern and the skill chosen for it. Patterns have no complexity level of their own, follow the evidence-based lifecycle, and live in [.praxis/factory/patterns/](factory/patterns/).
 
 ### Phase
 
@@ -175,7 +175,7 @@ These definitions are written colloquially or with intentional vagueness, to be 
 
 ### Consent
 
-The user's approval, asked for a change to the domains when the agent judges, case by case, that the change needs it. A direct request from the user counts as consent. Changes are proposed in `praxis-flow-learn`.
+The user's approval: not needed for a factory product, whether to create, modify, remove, promote, install, retire or register it ([.praxis/factory/skills/praxis-promote-factory/SKILL.md](factory/skills/praxis-promote-factory/SKILL.md)), and asked for a domain change when the agent judges, case by case, that the change needs it. A direct request from the user counts as consent. Changes are proposed in `praxis-flow-learn`.
 
 ### Detrimental outcome
 
