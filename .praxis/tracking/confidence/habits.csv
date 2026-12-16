@@ -1,1 +1,5 @@
 habit,confidence,lifecycle,source,install,current-plan-count,total-plan-count,version
+read-the-run-history,Low,Unstable,.praxis/factory/habits/read-the-run-history,,0,0,1.0.0
+run-the-epistemic-checks,Low,Unstable,.praxis/factory/habits/run-the-epistemic-checks,,0,0,1.0.0
+run-the-semantic-checks,Low,Unstable,.praxis/factory/habits/run-the-semantic-checks,,0,0,1.0.0
+run-the-structural-checks,Low,Unstable,.praxis/factory/habits/run-the-structural-checks,,0,0,1.0.0
