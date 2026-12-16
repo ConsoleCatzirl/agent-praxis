@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git runs this with the path of the commit message. It hands the path to the factory script, which refuses a subject over 50 characters or a body line over 72.
+exec python3 -I "$(dirname "$0")/../.praxis/factory/scripts/commit-message-limits/commit-message-limits.py" "$@"
